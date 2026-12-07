@@ -14,10 +14,15 @@
     "check": "node scripts/check.mjs",
     "check:firefox": "node scripts/check.mjs --target firefox",
     "build:userscript": "node scripts/build-userscript.mjs",
-    "check:userscript": "node scripts/check-userscript.mjs"
+    "check:userscript": "node scripts/check-userscript.mjs",
+    "build:greasyfork": "node scripts/build-greasyfork.mjs"
   },
   "dependencies": {
     "@xterm/xterm": "5.5.0",
     "re2js": "2.10.0"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.29.12",
+    "prettier": "2.8.8"
   }
 }

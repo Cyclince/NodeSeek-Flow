@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/nodeseek-flow/naaohdfplaibpihlomjpgnegpabpmheb">Chrome 应用商店</a> ·
   <a href="https://addons.mozilla.org/en-US/firefox/addon/nodeseek-flow/">Firefox 附加组件</a> ·
-  <a href="#tampermonkey">Tampermonkey 安装</a>
+  <a href="https://greasyfork.org/zh-CN/scripts/609488-nodeseek-flow">Tampermonkey 安装</a>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | Chrome 扩展 | [Chrome 应用商店](https://chromewebstore.google.com/detail/nodeseek-flow/naaohdfplaibpihlomjpgnegpabpmheb)；本地构建安装见下方 | 浏览器工具栏中的 NodeSeek Flow 图标 |
 | Firefox 扩展 | [Firefox 附加组件商店](https://addons.mozilla.org/en-US/firefox/addon/nodeseek-flow/)；本地调试见下方 | 浏览器工具栏中的 NodeSeek Flow 图标 |
-| Tampermonkey 用户脚本 | 安装 Tampermonkey，将构建得到的 `.user.js` 内容导入管理器并保存、启用 | Tampermonkey 菜单中的「NodeSeek Flow · 设置」或「快捷设置」 |
+| Tampermonkey 用户脚本 | [Greasy Fork 安装页面](https://greasyfork.org/zh-CN/scripts/609488-nodeseek-flow)；需先安装 Tampermonkey | Tampermonkey 菜单中的「NodeSeek Flow · 设置」或「快捷设置」 |
 
 安装后打开或刷新 [NodeSeek](https://www.nodeseek.com/)，在设置中调整外观与功能。**同一浏览器资料中只启用一种安装形式**，避免扩展与脚本重复运行。
 
@@ -115,6 +115,16 @@ npm run check:userscript
 在 Tampermonkey 中新建脚本，用生成文件的完整内容替换模板，保存并启用。Chrome 若提示脚本执行权限未开启，按 Tampermonkey 的提示在扩展管理页开启对应权限，然后刷新 NodeSeek。
 
 用户脚本本身是可阅读的 JavaScript。仓库中的 `src/`、`userscript/` 和构建脚本共同生成它；`.user.js` 是合并产物，与拆分源码的文件布局不同。
+
+### Greasy Fork 构建
+
+```sh
+npm ci --ignore-scripts
+npm run build:firefox
+npm run build:greasyfork -- --input dist-firefox --out dist-greasyfork --resources https://cdn.jsdelivr.net/gh/undcc/NodeSeek-Flow@5c763c22ea6cc8960ae4475f6e83d08879fe9703/assets/
+```
+
+上面的地址固定到 1.0.1 对应的资源提交。输出目录必须不存在；生成的 `.user.js` 使用固定资源地址及完整性校验。
 
 ### 目录
 
