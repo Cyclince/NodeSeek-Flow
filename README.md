@@ -44,7 +44,7 @@
 
 1. 从 Mac App Store 安装 Stay，在 Safari「设置 → 扩展」中启用 Stay，并允许它在 NodeSeek 上运行。已有 Stay 的用户可直接继续导入。
 2. 按下方「Stay 构建」生成 `NodeSeek-Flow-Stay.user.js` 和 `NodeSeek-Flow-Safari.css`。将 CSS 放入长期保留的本地目录，例如 `~/Documents/NodeSeek-Flow/`。
-3. 在 Stay 的脚本库中选择导入本地脚本，导入 `NodeSeek-Flow-Stay.user.js`。也可新建脚本，将文件完整内容粘贴到编辑器并保存。启用 `NodeSeek Flow (Stay local)`，关闭当前脚本库中其他 NodeSeek 外观脚本，包括 Nodeseek Pro 和另一份 NodeSeek Flow。
+3. 在 Stay 中导入 `NodeSeek-Flow-Stay.user.js`，通过本机 HTTP 地址导入的实测流程见下方「Stay 构建」。启用 `NodeSeek Flow (Stay local)`，关闭当前脚本库中其他 NodeSeek 外观脚本，包括 Nodeseek Pro 和另一份 NodeSeek Flow。
 4. 打开 Safari「设置 → 高级 → 样式表」，选择「其他…」，选中保存的 `NodeSeek-Flow-Safari.css`。Safari 已使用自定义样式表时，先把此文件的 CSS 追加到现有文件，再继续选用合并后的文件。该设置使用一个样式表文件。
 5. 刷新 NodeSeek，打开 Safari 工具栏的 Stay 菜单，选择「NodeSeek Flow · 设置」调整主题，再测试列表翻页和打开帖子。设置页也可通过 `https://www.nodeseek.com/?flow-userscript=options` 打开。
 6. 这个版本通过本地构建更新。在 Stay 中关闭该脚本的自动更新，更新时重新构建并替换原脚本内容，保留同一脚本记录以沿用设置。同步替换 CSS，并保持 Safari 选用的文件路径有效。
@@ -141,6 +141,19 @@ npm run check:stay
 ```
 
 输出 `dist-userscript/NodeSeek-Flow-Stay.user.js` 和 `dist-userscript/NodeSeek-Flow-Safari.css`，安装步骤见上方「Safari / Stay」。构建包含全部共用代码与资源，可直接导入 Stay。适配层沿用 Stay 脚本 UUID 对应的存储空间，处理跨页面存储、设置菜单更新及 Safari 后台标签页挂起后的接续。
+
+也可通过本机 HTTP 地址导入，这是本次 macOS 实测采用的方式。在构建目录启动临时服务器，并让终端保持运行。
+
+```sh
+cd dist-userscript
+python3 -m http.server 8767 --bind 127.0.0.1
+```
+
+把下面完整地址粘贴到 Safari 地址栏并打开，在 Stay 的安装界面确认导入。导入完成后，在终端按 Control+C 关闭临时服务器。
+
+```text
+stay://x-callback-url/install?scriptURL=http%3A%2F%2F127.0.0.1%3A8767%2FNodeSeek-Flow-Stay.user.js
+```
 
 ### Greasy Fork 构建
 
