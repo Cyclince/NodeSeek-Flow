@@ -1,0 +1,20 @@
+/* Standard keeps the existing layout; compact only changes reading spacing. */
+html[data-flow-style][data-flow-list-page][data-flow-reading-density="compact"] #nsk-body-left .post-list .post-list-item {
+  padding-block:8px;gap:14px;align-items:center;min-height:0;
+}
+html[data-flow-style][data-flow-list-page][data-flow-reading-density="compact"] #nsk-body-left .post-list .post-list-item>a:has(.avatar-normal) {margin-top:0}
+html[data-flow-style][data-flow-list-page][data-flow-reading-density="compact"] #nsk-body-left .post-list .post-info {margin-top:2px;min-height:26px}
+html[data-flow-style][data-flow-list-page][data-flow-reading-density="compact"] #nsk-body-left .post-list-controler {padding-block:8px}
+html[data-flow-style][data-flow-page="post"][data-flow-reading-density="compact"] .nsk-post {padding-top:14px}
+html[data-flow-style][data-flow-page="post"][data-flow-reading-density="compact"] .nsk-post .post-title h1 {margin-bottom:8px}
+html[data-flow-style][data-flow-page="post"][data-flow-reading-density="compact"] .post-title:has(.flow-early-toggle) {padding-bottom:8px}
+html[data-flow-style][data-flow-page="post"][data-flow-reading-density="compact"] .nsk-post .post-content {margin-block:14px}
+html[data-flow-style][data-flow-page="post"][data-flow-reading-density="compact"] .nsk-post .post-content :is(h2,h3,h4) {margin-top:18px;margin-bottom:10px}
+html[data-flow-style][data-flow-page="post"][data-flow-reading-density="compact"] .comment-container .comments>.content-item {padding-block:14px}
+html[data-flow-style][data-flow-page="post"][data-flow-reading-density="compact"] .comments>.content-item>.post-content {margin-top:12px}
+html[data-flow-style][data-flow-page="post"][data-flow-reading-density="compact"] .flow-comments-heading {padding-block:12px}
+@media(max-width:600px) {
+  html[data-flow-style][data-flow-list-page][data-flow-reading-density="compact"] #nsk-body-left .post-list .post-list-item {gap:10px}
+  html[data-flow-style][data-flow-list-page][data-flow-reading-density="compact"] #nsk-body-left .post-list .post-list-item>a:has(.avatar-normal) {flex-basis:30px}
+  html[data-flow-style][data-flow-list-page][data-flow-reading-density="compact"] #nsk-body-left .post-list .avatar-normal {width:30px;height:30px}
+}

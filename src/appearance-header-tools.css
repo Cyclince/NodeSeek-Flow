@@ -1,0 +1,52 @@
+
+html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu{--flow-tool-nav-gap:16px}
+html[data-flow-style]:is([data-flow-page=profile],[data-flow-page=settings]) #nsk-head:has(.flow-ut-nav) .nav-menu{--flow-tool-nav-gap:12px}
+html[data-flow-style] #nsk-head:has(.flow-ut-nav) .flow-ut-nav{position:relative;flex:none;margin-left:8px;height:auto}
+html[data-flow-style] #nsk-head:has(.flow-ut-nav) .flow-ut-nav::before{content:'';position:absolute;width:1px;height:16px;left:calc(-4px - var(--flow-tool-nav-gap)/2);top:50%;transform:translateY(-50%);background:var(--flow-line);pointer-events:none}
+html[data-flow-style] #nsk-head:has(.flow-ut-nav) :is(.flow-ut-launcher,.flow-lf-launcher){font:400 var(--flow-type-12)/18px var(--flow-font-sans);display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:8px!important;border-radius:6px;color:var(--flow-muted)}
+html[data-flow-style] #nsk-head:has(.flow-ut-nav) :is(.flow-ut-launcher,.flow-lf-launcher)>span{color:var(--flow-text)}
+html[data-flow-style] #nsk-head:has(.flow-ut-nav) :is(.flow-ut-launcher,.flow-lf-launcher)>svg{width:17px;height:17px;flex:none}
+html[data-flow-style] #nsk-head:has(.flow-ut-nav) :is(.flow-ut-launcher,.flow-lf-launcher):focus-visible{outline:2px solid var(--flow-muted);outline-offset:-2px}
+@media(min-width:901px){
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .flow-ut-launcher{padding-right:4px!important}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .flow-ut-nav+.flow-lf-header{margin-left:calc(4px - var(--flow-tool-nav-gap))}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .flow-ut-nav+.flow-lf-header .flow-lf-launcher{padding-left:4px!important}
+}
+@media(max-width:900px){
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu{--flow-tool-nav-gap:8px}
+ html[data-flow-style]:is([data-flow-page=profile],[data-flow-page=settings]) #nsk-head:has(.flow-ut-nav) .nav-menu{--flow-tool-nav-gap:12px}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) :is(.flow-ut-launcher,.flow-lf-launcher)>span{display:none}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) :is(.flow-ut-launcher,.flow-lf-launcher){width:36px;height:36px;padding:0!important}
+}
+@media(max-width:700px){
+ html[data-flow-style] #nsk-head{flex-wrap:wrap;gap:10px 8px;padding-block:12px}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .site-title{margin-right:0}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu{display:contents}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu>li{order:6}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu>li:has(>a[href*="deepflood"]){order:1;margin-left:auto;font-size:var(--flow-type-12)}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu>.flow-ut-nav{order:2;margin-left:auto}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .flow-ut-nav::before{display:none}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu>.flow-lf-header{order:3;height:auto}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .color-theme-switcher{order:4;position:static!important;padding:0!important;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;min-height:36px;margin:0}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .search-box{order:5;flex:1 0 100%;width:100%;max-width:none;margin:0}
+}
+@media(max-width:480px){html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu>li:has(>a[href*="deepflood"]){display:none}}
+@media(pointer:coarse){html[data-flow-style] #nsk-head:has(.flow-ut-nav) :is(.flow-ut-launcher,.flow-lf-launcher){min-height:44px}}
+@media(max-width:900px) and (pointer:coarse){html[data-flow-style] #nsk-head:has(.flow-ut-nav) :is(.flow-ut-launcher,.flow-lf-launcher){width:44px;height:44px}}
+@media(max-width:700px) and (pointer:coarse){html[data-flow-style] #nsk-head:has(.flow-ut-nav) .color-theme-switcher{width:44px;min-height:44px}}
+
+
+@media(max-width:480px){
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .site-title{flex:1 0 calc(100% - 52px);min-width:0}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .color-theme-switcher{order:1}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .search-box{order:2;flex:1 0 calc(100% - 88px);min-width:0;width:0;height:36px}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .search-box input{min-width:0;width:100%}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu>.flow-ut-nav{order:3;margin-left:0}
+ html[data-flow-style] #nsk-head:has(.flow-ut-nav) .nav-menu>.flow-lf-header{order:4}
+}
+@media(max-width:480px) and (pointer:coarse){html[data-flow-style] #nsk-head:has(.flow-ut-nav) .search-box{flex-basis:calc(100% - 104px);height:44px}}
+
+/* Hide duplicate categories only where another category menu exists. */
+html[data-flow-style][data-flow-separate-categories] #nsk-head .nav-menu>li:has(>a[href^="/categories/"]),
+html[data-flow-style][data-flow-separate-categories] #nsk-head .nav-menu>a[href^="/categories/"]{display:none!important}
+html[data-flow-style] #nsk-head [data-flow-header-shell] button:disabled{opacity:1;cursor:progress}

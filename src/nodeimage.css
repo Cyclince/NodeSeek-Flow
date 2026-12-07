@@ -1,0 +1,117 @@
+
+html[data-flow-style] .flow-ni-strip{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-width:0;min-height:32px;box-sizing:border-box;padding:0 11px;border:1px solid var(--flow-line);border-top:1px dashed var(--flow-line);border-radius:0 0 8px 8px;background:var(--flow-soft);color:var(--flow-secondary);font:400 var(--flow-type-12)/1.5 var(--flow-font-sans)}
+
+html[data-flow-style] .md-editor{--flow-ni-border:var(--flow-editor-input-border,var(--flow-line));--flow-ni-focus-border:var(--flow-control-focus-border)}
+html[data-flow-style] .message-input{--flow-ni-border:var(--flow-notification-line,var(--flow-line));--flow-ni-focus-border:var(--flow-control-focus-border)}
+html[data-flow-style] [data-flow-ni-input]+.flow-ni-strip{border-inline-color:var(--flow-ni-border);border-bottom-color:var(--flow-ni-border)}
+html[data-flow-style] [data-flow-ni-input]:is(:focus,:focus-within,.CodeMirror-focused)+.flow-ni-strip,
+html[data-flow-style] [data-flow-ni-input]+.flow-ni-strip:focus-within{border-inline-color:var(--flow-ni-focus-border);border-bottom-color:var(--flow-ni-focus-border)}
+/* Markdown private messages already have one boundary around both parts. */
+html[data-flow-style] .message-input .cm-wrapper>.flow-ni-strip{border-inline:0;border-bottom:0;border-radius:0}
+@media(forced-colors:active){html[data-flow-style] :is(.md-editor,.message-input){--flow-ni-focus-border:Highlight}}
+html[data-flow-style] .flow-ni-strip:has(.flow-ni-pick:not([hidden])){cursor:pointer}
+html[data-flow-style] .flow-ni-strip button{display:inline-flex;align-items:center;gap:6px;min-height:30px;border:0;border-radius:4px;background:transparent;color:inherit;padding:2px;font:inherit;cursor:pointer}
+html[data-flow-style] .flow-ni-strip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+html[data-flow-style] .flow-ni-strip button:hover{color:var(--flow-text);text-decoration:underline}
+html[data-flow-style] .flow-ni-strip button:focus-visible{outline:2px solid var(--flow-muted);outline-offset:-2px}
+html[data-flow-style] .flow-ni-strip [hidden],html[data-flow-style] [data-flow-ni-picker]{display:none!important}
+html[data-flow-style] .flow-ni-actions{display:inline-flex;flex-wrap:wrap;gap:8px}
+html[data-flow-style] :is(.md-editor,.message-input) [data-flow-ni-input]{border-bottom:0!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+html[data-flow-style] :is(#code-mirror-editor,#cm-editor-wrapper,.cm-wrapper):has(>[data-flow-ni-input]){display:flex;flex-direction:column;min-height:0;min-width:0}
+html[data-flow-style] :is(#code-mirror-editor,#cm-editor-wrapper,.cm-wrapper)>[data-flow-ni-input]{flex:1 1 auto;min-height:80px}
+html[data-flow-style] .flow-ni-strip{flex:none}
+html[data-flow-style] .message-input>.flow-ni-strip{grid-column:1}
+html[data-flow-style] .message-input[data-flow-compose-view=split][data-flow-compose-plain=true]>.flow-ni-strip{grid-row:3}
+@media(max-width:600px){html[data-flow-style] #nsk-frame .nsk-notification .message-input[data-flow-compose-view=split][data-flow-compose-plain=true]:has(>.flow-ni-strip)>.flow-compose-preview{grid-row:4}}
+@media(max-width:700px),(pointer:coarse){html[data-flow-style] .flow-ni-strip,html[data-flow-style] .flow-ni-strip button{min-height:44px}}
+
+
+html[data-flow-style] .flow-ni-strip.flow-ni-auth {
+  --ni-edge: color-mix(in srgb, var(--flow-secondary) 36%, var(--flow-surface));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--flow-surface) 64%, var(--flow-soft));
+}
+
+html[data-flow-style] .flow-ni-auth .flow-ni-message {
+  flex: 1 1 10em;
+  color: var(--flow-secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+html[data-flow-style] .flow-ni-auth .flow-ni-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  max-width: 100%;
+}
+
+html[data-flow-style] .flow-ni-strip.flow-ni-auth button[data-ni-tone] {
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--flow-secondary);
+  text-decoration: none;
+}
+html[data-flow-style] .flow-ni-strip.flow-ni-auth button[data-ni-tone="primary"] {
+  background: var(--flow-text);
+  color: var(--flow-surface);
+  font-weight: 600;
+}
+html[data-flow-style] .flow-ni-strip.flow-ni-auth button[data-ni-tone="secondary"] {
+  background: var(--flow-surface);
+  color: var(--flow-text);
+  border-color: var(--ni-edge);
+}
+html[data-flow-style] .flow-ni-strip.flow-ni-auth button[data-ni-tone="quiet"] {
+  padding-inline: 6px;
+}
+html[data-flow-style] .flow-ni-strip.flow-ni-auth button[data-ni-tone]:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+html[data-flow-style] .flow-ni-strip.flow-ni-auth button[data-ni-tone]:focus-visible {
+  outline: 2px solid var(--flow-secondary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+  html[data-flow-style] .flow-ni-strip.flow-ni-auth button[data-ni-tone] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  html[data-flow-style] .flow-ni-strip.flow-ni-auth button[data-ni-tone] {
+    padding-inline: 5px;
+  }
+}
+
+
+html[data-flow-style] .flow-ni-header-status{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1 1 90px;min-width:0;min-height:30px;align-self:stretch;margin-left:auto;text-align:right;color:var(--flow-secondary);font:400 var(--flow-type-12)/18px var(--flow-font-sans);overflow-wrap:anywhere}
+html[data-flow-style] .flow-ni-strip>.flow-ni-header-status{order:2}
+html[data-flow-style] :is(.md-editor,.message-input)>.flow-ni-header-status{grid-column:1/-1;padding:0 12px}
+html[data-flow-style] .flow-ni-header-status:empty{display:none}
+html[data-flow-style] .flow-ni-header-status :is(.flow-ni-message,#nodeimage-status){margin:0!important;padding:0!important;max-width:100%;height:auto!important;min-height:0;font:inherit!important;line-height:18px!important;white-space:normal;overflow-wrap:anywhere;transition:none!important}
+html[data-flow-style] .flow-ni-header-status :is(.flow-ni-message[data-state=success],#nodeimage-status:not(.error):not(.info)){color:#0078ff!important}
+html[data-flow-style] .flow-ni-header-status :is(.flow-ni-message[data-state=uploading],#nodeimage-status.info){color:#0078ff!important}
+html[data-flow-style] .flow-ni-header-status :is(.flow-ni-message[data-state=failed],#nodeimage-status.error){color:#f56c6c!important}
+@media(max-width:700px),(pointer:coarse){html[data-flow-style] .flow-ni-header-status{min-height:44px}}
+
+/* Temporary visual feedback is excluded from the actual document and undo history. */
+html[data-flow-style] .flow-ni-inline-progress{color:var(--flow-text);font:inherit;white-space:pre;pointer-events:none;user-select:none}
+html[data-flow-style] .flow-ni-plain-progress{position:fixed;z-index:100020;overflow:hidden;background:var(--flow-surface)}
+html[data-flow-style] textarea.flow-ni-plain-pending{padding-top:calc(var(--flow-ni-progress-padding,14px) + var(--flow-ni-progress-line,22px))!important}
+
+/* A visual upload bookmark does not make an empty CodeMirror document nonempty. */
+html[data-flow-style] :is(.md-editor,.message-input) .CodeMirror.flow-ni-upload-pending .CodeMirror-placeholder{visibility:hidden!important}

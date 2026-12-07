@@ -1,0 +1,92 @@
+
+html[data-flow-style] .flow-rul-entry{--flow-rul-blue:#365f88;--flow-rul-blue-line:#b8cde2;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;margin:0;border:1px solid var(--flow-rul-blue-line);border-radius:6px;background:transparent;color:var(--flow-rul-blue);font:500 var(--flow-type-12)/1.5 var(--flow-font-sans);white-space:nowrap;cursor:pointer;box-shadow:none}
+html[data-flow-style=dark] .flow-rul-entry{--flow-rul-blue:#bdd7ef;--flow-rul-blue-line:#4c6983}
+html[data-flow-style] .flow-rul-profile-tools{display:flex;gap:8px;align-self:center;margin-left:auto}
+html[data-flow-style] .head-container>.flow-ut-profile-tools[data-flow-rulings-group]{gap:8px}
+html[data-flow-style] .head-container>.flow-ut-profile-tools>.flow-rul-entry{min-height:32px;padding:6px 12px}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group[data-flow-rulings-group]{grid-template-columns:repeat(5,minmax(0,1fr))}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group>.flow-rul-entry{order:3;background:transparent;border-color:var(--flow-rul-blue-line);color:var(--flow-rul-blue)}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group[data-flow-rulings-group]>[data-flow-profile-action=transfer]{order:4;grid-column:auto}
+html[data-flow-style] .flow-rul-dialog{--flow-rul-positive:#258777;--flow-rul-negative:#b84f5e;--flow-rul-link:#466b8b;box-sizing:border-box;width:min(640px,calc(100vw - 32px));height:fit-content;max-width:none;max-height:min(720px,calc(100dvh - 64px));margin:auto;padding:0 22px;border:1px solid var(--flow-line);border-radius:10px;background:var(--flow-surface);color:var(--flow-text);box-shadow:0 18px 60px rgb(0 0 0 / 16%);overflow:hidden;font:400 var(--flow-type-13)/1.6 var(--flow-font-sans);text-align:left}
+html[data-flow-style] .flow-rul-dialog[open]{display:flex;flex-direction:column}
+html[data-flow-style=dark] .flow-rul-dialog{--flow-rul-positive:#82cab7;--flow-rul-negative:#e3979e;--flow-rul-link:#adc5dd;box-shadow:none}
+html[data-flow-style] .flow-rul-dialog::backdrop{background:rgb(15 23 42 / 34%)}
+html[data-flow-style] .flow-rul-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex:none;padding:20px 0 12px}
+html[data-flow-style] .flow-rul-identity{display:flex;align-items:flex-start;gap:12px;min-width:0}
+html[data-flow-style] .flow-rul-avatar{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;overflow:hidden;border-radius:8px;background:var(--flow-soft);color:var(--flow-muted);font-size:var(--flow-type-18)}
+html[data-flow-style] .flow-rul-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border:0}
+html[data-flow-style] .flow-rul-name{margin:0;padding:0;font:650 var(--flow-type-18)/1.5 var(--flow-font-sans);color:var(--flow-text);overflow-wrap:anywhere}
+html[data-flow-style] .flow-rul-dialog button{font-family:inherit;box-shadow:none;cursor:pointer}
+html[data-flow-style] .flow-rul-close{display:grid;place-items:center;width:36px;height:36px;padding:0;flex:none;border:0;border-radius:4px;background:transparent;color:var(--flow-muted)}
+html[data-flow-style] .flow-rul-close svg{width:20px;height:20px}
+html[data-flow-style] .flow-rul-tabs{display:flex;flex:none;border-bottom:1px solid var(--flow-line);gap:16px}
+html[data-flow-style] .flow-rul-tabs[hidden]{display:none}
+html[data-flow-style] .flow-rul-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;flex:none;min-width:56px;min-height:42px;padding:8px 2px 10px;border:0;border-radius:0;background:transparent;color:var(--flow-muted);font:400 var(--flow-type-13)/1.6 var(--flow-font-sans)}
+html[data-flow-style] .flow-rul-tab>span{font:400 var(--flow-type-12)/1.6 var(--flow-font-sans);font-variant-numeric:tabular-nums}
+html[data-flow-style] .flow-rul-tab[aria-selected=true]{color:var(--flow-text);font-weight:650}
+html[data-flow-style] .flow-rul-tab[aria-selected=true]:after{content:'';position:absolute;bottom:-1px;height:2px;inset-inline:0;background:var(--flow-text);border-radius:2px}
+html[data-flow-style] .flow-rul-list{position:relative;box-sizing:border-box;flex:0 1 auto;height:var(--flow-rul-content-height,190px);min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:transparent transparent;margin-right:-14px;padding:0 14px 12px 0;outline:none}
+html[data-flow-style] .flow-rul-record{display:flow-root;padding:16px 0 8px;border-bottom:1px solid var(--flow-line);overflow-wrap:anywhere}
+html[data-flow-style] .flow-rul-record:last-child{border-bottom:0}
+html[data-flow-style] .flow-rul-main{min-width:0}
+html[data-flow-style] .flow-rul-main>*{margin:0}
+html[data-flow-style] .flow-rul-main>*+*{margin-top:8px}
+html[data-flow-style] .flow-rul-badge{display:table;width:max-content;max-width:100%;padding:2px 8px;border-radius:6px;font:600 var(--flow-type-11)/1.65 var(--flow-font-sans);color:var(--flow-secondary);background:var(--flow-soft)}
+html[data-flow-style] .flow-rul-badge[data-category=reward]{color:var(--flow-rul-positive);background:color-mix(in srgb,var(--flow-rul-positive) 8%,var(--flow-surface))}
+html[data-flow-style] .flow-rul-badge[data-category=penalty]{color:var(--flow-rul-negative);background:color-mix(in srgb,var(--flow-rul-negative) 8%,var(--flow-surface))}
+html[data-flow-style] .flow-rul-groups{display:flex;flex-direction:column;gap:6px;overflow:hidden}
+html[data-flow-style] .flow-rul-group{display:flex;align-items:baseline;gap:12px;min-width:0}
+html[data-flow-style] .flow-rul-scope{flex:none;color:var(--flow-muted);font-size:var(--flow-type-12)}
+html[data-flow-style] .flow-rul-actions{min-width:0;font:600 var(--flow-type-13)/1.7 var(--flow-font-sans)}
+html[data-flow-style] .flow-rul-action{display:inline-block;max-width:100%;vertical-align:baseline}
+html[data-flow-style] .flow-rul-separator{color:var(--flow-muted);font-weight:400}
+html[data-flow-style] .flow-rul-new-title{padding:6px 10px;border-left:2px solid var(--flow-line);background:var(--flow-soft);font:400 var(--flow-type-13)/1.65 var(--flow-font-sans);clear:both}
+html[data-flow-style] .flow-rul-title-label{color:var(--flow-muted)}
+html[data-flow-style] :is(.flow-rul-reason,.flow-rul-fallback){font:400 var(--flow-type-13)/1.7 var(--flow-font-sans);white-space:pre-wrap;color:var(--flow-text)}
+html[data-flow-style] .flow-rul-fallback{color:var(--flow-muted)}
+html[data-flow-style] .flow-rul-amounts{float:right;display:flex;flex-direction:column;gap:3px;max-width:45%;margin:0 0 8px 18px;text-align:right}
+html[data-flow-style] .flow-rul-amount{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;flex-wrap:wrap}
+html[data-flow-style] .flow-rul-number{font:650 var(--flow-type-20)/1.3 var(--flow-font-sans);font-variant-numeric:tabular-nums}
+html[data-flow-style] .flow-rul-unit{font:400 var(--flow-type-12)/1.5 var(--flow-font-sans)}
+html[data-flow-style] .flow-rul-positive{color:var(--flow-rul-positive)}
+html[data-flow-style] .flow-rul-negative{color:var(--flow-rul-negative)}
+html[data-flow-style] .flow-rul-footer{clear:both;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 14px;padding-top:8px;color:var(--flow-muted);font:400 var(--flow-type-12)/1.6 var(--flow-font-sans)}
+html[data-flow-style] :is(.flow-rul-meta,.flow-rul-links){display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+html[data-flow-style] .flow-rul-links{margin-left:auto}
+html[data-flow-style] .flow-rul-link{display:inline-flex;align-items:center;gap:4px;min-height:24px;color:var(--flow-rul-link);font:400 var(--flow-type-12)/1.6 var(--flow-font-sans);text-decoration:none;background:transparent}
+html[data-flow-style] .flow-rul-link svg{width:12px;height:12px;flex:none}
+html[data-flow-style] .flow-rul-link:hover{color:var(--flow-rul-link);text-decoration:underline;text-underline-offset:3px;background:transparent}
+html[data-flow-style] .flow-rul-status{padding:24px 8px;text-align:center;color:var(--flow-muted);font-size:var(--flow-type-13)}
+html[data-flow-style] .flow-rul-status[hidden]{display:none}
+html[data-flow-style] .flow-rul-retry{margin-left:8px;min-height:32px;border:0;padding:4px 8px;border-radius:4px;background:var(--flow-soft);color:var(--flow-text);font:inherit}
+html[data-flow-style] :is(.flow-rul-dialog button,.flow-rul-entry,.flow-rul-link):focus-visible{outline:2px solid var(--flow-muted);outline-offset:2px}
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] :is(.flow-rul-close,.flow-rul-link,.flow-rul-retry,.flow-rul-entry){min-height:44px}html[data-flow-style] .flow-rul-close{width:44px}}
+@media(max-width:600px){html[data-flow-style] .flow-rul-dialog{width:calc(100vw - 24px);max-height:90dvh;padding:0 16px}html[data-flow-style] .flow-rul-header{padding:14px 0 8px}html[data-flow-style] .flow-rul-meta{gap:2px 10px}html[data-flow-style] .flow-rul-profile-tools{flex-basis:100%;margin:8px 0 0}html[data-flow-style] [data-flow-profile-card] .usercard-button-group[data-flow-rulings-group]{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-flow-style] [data-flow-profile-card] .usercard-button-group[data-flow-rulings-group]>[data-flow-profile-action=transfer]{grid-column:2}}
+
+
+html[data-flow-style] .flow-rul-entry:hover,html[data-flow-style] [data-flow-profile-card] .usercard-button-group>.flow-rul-entry:hover{background:transparent;border-color:var(--flow-rul-blue);color:var(--flow-rul-blue);text-decoration:none}
+html[data-flow-style] .flow-rul-titles{min-width:0;flex:1}
+html[data-flow-style] .flow-rul-name-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
+html[data-flow-style] .flow-rul-bio{margin:3px 0 0;color:var(--flow-secondary);font:400 var(--flow-type-12)/1.6 var(--flow-font-sans);overflow-wrap:anywhere;white-space:pre-wrap}
+html[data-flow-style] .flow-rul-role{display:inline-flex;align-items:center;box-sizing:border-box;min-height:20px;padding:0 5px;border-radius:3px;font:400 var(--flow-type-12)/18px var(--flow-font-sans)}
+html[data-flow-style] .flow-rul-name-line .flow-user-level{width:auto;min-width:36px;height:20px;font-size:var(--flow-type-12);line-height:18px;padding:0 6px;border-radius:4px}
+html[data-flow-style] .flow-rul-name-line .flow-user-level[data-with-tenure]{padding:0;border:0}
+html[data-flow-style] .flow-rul-name-line .flow-user-level-value{min-width:36px;height:20px;padding:0 6px;line-height:18px}
+html[data-flow-style] .flow-rul-name-line .flow-user-tenure{height:20px;font-size:var(--flow-type-12);line-height:18px}
+html[data-flow-style] .flow-rul-name-line .flow-ut-chip{--flow-badge-height:20px;--flow-badge-text:var(--flow-type-12);--flow-badge-icon:12px;cursor:default;margin:0}
+html[data-flow-style] .flow-rul-empty{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:178px;padding:16px;color:var(--flow-muted)}
+html[data-flow-style] .flow-rul-tabs:not([hidden])+.flow-rul-list .flow-rul-empty{min-height:0;height:100%;padding:24px 8px;gap:10px}
+html[data-flow-style] .flow-rul-tabs:not([hidden])+.flow-rul-list .flow-rul-empty-icon{width:48px;height:48px;padding:12px}
+html[data-flow-style] .flow-rul-items:empty{display:none}
+html[data-flow-style] .flow-rul-empty-icon{display:grid;place-items:center;box-sizing:border-box;width:68px;height:68px;border-radius:50%;padding:16px;background:var(--flow-soft);color:var(--flow-muted);flex:none}
+html[data-flow-style] .flow-rul-empty-icon svg{width:100%;height:100%}
+html[data-flow-style] .flow-rul-height-probe{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none}
+html[data-flow-style] .flow-rul-list.flow-rul-scrolling{scrollbar-color:var(--flow-line) transparent}
+html[data-flow-style] .flow-rul-list::-webkit-scrollbar{width:6px}
+html[data-flow-style] .flow-rul-list::-webkit-scrollbar-thumb{background:transparent;border-radius:5px}
+html[data-flow-style] .flow-rul-list.flow-rul-scrolling::-webkit-scrollbar-thumb{background:var(--flow-line)}
+html[data-flow-style] .flow-rul-list:focus-visible{outline:1px solid var(--flow-muted);outline-offset:-2px}
+@media(max-width:600px){html[data-flow-style] .flow-rul-tabs{gap:12px}html[data-flow-style] .flow-rul-tab{min-width:48px}}
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] .flow-rul-tab{min-height:44px}}
+@media(forced-colors:active){html[data-flow-style] .flow-rul-list{scrollbar-color:auto}html[data-flow-style] .flow-rul-list::-webkit-scrollbar-thumb{background:CanvasText}}
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] .head-container>.flow-ut-profile-tools>.flow-rul-entry{min-height:44px}}

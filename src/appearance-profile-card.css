@@ -1,0 +1,91 @@
+
+html[data-flow-style] :is(.hover-user-card,.flow-profile-pending)[data-flow-profile-card]{position:fixed!important;z-index:10008;width:400px!important;max-width:calc(100vw - 24px);max-height:var(--flow-profile-height,calc(100dvh - 24px));left:var(--flow-profile-x,12px)!important;top:var(--flow-profile-y,12px)!important;box-sizing:border-box;border:1px solid var(--flow-line);border-radius:10px!important;box-shadow:0 8px 28px rgb(15 23 42 / 10%)!important;background:var(--flow-surface)!important;color:var(--flow-text);overflow:auto!important;text-align:left}
+html[data-flow-style="dark"] :is(.hover-user-card,.flow-profile-pending)[data-flow-profile-card]{box-shadow:none!important}
+html[data-flow-style] [data-flow-profile-card] .user-head{display:flex;align-items:flex-start;gap:12px;padding:18px 40px 0 20px;margin:0}
+html[data-flow-style] [data-flow-profile-card] .user-head>a{position:relative;box-sizing:border-box;flex:0 0 44px;width:44px;height:44px;display:block;margin:0!important;padding:0!important;line-height:0}
+html[data-flow-style] [data-flow-profile-card] .user-head img.avatar-normal{box-sizing:border-box;width:44px!important;height:44px!important;max-width:none;margin:0!important;padding:0;border:0;display:block;object-fit:cover;border-radius:8px!important}
+html[data-flow-style] [data-flow-profile-card] .user-head .menu{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;flex:1;min-width:0;padding:0}
+html[data-flow-style] [data-flow-profile-card] .user-head .menu .Username{font:650 var(--flow-type-18)/1.5 var(--flow-font-sans)!important;letter-spacing:normal;margin:0!important;padding:0!important;overflow-wrap:anywhere;color:var(--flow-text)}
+html[data-flow-style] [data-flow-profile-card] .user-head .menu>div{width:100%;color:var(--flow-secondary)!important;font-size:var(--flow-type-12);line-height:1.6;overflow-wrap:anywhere;margin:0}
+html[data-flow-style] [data-flow-profile-card] .flow-profile-roles{display:contents}
+html[data-flow-style] [data-flow-profile-card] .flow-profile-roles>.role-tag{display:inline-flex;align-items:center;flex:none;box-sizing:border-box;min-height:20px;margin:0;padding:0 6px;font-size:var(--flow-type-12);font-weight:400;line-height:18px;max-width:100%}
+html[data-flow-style] [data-flow-profile-card] .flow-profile-roles>.role-tag>span{white-space:normal;overflow-wrap:anywhere}
+html[data-flow-style] [data-flow-profile-card] .flow-profile-roles>.role-recycler{padding-left:26px;padding-right:10px}
+html[data-flow-style] [data-flow-profile-card] :is(a,.closeBtn):hover{background:transparent;color:inherit;filter:none}
+html[data-flow-style] [data-flow-profile-card] :is(.Username,.flow-profile-title):hover{text-decoration:underline;text-underline-offset:3px}
+html[data-flow-style] [data-flow-profile-card] :is(a,.closeBtn):focus-visible{outline:2px solid var(--flow-muted);outline-offset:3px}
+html[data-flow-style] [data-flow-profile-card] .user-stat{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 20px 0!important;padding:14px 0!important;border:0;border-top:1px solid var(--flow-line)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:var(--flow-text)!important}
+html[data-flow-style] [data-flow-profile-card] .stat-block{display:contents!important}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-level-row]{display:none!important}
+html[data-flow-style] [data-flow-profile-card] .stat-block>div{min-width:0;margin:0!important}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-order="0"]{order:0}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-order="1"]{order:1}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-order="2"]{order:2}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-order="3"]{order:3}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-order="4"]{order:4}
+html[data-flow-style] [data-flow-profile-card] .stat-block svg{display:none}
+html[data-flow-style] [data-flow-profile-card] .stat-block a{display:block;padding:0;background:transparent;color:var(--flow-text)!important}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-value]{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;font-size:0!important;line-height:0}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-value]:before{content:attr(data-flow-profile-value);font-size:var(--flow-type-15);font-weight:600;line-height:1.5;color:var(--flow-text);font-variant-numeric:tabular-nums}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-value]:after{content:attr(data-flow-profile-label);font-size:var(--flow-type-12);line-height:1.6;color:var(--flow-muted)}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 20px 18px;padding:0!important}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group>:is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-width:0;width:100%;min-height:36px;margin:0!important;padding:0 6px;border-radius:6px;font:500 var(--flow-type-12)/1.5 var(--flow-font-sans);white-space:nowrap;text-decoration:none;box-shadow:none;background:transparent;color:var(--flow-text);border:1px solid transparent;cursor:pointer}
+/* Cover the native inline background without changing its style attribute. */
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group>[data-flow-profile-action="follow"]{order:0;border-color:var(--flow-line);background-image:linear-gradient(var(--flow-surface),var(--flow-surface))!important;color:var(--flow-text)!important}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-action="follow"][data-flow-profile-followed="false"]:before{content:'';width:12px;height:12px;flex:none;background:linear-gradient(currentColor,currentColor) center/10px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 10px no-repeat}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group>[data-flow-profile-action="follow"][data-flow-profile-followed="true"]{font-size:0;background-image:linear-gradient(var(--flow-soft),var(--flow-soft))!important;color:var(--flow-secondary)!important}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-followed="true"]:after{content:'已关注';font-size:var(--flow-type-12)}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group>[data-flow-profile-action="message"]{order:1;border-color:var(--flow-line);background-image:linear-gradient(var(--flow-surface),var(--flow-surface))!important;color:var(--flow-text)!important}
+html[data-flow-style] [data-flow-profile-card] [data-flow-profile-action="message"]:before{content:'';width:14px;height:14px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group>:is([data-flow-profile-action="follow"],[data-flow-profile-action="message"]):hover{border-color:var(--flow-muted)}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group>[data-flow-profile-action="transfer"]{order:3;grid-column:4;justify-content:flex-end;background:transparent!important;color:var(--flow-muted)!important}
+html[data-flow-style] [data-flow-profile-card] .usercard-button-group>.flow-profile-block{order:2;--flow-block-ink:#a54545;color:var(--flow-block-ink);border-color:color-mix(in srgb,var(--flow-block-ink) 32%,var(--flow-surface));background:transparent}
+html[data-flow-style=dark] [data-flow-profile-card] .usercard-button-group>.flow-profile-block{--flow-block-ink:#e5aaaa}
+html[data-flow-style] [data-flow-profile-card] .flow-profile-block[data-blocked=true]{background:color-mix(in srgb,var(--flow-block-ink) 6%,var(--flow-surface))}
+html[data-flow-style] [data-flow-profile-card] .flow-profile-block:hover:not([aria-disabled=true]){border-color:var(--flow-block-ink)}
+html[data-flow-style] [data-flow-profile-card] .flow-profile-block svg{width:14px;height:14px;flex:none}
+html[data-flow-style] [data-flow-profile-card] .flow-profile-block[aria-busy=true]{opacity:.7;cursor:progress}
+html[data-flow-style] [data-flow-profile-card] .flow-profile-block:disabled{opacity:.6;cursor:default}
+html[data-flow-style] .flow-profile-block-spinner{animation:flow-block-spin .9s linear infinite}
+@keyframes flow-block-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html[data-flow-style] .flow-profile-block-spinner{animation:none}}
+html[data-flow-style] .flow-profile-block-feedback{margin:-6px 20px 16px;font-size:var(--flow-type-12);line-height:1.6;color:var(--flow-secondary)}
+html[data-flow-style] .flow-profile-block-feedback button{font:inherit;color:inherit;background:transparent;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html[data-flow-style] [data-flow-profile-card] button:focus-visible{outline:2px solid var(--flow-muted);outline-offset:3px}
+html[data-flow-style] [data-flow-profile-card] .Username:focus-visible{outline:none;text-decoration:underline;text-underline-offset:3px}
+html[data-flow-style] .post-list-item a:has(>img.avatar-normal){display:inline-flex;line-height:0;vertical-align:top}
+html[data-flow-style] .post-list-item a>img.avatar-normal{display:block}
+html[data-flow-style] a[data-flow-profile-anchor]:hover{outline:2px solid var(--flow-line);outline-offset:2px;border-radius:6px}
+html[data-flow-style] [data-flow-profile-card] .closeBtn{display:flex;align-items:center;justify-content:center;position:absolute;right:10px;top:12px;width:28px;height:28px;color:var(--flow-muted);cursor:pointer;border-radius:4px}
+html[data-flow-style] [data-flow-profile-card] .closeBtn svg{width:16px;height:16px}
+html[data-flow-style] .flow-profile-recent{border-top:1px solid var(--flow-line);padding:15px 20px 16px}
+html[data-flow-style] .flow-profile-recent-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+html[data-flow-style] .flow-profile-all{display:inline-flex;align-items:center;gap:5px;min-height:24px;color:var(--flow-muted);font-size:var(--flow-type-12);white-space:nowrap;text-decoration:none}
+html[data-flow-style] .flow-profile-all::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-right:2px}
+html[data-flow-style] .flow-profile-all:is(:hover,:focus-visible){color:var(--flow-text);text-decoration:underline;text-underline-offset:3px}
+@media(pointer:coarse){html[data-flow-style] .flow-profile-all{min-height:44px}}
+html[data-flow-style] .flow-profile-recent h3{margin:0;font-size:var(--flow-type-13);font-weight:600;line-height:1.5;color:var(--flow-secondary)}
+html[data-flow-style] .flow-profile-title{display:block;min-width:0;padding:3px 0;color:var(--flow-text);font-size:var(--flow-type-14);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+html[data-flow-style] .flow-profile-empty{padding:6px 0;margin:0;font-size:var(--flow-type-12);line-height:1.6;color:var(--flow-muted)}
+
+html[data-flow-style] [data-flow-profile-card] .flow-user-level{width:auto;min-width:36px;height:20px;font-size:var(--flow-type-12);line-height:18px;padding:0 6px;border-radius:4px}
+html[data-flow-style] [data-flow-profile-card] .flow-user-level[data-with-tenure]{padding:0;border:0}
+html[data-flow-style] [data-flow-profile-card] .flow-user-level[data-with-tenure]>.flow-user-level-value{min-width:36px;height:20px;padding:0 6px;border-radius:4px 0 0 4px;line-height:18px}
+html[data-flow-style] [data-flow-profile-card] .flow-user-tenure{height:20px;padding:0 6px;border-radius:0 4px 4px 0;font-size:var(--flow-type-12);line-height:18px}
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] [data-flow-profile-card] .usercard-button-group>:is(a,button),html[data-flow-style] [data-flow-profile-card] .closeBtn{min-height:44px}html[data-flow-style] [data-flow-profile-card] .closeBtn{width:36px;right:4px;top:4px}}
+
+@media(max-width:600px){html[data-flow-style] [data-flow-profile-card] .usercard-button-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:600px){html[data-flow-style] [data-flow-profile-card] .usercard-button-group>[data-flow-profile-action="transfer"]{grid-column:2}}
+
+html[data-flow-style] .flow-profile-pending .flow-profile-pending-status{margin:12px 20px 18px;color:var(--flow-muted);font:var(--flow-type-12)/1.6 var(--flow-font-sans)}
+html[data-flow-style] .flow-profile-pending button.closeBtn{border:0;background:transparent;color:var(--flow-secondary);font-size:var(--flow-type-18);cursor:pointer}
+
+html[data-flow-style] [data-flow-profile-card] .user-head .flow-profile-face-copy{position:absolute;inset:0;pointer-events:none}
+html[data-flow-style] [data-flow-profile-card] .user-head>a:has(>.flow-profile-face-copy)>img:not(.flow-profile-face-copy){visibility:hidden}
+
+html[data-flow-style] [data-flow-profile-card] .flow-profile-block[data-phase=loading]{color:var(--flow-muted);border-color:var(--flow-line);background:transparent;opacity:1}
+
+/* Reuse the single native card above a modal PM dialog, without a second backdrop. */
+html[data-flow-style] [data-flow-profile-card][data-flow-profile-floating]{margin:0;right:auto;bottom:auto}
+html[data-flow-style] [data-flow-profile-card][data-flow-profile-floating]::backdrop{background:transparent;pointer-events:none}

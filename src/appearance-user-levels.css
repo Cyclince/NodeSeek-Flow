@@ -1,0 +1,25 @@
+
+html[data-flow-style] .flow-user-level{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;white-space:nowrap;vertical-align:middle;font-variant-numeric:tabular-nums;color:var(--flow-level-color);margin:0}
+html[data-flow-style] .flow-user-level{width:32px;min-width:32px;height:var(--flow-badge-height,20px);padding:0 4px;border:1px solid var(--flow-level-line);border-radius:3px;background:var(--flow-level-fill);box-shadow:var(--flow-level-shadow,none);font-size:var(--flow-badge-text,var(--flow-type-12));font-weight:var(--flow-level-weight,600);line-height:calc(var(--flow-badge-height,20px) - 2px)}
+html[data-flow-style] .flow-user-level:not([data-state="ready"]){--flow-level-color:#657080;--flow-level-fill:#f3f4f6;--flow-level-line:#e1e5eb;font-weight:600}
+html[data-flow-style="dark"] .flow-user-level:not([data-state="ready"]){--flow-level-color:#a6afbd;--flow-level-fill:#2c333d;--flow-level-line:#424c5a}
+html[data-flow-style][data-flow-page="profile"] .head-container .username>.flow-user-level{width:auto;min-width:36px;height:20px;font-size:var(--flow-type-12);line-height:18px;padding:0 6px;margin:0 8px;vertical-align:middle;border-radius:4px}
+
+html[data-flow-style] .flow-user-level[data-state][data-with-tenure]{width:auto;min-width:32px;padding:0;border:0;background:none;box-shadow:none;gap:0}
+html[data-flow-style] .flow-user-level[data-with-tenure]>.flow-user-level-value{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-width:32px;height:var(--flow-badge-height,20px);padding:0 4px;border:1px solid var(--flow-level-line);border-radius:3px 0 0 3px;background:var(--flow-level-fill);box-shadow:var(--flow-level-shadow,none);line-height:calc(var(--flow-badge-height,20px) - 2px)}
+html[data-flow-style] .flow-user-tenure{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;height:var(--flow-badge-height,20px);padding:0 6px;border:1px solid #c9d1db;border-left:0;border-radius:0 3px 3px 0;color:#3f4b5b;background:#e9edf2;font-size:var(--flow-badge-text,var(--flow-type-12));font-weight:500;line-height:calc(var(--flow-badge-height,20px) - 2px);white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-flow-style="dark"] .flow-user-tenure{color:#d7dee8;background:#353f4b;border-color:#586575}
+html[data-flow-style][data-flow-page="profile"] .head-container .username>.flow-user-level[data-with-tenure]{padding:0;border:0}
+html[data-flow-style][data-flow-page="profile"] .head-container .flow-user-level[data-with-tenure]>.flow-user-level-value{min-width:36px;height:20px;padding:0 6px;border-radius:4px 0 0 4px;line-height:18px}
+html[data-flow-style][data-flow-page="profile"] .head-container .flow-user-tenure{height:20px;padding:0 6px;border-radius:0 4px 4px 0;font-size:var(--flow-type-12);line-height:18px}
+
+/* Reserve the badge slot until local storage identifies a hit or miss. */
+html[data-flow-style] .flow-user-level[data-state="reading-cache"]{visibility:hidden}
+
+
+html[data-flow-style][data-flow-badge-size="standard"] :is(.post-list-item,.nsk-content-meta-info,.nsk-notification .talk-list)
+  :is(.flow-user-level,span.flow-ut-chip):not(:where([data-flow-profile-card] *, .flow-ut-manager *)) {
+  --flow-badge-height:15px;
+  --flow-badge-text:var(--flow-type-11);
+  --flow-badge-icon:10px;
+}

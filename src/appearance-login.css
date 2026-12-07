@@ -1,0 +1,61 @@
+/* Native password sign-in only. Do not move/read/rebuild fields or Turnstile. */
+html[data-flow-style][data-flow-page="login"] #login-panel{
+ box-sizing:border-box;width:100%;max-width:none;margin:24px 0 0;padding:28px;
+ background:var(--flow-surface);color:var(--flow-text);border:0;border-radius:10px;box-shadow:var(--flow-shadow);
+}
+html[data-flow-style][data-flow-page="login"] #login-panel{margin-top:0}
+html[data-flow-style][data-flow-page="login"] #login-panel .pure-form{margin:0;min-width:0}
+html[data-flow-style][data-flow-page="login"] #login-panel fieldset{min-width:0;border:0;margin:0;padding:0}
+html[data-flow-style][data-flow-page="login"] #login-panel legend{
+ box-sizing:border-box;display:block;width:100%;float:none;margin:0 0 24px;padding:0;border:0;
+ color:var(--flow-text);font:600 var(--flow-font-title)/var(--flow-leading-heading) var(--flow-font-sans);
+}
+html[data-flow-style][data-flow-page="login"] #login-panel label{
+ display:block;margin:0 0 8px;color:var(--flow-secondary);font-size:var(--flow-type-13);line-height:var(--flow-leading-ui);font-weight:500;
+}
+html[data-flow-style][data-flow-page="login"] #login-panel input:is([type="text"],[type="password"]){
+ box-sizing:border-box;display:block;width:100%;max-width:100%;height:44px;margin:0 0 20px;padding:10px 12px;
+ color:var(--flow-text);background:var(--flow-soft);border:1px solid var(--flow-line);border-radius:6px;box-shadow:none;
+ font:var(--flow-type-14)/var(--flow-leading-ui) var(--flow-font-sans);
+}
+html[data-flow-style][data-flow-page="login"] #login-panel input::placeholder{color:var(--flow-muted)}
+html[data-flow-style][data-flow-page="login"] #login-panel input:is([type="text"],[type="password"]):focus{
+ outline:2px solid var(--flow-accent);outline-offset:2px;border-color:var(--flow-accent);box-shadow:none;
+}
+/* Browser password manager/autofill semantics remain native; only its fill color changes. */
+html[data-flow-style][data-flow-page="login"] #login-panel input:-webkit-autofill{
+ -webkit-text-fill-color:var(--flow-text);caret-color:var(--flow-text);-webkit-box-shadow:0 0 0 1000px var(--flow-soft) inset;
+}
+html[data-flow-style][data-flow-page="login"] #login-panel .login-btn-group{
+ display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:20px 0 0;padding:0;
+}
+html[data-flow-style][data-flow-page="login"] #login-panel .login-btn-group>.pure-button{
+ display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;box-sizing:border-box;
+ margin:0;padding:10px 16px;border:0;border-radius:6px;background:var(--flow-action-bg);background-image:none;
+ color:var(--flow-on-action);font:600 var(--flow-type-14)/var(--flow-leading-ui) var(--flow-font-sans);box-shadow:none;text-shadow:none;
+}
+html[data-flow-style][data-flow-page="login"] #login-panel .login-btn-group>.pure-button:hover:not(:disabled){background:var(--flow-action-hover)}
+html[data-flow-style][data-flow-page="login"] #login-panel .login-btn-group>.pure-button:disabled{opacity:.5;cursor:not-allowed}
+html[data-flow-style][data-flow-page="login"] #login-panel .login-btn-group>span{
+ display:flex;justify-content:center;flex-wrap:wrap;gap:4px 20px;float:none;margin:0;line-height:var(--flow-leading-ui);
+}
+html[data-flow-style][data-flow-page="login"] #login-panel .login-btn-group a{
+ display:inline-flex;align-items:center;min-height:32px;margin:0!important;color:var(--flow-secondary);font-size:var(--flow-type-12);text-decoration:none;
+}
+html[data-flow-style][data-flow-page="login"] #login-panel .login-btn-group a:hover{color:var(--flow-accent);text-decoration:underline;text-underline-offset:3px}
+html[data-flow-style][data-flow-page="login"] #login-panel :is(button,a):focus-visible{outline:2px solid var(--flow-accent);outline-offset:3px}
+@media(max-width:600px){
+ html[data-flow-style][data-flow-page="login"] #login-panel{margin-top:16px;padding:20px 16px}
+ html[data-flow-style][data-flow-page="login"] #login-panel legend{font-size:var(--flow-font-title-mobile);margin-bottom:20px}
+ html[data-flow-style][data-flow-page="login"] #login-panel input:is([type="text"],[type="password"]){font-size:var(--flow-type-16)}
+ html[data-flow-style][data-flow-page="login"] #login-panel .login-btn-group a{min-height:44px}
+}
+/* Keep oversized native verification widgets usable without clipping their controls. */
+html[data-flow-style][data-flow-page="login"] #login-panel fieldset>div:not(.login-btn-group){max-width:100%;overflow-x:auto}
+/* Collapse the narrow-screen rail to fit native verification widgets. */
+@media(max-width:700px){
+ html[data-flow-style][data-flow-page="login"] #nsk-body:has(.flow-category-rail){grid-template-columns:minmax(0,1fr)}
+ html[data-flow-style][data-flow-page="login"] .flow-category-rail{grid-column:1/-1;position:static;width:100%}
+ html[data-flow-style][data-flow-page="login"] .flow-category-rail .flow-categories ul{display:flex;flex-wrap:wrap}
+ html[data-flow-style][data-flow-page="login"] .flow-category-rail .flow-categories li{width:auto}
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-firefox/
+dist-userscript/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.har
+*.map

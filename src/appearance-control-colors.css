@@ -1,0 +1,20 @@
+
+
+html[data-flow-style]{--flow-local-ink:#245e52;--flow-local-fill:#e9f4ef;--flow-local-edge:#aacdbf;--flow-tool-ink:#526378;--flow-tool-fill:#f5f7fa;--flow-tool-edge:#dce4ed}
+html[data-flow-style="dark"]{--flow-local-ink:#b5dfce;--flow-local-fill:#263c36;--flow-local-edge:#49675d;--flow-tool-ink:#cbd7e5;--flow-tool-fill:#303d4c;--flow-tool-edge:#536579}
+html[data-flow-style]{--flow-selection-bg:#f0f0f0;--flow-selection-ink:#454545;--flow-selection-edge:transparent;--flow-compose-bg:var(--flow-text);--flow-compose-ink:var(--flow-surface);--flow-compose-hover:var(--flow-action-hover)}
+html[data-flow-style="dark"]{--flow-selection-bg:#343434;--flow-selection-ink:#dedede;--flow-selection-edge:transparent;--flow-compose-bg:var(--flow-text);--flow-compose-ink:var(--flow-surface);--flow-compose-hover:var(--flow-action-hover)}
+html[data-flow-style] .flow-categories a:is(:hover,:active,.flow-selected){background:var(--flow-soft)!important;color:var(--flow-text)!important;box-shadow:none;opacity:1}
+html[data-flow-style] .nsk-pager .pager-pos.pager-cur{position:relative;background:transparent!important;color:var(--flow-selection-ink)!important;box-shadow:none;border-color:transparent;font-weight:700}
+html[data-flow-style] .nsk-pager .pager-pos.pager-cur::after{content:"";position:absolute;width:12px;height:2px;border-radius:2px;background:currentColor;bottom:2px;left:50%;transform:translateX(-50%)}
+html[data-flow-style] #nsk-right-panel-container .new-discussion,html[data-flow-style] #nsk-right-panel-container .new-discussion:hover{color:var(--flow-compose-ink)!important;box-shadow:none}
+html[data-flow-style] #nsk-right-panel-container .new-discussion svg{color:inherit!important}
+html[data-flow-style] .search-overlay .sub-pill:is(:hover,:active,.active){background:var(--flow-soft)!important;color:var(--flow-text)!important;border-color:transparent!important;box-shadow:none;opacity:1}
+
+html[data-flow-style] #nsk-right-panel-container .new-discussion{height:40px;min-height:40px;box-sizing:border-box;border:0!important;border-radius:6px;box-shadow:none!important;font-size:var(--flow-type-13);font-weight:550}
+
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] #nsk-right-panel-container .new-discussion{height:44px;min-height:44px}}
+
+
+html[data-flow-style]{--flow-restriction-ink:#b05b65;--flow-unread-ink:#b05b65}
+html[data-flow-style="dark"]{--flow-restriction-ink:#dfa0a6;--flow-unread-ink:#dfa0a6}

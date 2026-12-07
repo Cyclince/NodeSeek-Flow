@@ -1,0 +1,20 @@
+html[data-flow-style] .flow-fa-hint{position:fixed;inset:0;height:fit-content;z-index:150;box-sizing:border-box;width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:22px;margin:auto;border:1px solid var(--flow-line);border-radius:10px;background:var(--flow-surface);color:var(--flow-text);box-shadow:0 3px 5px 0 rgb(0 0 0 / 4%);font-family:var(--flow-font-sans);overflow:auto}
+.flow-fa-hint header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:0;border:0;background:transparent;box-shadow:none}
+.flow-fa-hint h2{margin:0;font-size:var(--flow-type-16);line-height:1.5;font-weight:600}
+.flow-fa-hint .flow-fa-close{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin:-10px -10px -10px 0;padding:0;border:0;border-radius:6px;background:transparent;color:var(--flow-muted)}
+.flow-fa-hint .flow-fa-close svg{width:18px;height:18px}
+.flow-fa-hint p{margin:0;color:var(--flow-secondary);font-size:var(--flow-type-13);line-height:1.7}
+.flow-fa-hint footer{display:flex;justify-content:flex-end;gap:10px;margin:22px 0 0;padding:0;border:0;background:transparent;color:inherit;box-shadow:none}
+.flow-fa-hint footer button{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:76px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:#5B6472;font-size:var(--flow-type-13);box-shadow:none;cursor:pointer}
+.flow-fa-hint footer .flow-fa-view{color:#365F88}
+.flow-fa-hint .flow-fa-view::before{content:"";position:absolute;z-index:-1;inset:4px 0;border:1px solid #B8CDE2;border-radius:6px;background:#EDF3FA;pointer-events:none}
+.flow-fa-hint .flow-fa-cancel:hover{color:var(--flow-text)}.flow-fa-hint .flow-fa-view:hover::before{background:#DFEAF6}.flow-fa-hint .flow-fa-close:hover{background:var(--flow-soft)}
+.flow-fa-hint button:focus-visible{outline:2px solid var(--flow-text);outline-offset:2px}
+html[data-flow-style=dark] .flow-fa-hint{box-shadow:none}
+html[data-flow-style=dark] .flow-fa-hint .flow-fa-cancel{color:#C4CBD4}
+html[data-flow-style=dark] .flow-fa-hint .flow-fa-view{color:#BDD7EF}
+html[data-flow-style=dark] .flow-fa-hint .flow-fa-view::before{background:#263747;border-color:#4C6983}
+html[data-flow-style=dark] .flow-fa-hint .flow-fa-cancel:hover{color:var(--flow-text)}html[data-flow-style=dark] .flow-fa-hint .flow-fa-view:hover::before{background:#30465B}
+@media(max-width:600px),(hover:none),(pointer:coarse){.flow-fa-hint .flow-fa-view::before{inset:0}}
+
+.flow-fa-hint button{font-family:var(--flow-font-sans);font-weight:400;text-transform:none}

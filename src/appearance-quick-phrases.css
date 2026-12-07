@@ -1,0 +1,72 @@
+html[data-flow-style] :is(.flow-qp-popover,.flow-qp-trigger){font-family:var(--flow-font-sans);text-transform:none;letter-spacing:normal}
+html[data-flow-style] :is(.flow-qp-popover,.flow-qp-trigger) *{box-sizing:border-box}
+html[data-flow-style] .flow-qp-popover :is(h3,p,ul,li,header,footer,form){box-shadow:none}
+html[data-flow-style] .flow-qp-popover button{margin:0;box-shadow:none;text-transform:none;letter-spacing:normal}
+
+.flow-qp-trigger{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;min-width:92px;height:28px;padding:0 7px;margin:0 0 0 auto;border:0;background:transparent;box-shadow:none;cursor:pointer;border-radius:5px;font:400 var(--flow-type-12)/1.5 var(--flow-font-sans);color:var(--flow-secondary);white-space:nowrap}
+.flow-qp-trigger svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.flow-qp-trigger .flow-qp-chevron{width:12px;height:12px}
+.flow-qp-trigger:hover,.flow-qp-trigger[aria-expanded=true]{background:var(--flow-soft);color:var(--flow-text)}
+.flow-qp-popover{--flow-qp-danger-ink:#ba4545;--flow-qp-danger-fill:#fbeaea;position:fixed;inset:auto;margin:0;padding:0;width:360px;z-index:1600;box-sizing:border-box;border:1px solid var(--flow-line);border-radius:10px;background:var(--flow-surface);color:var(--flow-text);box-shadow:0 6px 20px rgb(15 23 42 / 10%);font:400 var(--flow-type-13)/1.6 var(--flow-font-sans);overflow:auto;overscroll-behavior:contain}
+.flow-qp-popover:not([open]){display:none}
+.flow-qp-popover button{box-sizing:border-box;font:inherit;color:var(--flow-secondary);border:0;background:transparent;cursor:pointer;border-radius:6px;min-height:28px;padding:4px 8px}
+.flow-qp-popover button:focus-visible,.flow-qp-trigger:focus-visible{outline:2px solid var(--flow-muted);outline-offset:-2px}
+
+.flow-qp-header{box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:36px;padding:3px 12px;border-bottom:1px solid color-mix(in srgb,var(--flow-line) 45%,var(--flow-surface))}
+.flow-qp-header h3{flex:1;min-width:0;margin:0;font:400 var(--flow-type-12)/1.5 var(--flow-font-sans);color:var(--flow-muted);overflow-wrap:anywhere}
+.flow-qp-popover .flow-qp-icon{position:relative;display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;color:var(--flow-muted)}
+.flow-qp-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.flow-qp-header .flow-qp-icon svg{width:16px;height:16px}
+.flow-qp-header .flow-qp-icon:hover{color:var(--flow-text);background:var(--flow-soft)}
+.flow-qp-list{margin:0;padding:0;list-style:none;max-height:280px;overflow:auto;overscroll-behavior:contain}
+.flow-qp-list li{position:relative;display:flex;align-items:center;gap:4px;border-radius:0}
+.flow-qp-list li:hover,.flow-qp-list li:has(:focus-visible){background:var(--flow-soft)}
+.flow-qp-list li+li{border-top:1px solid color-mix(in srgb,var(--flow-line) 45%,var(--flow-surface))}
+.flow-qp-popover .flow-qp-insert{display:flex;align-items:center;flex:1;min-width:0;min-height:44px;padding:8px 12px;text-align:left;color:var(--flow-text)}
+.flow-qp-popover .flow-qp-insert:focus-visible{outline:0}
+.flow-qp-insert span{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.flow-qp-row-actions{display:flex;align-items:center;gap:4px;padding-right:8px;opacity:0;pointer-events:none}
+.flow-qp-list li:hover .flow-qp-row-actions,.flow-qp-list li:has(:focus-visible) .flow-qp-row-actions{opacity:1;pointer-events:auto}
+.flow-qp-row-actions .flow-qp-icon::before{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:4px;pointer-events:none}
+.flow-qp-row-actions .flow-qp-icon svg{position:relative;z-index:1}
+.flow-qp-empty{padding:24px 12px;margin:0;text-align:center;color:var(--flow-muted);font-size:var(--flow-type-13)}
+.flow-qp-form{padding:12px}
+.flow-qp-form textarea{display:block;box-sizing:border-box;width:100%;min-height:96px;max-height:240px;resize:vertical;padding:10px 12px;border:1px solid var(--flow-line);border-radius:6px;background:var(--flow-surface);color:var(--flow-text);font:400 var(--flow-type-14)/1.6 var(--flow-font-sans)}
+.flow-qp-form textarea:focus{outline:0;border-color:var(--flow-control-focus-border,var(--flow-muted))}
+.flow-qp-form textarea::placeholder{color:var(--flow-muted)}
+.flow-qp-form footer{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.flow-qp-form footer button{min-width:52px;min-height:32px;padding:4px 12px;border:1px solid var(--flow-line);border-radius:6px;font:500 var(--flow-type-13)/1.5 var(--flow-font-sans)}
+.flow-qp-form [data-flow-qp=cancel]{background:transparent;border-color:transparent;color:var(--flow-secondary)}
+.flow-qp-form [data-flow-qp=cancel]:hover{background:var(--flow-soft);color:var(--flow-text)}
+.flow-qp-form .flow-qp-primary{background:var(--flow-local-fill);color:var(--flow-local-ink);border-color:var(--flow-local-edge)}
+.flow-qp-form .flow-qp-primary:hover:not(:disabled){background:color-mix(in srgb,var(--flow-local-ink) 7%,var(--flow-local-fill))}
+.flow-qp-form .flow-qp-primary:disabled{opacity:.45;cursor:default}
+.flow-qp-error{color:var(--flow-qp-danger-ink);font-size:var(--flow-type-12);margin:8px 12px}
+.flow-qp-form .flow-qp-error{margin:8px 0 0}
+.flow-qp-error[hidden]{display:none}
+html[data-flow-style=dark] .flow-qp-popover{--flow-qp-danger-ink:#efa5a5;--flow-qp-danger-fill:#482f34;box-shadow:none}
+@media(hover:hover) and (pointer:fine){
+ .flow-qp-popover .flow-qp-list [data-flow-qp=edit]:hover{color:var(--flow-local-ink)}
+ .flow-qp-popover .flow-qp-list [data-flow-qp=edit]:hover::before{background:var(--flow-local-fill)}
+ .flow-qp-popover .flow-qp-list [data-flow-qp=delete]:hover{color:var(--flow-qp-danger-ink)}
+ .flow-qp-popover .flow-qp-list [data-flow-qp=delete]:hover::before{background:var(--flow-qp-danger-fill)}
+}
+@media(max-width:600px){.flow-qp-list{max-height:240px}}
+/* Pointer capability, not a narrow desktop window, determines larger tap targets. */
+@media(hover:none),(pointer:coarse){
+ .flow-qp-trigger{min-height:44px;min-width:100px;margin-left:0}
+ .flow-qp-header{min-height:48px;padding-block:1px}
+ .flow-qp-popover .flow-qp-icon{width:44px;height:44px;min-width:44px;min-height:44px}
+ .flow-qp-form textarea{font-size:var(--flow-type-16)}
+ .flow-qp-form footer button{min-height:44px}
+ .flow-qp-row-actions{gap:8px;opacity:1;pointer-events:auto}
+}
+
+html[data-flow-style] .flow-qp-popover .flow-qp-form textarea{box-shadow:none;outline:none}
+html[data-flow-style] .flow-qp-popover .flow-qp-form footer{padding:0;border:0;background:transparent;box-shadow:none;color:inherit}
+html[data-flow-style] .flow-compose-expressions>.flow-qp-trigger{margin-left:auto}
+html[data-flow-style][data-flow-page=notification] #nsk-frame .nsk-notification .mde-toolbar>.flow-qp-trigger{flex-shrink:0;margin-left:auto}
+html[data-flow-style][data-flow-page=notification] #nsk-frame .nsk-notification .mde-toolbar:has(>.flow-qp-trigger){flex-wrap:wrap}
+html[data-flow-style][data-flow-page=notification] #nsk-frame .nsk-notification .mde-toolbar>.flow-qp-trigger svg{width:15px;height:15px}
+html[data-flow-style][data-flow-page=notification] #nsk-frame .nsk-notification .mde-toolbar>.flow-qp-trigger .flow-qp-chevron{width:12px;height:12px}
+html[data-flow-style] .flow-qp-header h3:focus{outline:none}

@@ -1,0 +1,45 @@
+
+html[data-flow-style] .flow-preview-tail{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+html[data-flow-style] #nsk-body-left .post-info .flow-preview-tail>.info-last-comment-time{white-space:nowrap}
+html[data-flow-style] .flow-preview-trigger{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:26px;padding:0 8px;margin:0;border:1px solid var(--flow-line);border-radius:5px;background:var(--flow-soft);color:var(--flow-secondary);font-size:var(--flow-type-12);font-weight:500;line-height:20px;cursor:pointer;opacity:0;pointer-events:none;transition:color .12s,background-color .12s,border-color .12s}
+html[data-flow-style] :is(.post-list-item,.flow-hot-row,.flow-recent-row):is(:hover,:has(:focus-visible)) .flow-preview-trigger{opacity:1;pointer-events:auto}
+html[data-flow-style] .flow-preview-trigger:is(:hover,:focus-visible){color:var(--flow-text);border-color:var(--flow-muted);background:color-mix(in srgb,var(--flow-text) 8%,var(--flow-surface))}
+html[data-flow-style] .flow-preview-trigger:focus-visible{outline:1px solid var(--flow-muted);outline-offset:2px}
+html[data-flow-style] .flow-topic-preview{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(880px,calc(100vw - 40px));height:min(900px,calc(100dvh - 64px));max-width:none;max-height:calc(100dvh - 64px);border:1px solid var(--flow-line);border-radius:10px;overflow:hidden;color:var(--flow-text);background:var(--flow-surface);box-shadow:var(--flow-modal-shadow)}
+html[data-flow-style] .flow-topic-preview[open]{display:flex;flex-direction:column}
+.flow-topic-preview::backdrop{background:rgb(15 23 42 / 32%)}
+html[data-flow-style=dark] .flow-topic-preview::backdrop{background:rgb(0 0 0 / 60%)}
+.flow-topic-preview .flow-preview-top{box-sizing:border-box;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:10px 14px 10px 20px;border-bottom:1px solid var(--flow-line)}
+.flow-topic-preview .flow-preview-label{font-size:var(--flow-type-13);font-weight:500;color:var(--flow-muted);white-space:nowrap}
+.flow-preview-actions{display:flex;align-items:center;gap:8px}
+html[data-flow-style] .flow-topic-preview .flow-preview-open{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:34px;padding:6px 12px;border:1px solid transparent;border-radius:6px;color:var(--flow-on-action);background:var(--flow-action-bg);font-size:var(--flow-type-13);font-weight:550;line-height:20px;white-space:nowrap;text-decoration:none;transition:background-color .12s}
+html[data-flow-style] .flow-topic-preview .flow-preview-open:hover{color:var(--flow-on-action);background:color-mix(in srgb,var(--flow-action-bg) 88%,var(--flow-surface))}
+.flow-preview-open svg{width:14px;height:14px;stroke:currentColor;flex-shrink:0}
+html[data-flow-style] .flow-topic-preview .flow-preview-close{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex-shrink:0;margin:0;padding:0;border:1px solid transparent;border-radius:6px;color:var(--flow-secondary);background:var(--flow-soft);cursor:pointer}
+html[data-flow-style] .flow-topic-preview .flow-preview-close:hover{color:var(--flow-text);background:color-mix(in srgb,var(--flow-text) 8%,var(--flow-surface))}
+.flow-preview-close svg{width:18px;height:18px;stroke:currentColor}
+.flow-topic-preview :is(button,a):focus-visible{outline:1px solid var(--flow-muted);outline-offset:2px}
+.flow-preview-host{position:relative;flex:1;min-height:0;background:var(--flow-bg)}
+.flow-preview-host iframe{display:block;width:100%;height:100%;border:0;background:var(--flow-bg)}
+.flow-preview-host [hidden]{display:none!important}
+.flow-preview-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:24px;background:var(--flow-surface);color:var(--flow-muted);font-size:var(--flow-type-13);text-align:center}
+/* Only our own same-origin preview child is marked; keep thread DOM and native events. */
+html[data-flow-style][data-flow-preview-frame][data-flow-page=post] :is(body>header,#nsk-head,#nsk-left-panel-container,#nsk-right-panel-container,.flow-category-rail,.flow-categories,body>footer,#nsk-frame~footer){display:none!important}
+html[data-flow-style][data-flow-preview-frame][data-flow-page=post] #nsk-frame{display:block;width:100%;max-width:none;min-height:0;margin:0;padding:16px;box-sizing:border-box}
+html[data-flow-style][data-flow-preview-frame][data-flow-page=post] #nsk-body{display:block;width:100%;max-width:none;margin:0;padding:0}
+html[data-flow-style][data-flow-preview-frame][data-flow-page=post] #nsk-body-left{width:100%;min-width:0;margin:0;padding:0}
+html[data-flow-style][data-flow-preview-frame] body{overscroll-behavior-y:contain;margin:0;padding:0}
+html[data-flow-style][data-flow-preview-frame] #fast-nav-button-group{right:8px}
+html[data-flow-style][data-flow-preview-frame] #fast-nav-button-group>#back-to-parent{display:none!important}
+html[data-flow-style][data-flow-preview-frame][data-flow-page=post] .nsk-post-wrapper>:is(.md-editor,.comment-container,.nsk-post):last-child{margin-bottom:0!important}
+@media(max-width:600px){
+ html[data-flow-style] .flow-topic-preview{width:calc(100vw - 24px);height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}
+ .flow-topic-preview .flow-preview-top{padding:8px 10px 8px 16px;min-height:60px;gap:10px}
+ html[data-flow-style] .flow-topic-preview .flow-preview-open{min-height:44px}
+ html[data-flow-style] .flow-topic-preview .flow-preview-close{width:44px;height:44px}
+ html[data-flow-style][data-flow-preview-frame][data-flow-page=post] #nsk-frame{padding:12px}
+}
+@media(hover:none),(pointer:coarse){html[data-flow-style] .flow-preview-trigger{opacity:1;pointer-events:auto;min-height:44px}html[data-flow-style] .flow-topic-preview .flow-preview-close{width:44px;height:44px}html[data-flow-style] .flow-topic-preview .flow-preview-open{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html[data-flow-style] .flow-preview-trigger,.flow-topic-preview .flow-preview-open{transition:none}}
+
+html[data-flow-style][data-flow-preview-buttons="hide"] .flow-preview-trigger{display:none!important}

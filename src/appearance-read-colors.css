@@ -1,0 +1,7 @@
+/* Three visited-title tones; state applies to the existing visited selectors only. */
+:root[data-flow-read-title-color="original"]{--flow-visited:#94a3b8}
+:root[data-flow-read-title-color="middle"]{--flow-visited:#7b899d}
+:root[data-flow-read-title-color="clear"]{--flow-visited:#64748b}
+:root:is([data-flow-style="dark"],[data-theme="dark"])[data-flow-read-title-color="original"]{--flow-visited:#8b98a8}
+:root:is([data-flow-style="dark"],[data-theme="dark"])[data-flow-read-title-color="middle"]{--flow-visited:#94a0ae}
+:root:is([data-flow-style="dark"],[data-theme="dark"])[data-flow-read-title-color="clear"]{--flow-visited:#9da7b5}

@@ -1,0 +1,30 @@
+
+html[data-flow-style] :is(.flow-ut-manager,.flow-lf-panel,.flow-rul-dialog){--flow-tool-width:640px;position:fixed;inset:0!important;margin:auto;width:min(var(--flow-tool-width),calc(100% - 48px));max-width:none;height:min(640px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);box-sizing:border-box;padding:0;border:1px solid var(--flow-line);border-radius:10px;background:var(--flow-surface);color:var(--flow-text);box-shadow:0 18px 60px rgb(0 0 0 / 16%);overflow:hidden;animation:none}
+html[data-flow-style=dark] :is(.flow-ut-manager,.flow-lf-panel,.flow-rul-dialog){box-shadow:none}
+html[data-flow-style] :is(.flow-ut-manager,.flow-lf-panel,.flow-rul-dialog)[open]{display:flex;flex-direction:column}
+html[data-flow-style] :is(.flow-ut-manager,.flow-lf-panel,.flow-rul-dialog)::backdrop{background:rgb(15 23 42 / 28%);backdrop-filter:none}
+html[data-flow-style] .flow-lf-panel{--flow-tool-width:520px;height:fit-content}
+html[data-flow-style] :is(.flow-ut-heading,.flow-lf-panel-head,.flow-rul-header){display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;box-sizing:border-box;flex:none;margin:0;padding:18px 24px}
+html[data-flow-style] :is(.flow-ut-heading h2,.flow-lf-panel-head h2){font-size:var(--flow-type-16);font-weight:600;line-height:1.5;margin:0}
+html[data-flow-style] :is(.flow-ut-heading .flow-ut-icon,.flow-lf-panel-head .flow-lf-icon,.flow-rul-close){display:grid;place-items:center;flex:none;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--flow-muted)}
+html[data-flow-style] :is(.flow-ut-heading .flow-ut-icon,.flow-lf-panel-head .flow-lf-icon,.flow-rul-close):hover{background:var(--flow-soft);color:var(--flow-text)}
+html[data-flow-style] :is(.flow-ut-heading .flow-ut-icon,.flow-lf-panel-head .flow-lf-icon,.flow-rul-close) svg{width:18px;height:18px}
+html[data-flow-style] :is(.flow-ut-manager,.flow-lf-panel,.flow-rul-dialog) button:focus-visible{outline:2px solid var(--flow-muted);outline-offset:2px}
+html[data-flow-style] .flow-ut-drawer-shell{display:flex;flex-direction:column;flex:1;min-height:0;height:100%}
+html[data-flow-style] .flow-ut-search{margin:0 24px 4px;flex:none}
+html[data-flow-style] .flow-ut-user-list{padding:0 24px 24px;scrollbar-gutter:stable}
+html[data-flow-style] .flow-ut-search-status{padding:12px 24px 0}
+html[data-flow-style] .flow-lf-panel-scroll{padding:0 24px 12px}
+html[data-flow-style] .flow-rul-list{flex:1;min-height:0;height:auto;margin:0;padding:0 24px 16px}
+html[data-flow-style] .flow-rul-tabs{margin-inline:24px}
+@media(max-width:600px){
+ html[data-flow-style] :is(.flow-ut-manager,.flow-lf-panel,.flow-rul-dialog){width:calc(100% - 24px);height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}
+ html[data-flow-style] :is(.flow-ut-heading,.flow-lf-panel-head,.flow-rul-header){min-height:76px;padding:16px;gap:10px}
+ html[data-flow-style] :is(.flow-ut-heading .flow-ut-icon,.flow-lf-panel-head .flow-lf-icon,.flow-rul-close){width:44px;height:44px;min-width:44px;min-height:44px}
+ html[data-flow-style] .flow-ut-search{margin-inline:16px}
+ html[data-flow-style] :is(.flow-ut-user-list,.flow-ut-search-status,.flow-lf-panel-scroll,.flow-rul-list){padding-inline:16px}
+ html[data-flow-style] .flow-rul-tabs{margin-inline:16px}
+ html[data-flow-style] .flow-lf-panel-scroll{flex:1;min-height:0}
+ html[data-flow-style] .flow-lf-rules{flex:1}
+ html[data-flow-style] #flow-lf-rules-list{max-height:none}
+}

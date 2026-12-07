@@ -1,0 +1,28 @@
+html[data-flow-style] .flow-ut-member-row:has(>.flow-ut-source>.flow-uts-details:not([open])){padding-bottom:2px}
+.flow-uts-details{min-width:0;font-size:var(--flow-type-12);line-height:1.6}
+.flow-uts-details{margin:2px 0 0 42px}
+.flow-uts-details summary{display:flex;align-items:center;gap:6px;min-height:44px;width:fit-content;max-width:100%;cursor:pointer;color:var(--flow-secondary);list-style:none;border-radius:6px}
+.flow-uts-details summary::-webkit-details-marker{display:none}
+.flow-uts-details summary:hover{color:var(--flow-text)}
+.flow-uts-details svg{width:14px;height:14px;flex:none}
+.flow-uts-details .flow-uts-chevron{width:12px;height:12px;margin-left:2px}
+.flow-uts-details[open] .flow-uts-chevron{transform:rotate(90deg)}
+.flow-uts-details summary:focus-visible,.flow-uts-post:focus-visible{outline:2px solid var(--flow-muted);outline-offset:3px}
+.flow-uts-records{padding:0 14px;border:1px solid var(--flow-line);border-radius:6px;background:var(--flow-surface)}
+.flow-uts-record{padding:12px 0;min-width:0}
+.flow-uts-record+.flow-uts-record{border-top:1px solid var(--flow-line)}
+.flow-uts-record-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.flow-uts-tag{display:inline-flex;align-items:flex-start;gap:5px;color:var(--flow-secondary);min-width:0;font-weight:550}
+.flow-uts-tag svg{margin-top:3px}
+.flow-uts-tag span{overflow-wrap:anywhere;min-width:0}
+.flow-uts-record time,.flow-uts-meta,.flow-uts-missing{color:var(--flow-secondary);font-size:var(--flow-type-12)}
+.flow-uts-record time{font-variant-numeric:tabular-nums}
+.flow-uts-post:any-link{display:flex;align-items:center;gap:8px;min-height:44px;color:#365f88;font-size:var(--flow-type-13);line-height:1.6;text-decoration:none;border-radius:3px;overflow-wrap:anywhere}
+html[data-flow-style=dark] .flow-uts-post:any-link{color:#bdd7ef}
+.flow-uts-post span{flex:1;min-width:0}
+.flow-uts-post svg{width:14px;height:14px;flex:none}
+.flow-uts-post:hover span{text-decoration:underline;text-underline-offset:3px}
+.flow-uts-meta{display:block}
+.flow-uts-missing{margin:4px 0 0}
+@media(max-width:600px){.flow-uts-details{margin-left:0}.flow-uts-records{padding-inline:10px}.flow-uts-record-heading{gap:6px}}
+html[data-flow-style] .flow-uts-tag{overflow-wrap:anywhere}

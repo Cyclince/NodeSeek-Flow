@@ -1,0 +1,42 @@
+
+html[data-flow-style] .flow-hot-ranking{box-sizing:border-box;min-width:0;margin:0 0 20px;padding:14px 16px 10px;background:var(--flow-surface);border-radius:10px;box-shadow:var(--flow-shadow);--flow-hot-accent:#b85f67;--flow-hot-title:#a64e59}
+html[data-flow-style=dark] .flow-hot-ranking{--flow-hot-accent:#d99298;--flow-hot-title:#e3a1a8}
+/* Native NS styles all header elements; this heading is inside the existing card. */
+html[data-flow-style] .flow-hot-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+html[data-flow-style] .flow-hot-heading h2{display:flex;align-items:center;gap:6px;flex-shrink:0;margin:0;padding:0;border:0;font-size:var(--flow-type-15);line-height:1.5;font-weight:650;letter-spacing:.04em;color:var(--flow-hot-title)}
+html[data-flow-style] .flow-hot-title-icon{display:block;width:16px;height:16px;flex-shrink:0;fill:currentColor;stroke:none}
+html[data-flow-style] .flow-hot-tabs{width:132px;margin-left:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;background:var(--flow-soft);border-radius:6px}
+html[data-flow-style] .flow-hot-tabs button{box-sizing:border-box;min-width:0;min-height:26px;margin:0;padding:3px 5px;border:0;border-radius:4px;box-shadow:none;background:transparent;font-family:inherit;font-size:var(--flow-type-11);line-height:1.5;font-weight:500;color:var(--flow-muted);cursor:pointer}
+html[data-flow-style] .flow-hot-tabs button:hover{color:var(--flow-text)}
+html[data-flow-style] .flow-hot-tabs button[aria-selected=true]{color:var(--flow-text);background:var(--flow-surface);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0 / 3%)}
+html[data-flow-style] .flow-hot-list{list-style:none;margin:0;padding:0}
+html[data-flow-style] .flow-hot-row{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr);gap:7px;margin:0;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--flow-line) 60%,var(--flow-surface));align-items:start}
+html[data-flow-style] .flow-hot-row:last-child{border-bottom:0}
+html[data-flow-style] .flow-hot-rank{font-size:var(--flow-type-11);line-height:19.5px;font-weight:600;color:var(--flow-muted);font-variant-numeric:tabular-nums}
+html[data-flow-style] .flow-hot-leading{color:var(--flow-hot-accent)}
+html[data-flow-style] .flow-hot-link{display:flex;align-items:flex-start;min-width:0;overflow-wrap:anywhere;padding:0;text-align:left;font-size:var(--flow-type-13);line-height:1.5;font-weight:400;color:var(--flow-text);text-decoration:none}
+html[data-flow-style] .flow-hot-link:visited{color:var(--flow-visited)}
+html[data-flow-style] .flow-hot-link:hover{text-decoration:underline;text-underline-offset:.3em;background:none}
+html[data-flow-style] .flow-hot-copy{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:3em;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html[data-flow-style] .flow-hot-read-level{display:inline-flex;align-items:center;vertical-align:top;gap:1px;margin-left:4px;white-space:nowrap;color:var(--flow-restriction-ink);font-size:var(--flow-type-12);line-height:19.5px;font-weight:400}
+html[data-flow-style] .flow-hot-read-level svg{width:12px;height:12px;flex:none}
+html[data-flow-style] .flow-hot-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-flow-style] .flow-hot-empty{margin:0;padding:28px 0;text-align:center;font-size:var(--flow-type-12);line-height:1.6;color:var(--flow-muted)}
+html[data-flow-style] .flow-hot-ranking :is(button:not(.flow-hot-preview),a):focus-visible{outline:2px solid var(--flow-muted);outline-offset:3px}
+@media(pointer:coarse),(max-width:600px){
+ html[data-flow-style] .flow-hot-ranking :is(button,.flow-hot-link){min-height:44px}
+ html[data-flow-style] .flow-hot-tabs{box-sizing:border-box;height:32px;grid-template-rows:26px;align-items:center}
+ html[data-flow-style] .flow-hot-tabs button{position:relative;height:44px;isolation:isolate}
+ html[data-flow-style] .flow-hot-tabs button[aria-selected=true]{background:transparent;box-shadow:none}
+ html[data-flow-style] .flow-hot-tabs button[aria-selected=true]::before{content:"";position:absolute;z-index:-1;inset:9px 0;border-radius:4px;background:var(--flow-surface);box-shadow:0 1px 3px rgb(0 0 0 / 3%)}
+ html[data-flow-style] .flow-hot-row{padding:0;align-items:center}
+ html[data-flow-style] .flow-hot-link{align-items:center}
+}
+
+html[data-flow-style] .flow-hot-text{display:block;min-width:0;width:100%;max-height:3em;overflow:hidden}
+html[data-flow-style] [data-flow-hot-inline] .flow-hot-copy{display:inline;max-height:none;overflow:visible;-webkit-line-clamp:unset}
+html[data-flow-style] .flow-hot-tail{white-space:nowrap}
+
+/* overlay the shared preview control without changing title layout. */
+html[data-flow-style] .flow-hot-row .flow-hot-preview{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:1;min-height:26px}
+@media(hover:none),(pointer:coarse){html[data-flow-style] .flow-hot-row:has(.flow-hot-preview){padding-right:52px;min-height:44px}html[data-flow-style] .flow-hot-row .flow-hot-preview{min-height:44px}}

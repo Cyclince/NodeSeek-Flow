@@ -1,0 +1,25 @@
+
+.tag-style-setting { padding:18px 0 20px; }
+.tag-style-options { padding:0; margin:0; border:0; min-width:0; }
+.tag-style-options legend { padding:0; margin-bottom:12px; }
+.tag-style-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.tag-style-option { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:0; padding:12px; border:1px solid var(--line); border-radius:6px; cursor:pointer; background:var(--surface); }
+.tag-style-option:hover { background:var(--soft); border-color:var(--muted); }
+.tag-style-option:has(:checked) { border-color:#aebed0; }
+:root[data-theme=dark] .tag-style-option:has(:checked) { border-color:#63758b; }
+.tag-style-option input { position:absolute; width:1px; height:1px; opacity:0; margin:0; }
+.tag-style-option:has(:focus-visible) { outline:2px solid #4384c5; outline-offset:3px; }
+.tag-style-option-head { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; font-size:var(--flow-type-12); line-height:16px; color:var(--text); }
+.tag-style-check { color:var(--muted); width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; visibility:hidden; }
+.tag-style-option:has(:checked) .tag-style-check { visibility:visible; }
+.tag-style-chip { display:inline-flex; align-items:center; gap:4px; flex:none; max-width:100%; height:20px; padding:0 5px; border:1px solid var(--flow-user-tag-line); border-radius:4px; background:var(--flow-user-tag-bg); color:var(--flow-user-tag-ink); font-size:var(--flow-type-12); line-height:18px; font-weight:500; white-space:nowrap; }
+.tag-style-chip svg { width:12px; height:12px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.tag-style-chip span { overflow:hidden; text-overflow:ellipsis; }
+:root .badge-example .example-tag { gap:4px; color:var(--flow-user-tag-ink); background:var(--flow-user-tag-bg); border-color:var(--flow-user-tag-line); }
+.badge-example .example-tag svg { width:10px; height:10px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.badge-example .example-tag[data-size=comfortable] svg { width:12px; height:12px; }
+@media(max-width:600px) {
+  .tag-style-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+}
+
+.tag-style-option:has(:disabled){opacity:.5;cursor:wait}

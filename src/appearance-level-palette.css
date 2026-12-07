@@ -1,0 +1,41 @@
+
+.flow-user-level[data-state="ready"][data-level="0"] {
+  --flow-level-color: #657080;
+  --flow-level-fill: #f3f4f6;
+  --flow-level-line: #e1e5eb;
+}
+.flow-user-level[data-state="ready"][data-level="1"] {
+  --flow-level-color: #465f79;
+  --flow-level-fill: #e6edf4;
+  --flow-level-line: #c8d4e1;
+}
+.flow-user-level[data-state="ready"][data-level="2"] {
+  --flow-level-color: #3c6592;
+  --flow-level-fill: #edf5ff;
+  --flow-level-line: #c9daee;
+}
+.flow-user-level[data-state="ready"][data-level="3"] {
+  --flow-level-color: #69534e;
+  --flow-level-fill: #eee5e2;
+  --flow-level-line: #dacbc6;
+}
+.flow-user-level[data-state="ready"][data-level="4"] {
+  --flow-level-color: #78351e;
+  --flow-level-fill: linear-gradient(180deg, #f5c6ac, #edb18d);
+  --flow-level-line: #c98660;
+  --flow-level-shadow: inset 0 1px 0 rgb(255 244 231 / 38%);
+}
+.flow-user-level[data-state="ready"][data-level="5"] {
+  --flow-level-color: #321047;
+  --flow-level-fill: linear-gradient(135deg, #dec1f2, #c398df);
+  --flow-level-line: #9161b5;
+  --flow-level-shadow: inset 0 1px 0 rgb(255 241 255 / 72%), inset 0 -1px 0 rgb(64 30 87 / 18%), 0 0 4px rgb(137 77 184 / 15%);
+  --flow-level-weight: 700;
+}
+.flow-user-level[data-state="ready"][data-level="6"] {
+  --flow-level-color: #f6d48e;
+  --flow-level-fill: linear-gradient(135deg, #35363c, #202228);
+  --flow-level-line: #b49353;
+  --flow-level-shadow: inset 0 1px 0 rgb(255 255 255 / 18%);
+  --flow-level-weight: 700;
+}

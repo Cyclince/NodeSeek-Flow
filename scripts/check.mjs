@@ -1,0 +1,55 @@
+import {readFile,readdir,stat} from 'node:fs/promises';import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+import {checkVersions} from './version-check.mjs';
+import {targetArgument} from './extension-target.mjs';
+const target=targetArgument(),dir=new URL(target==='firefox'?'../dist-firefox/':'../dist/',import.meta.url),m=JSON.parse(await readFile(new URL('manifest.json',dir),'utf8'));
+if(target==='firefox'){
+ assert.equal(m.browser_specific_settings.gecko.strict_min_version,'153.0');
+ assert.equal(m.browser_specific_settings.gecko.id,'nodeseek-flow@undcc');
+ assert(!m.background.service_worker);
+ for(const file of m.background.scripts)assert((await stat(new URL(file,dir))).isFile());
+ assert(!(await readFile(new URL('background.js',dir),'utf8')).includes('importScripts('));
+}else assert.deepEqual(m.background,{service_worker:'background.js'});
+assert.equal(m.version,await checkVersions(),'Built manifest version must match source');
+assert.deepEqual(m.options_ui,{page:'options.html',open_in_tab:true});assert.equal(m.action.default_popup,'popup.html');
+assert.deepEqual(m.icons,{16:'icon-16.png',32:'icon-32.png',48:'icon-48.png',128:'icon-128.png'});
+assert.deepEqual(m.action.default_icon,m.icons);
+for(const [size,file] of Object.entries(m.icons)){
+  const png=await readFile(new URL(file,dir));
+  assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a',`${file}: PNG signature`);
+  assert.equal(png.toString('ascii',12,16),'IHDR',`${file}: PNG dimensions`);
+  assert.equal(png.readUInt32BE(16),Number(size),`${file}: width`);
+  assert.equal(png.readUInt32BE(20),Number(size),`${file}: height`);
+  assert.equal(png[25],6,`${file}: preserve RGBA transparency`);
+}
+assert.deepEqual(m.permissions,['storage','contextMenus','declarativeNetRequestWithHostAccess']);assert.deepEqual(m.host_permissions,['https://api.222556.xyz/*','https://api.nodeimage.com/*','https://www.nodeimage.com/*','https://nodequality.com/*','https://i.111666.best/*','https://111666.best/*']);assert(m.content_scripts[0].matches.every(s=>/^https:\/\/(www\.)?nodeseek\.com\/\*$/.test(s)));
+assert.deepEqual(m.content_scripts[0].js,['appearance-boot.js','nq-xterm.js','content.js']);
+assert.deepEqual(m.content_scripts[0].css,['appearance.css']);
+assert.equal(m.content_scripts[0].all_frames,true,'Owned preview frames need style injection');
+assert.equal(m.content_scripts[0].run_at,'document_start','Theme must start before idle/worker startup');
+for(const file of ['nq-editor-native.js','nq-site-native.js','nq-site.js'])assert(m.content_scripts.some(script=>script.js.includes(file)),file+' must be registered for enabled NQ import');
+const entry=await readFile(new URL('content.js',dir),'utf8');assert(!/PageReader|recordProgress|openPreview|applyFilters|nestComments|attendanceState/.test(entry),'Approved preview/levels must not start legacy reader/other enhancements');
+assert(entry.includes('function appearancePostShare('));assert(entry.includes('function rasterizeSharePost('));
+assert(entry.includes('function appearanceRecentHistory('));assert(entry.includes("RECENT_HISTORY_KEY='flowRecentHistoryV1'"));
+assert(entry.includes('function appearanceUserTags('));assert(entry.includes("USER_TAGS_KEY='flowUserTagsV1'"));
+const tagWorker=await readFile(new URL('user-tags.js',dir),'utf8');assert(tagWorker.includes('function userTagsStore('));
+assert(!/fetch\s*\(|localStorage|sessionStorage/.test(tagWorker),'Private tags use only extension local storage');
+assert(entry.includes('function userLevels('));assert(entry.includes('/api/account/getInfo/${job.id}'));assert(entry.includes("method:'GET',credentials:'same-origin',mode:'same-origin',redirect:'error'"));
+assert(!/fetch\s*\(/.test(entry),'Network uses reviewed request wrappers only');
+assert(entry.includes("json('/api/attendance?random='+String(random),'POST')"));
+assert.equal((entry.match(/,'POST'\)/g)||[]).length,1,'One explicit attendance POST call site');
+assert.equal(m.content_scripts[1].world,'MAIN');
+assert.deepEqual(m.content_scripts[1].js,['attendance-native.js']);
+assert.equal(m.content_scripts[2].world,'MAIN');assert.deepEqual(m.content_scripts[2].js,['discussion-native.js']);assert.equal(m.content_scripts[2].all_frames,true);
+assert(entry.includes("DISCUSSION_KEY='flowDiscussionSettingsV1'"));assert(entry.includes("redirect:'error',signal:controller.signal"));
+assert.equal(m.content_scripts[3].world,'MAIN');assert.deepEqual(m.content_scripts[3].js,['search-history-native.js']);assert.equal(m.content_scripts[3].all_frames,false);
+assert.equal(m.content_scripts[4].world,'MAIN');assert.deepEqual(m.content_scripts[4].js,['message-composer-native.js']);assert.equal(m.content_scripts[4].all_frames,false);
+assert(m.content_scripts[4].matches.every(s=>/^https:\/\/(www\.)?nodeseek\.com\/notification\*$/.test(s)));
+const composer=await readFile(new URL('message-composer-native.js',dir),'utf8');assert(!/fetch\s*\(|localStorage|sessionStorage|chrome\.storage/.test(composer),'Composer uses no new request or draft storage');
+const submitScript=m.content_scripts.find(script=>script.js.includes('editor-submit-native.js'));
+assert(submitScript&&submitScript.world==='MAIN'&&submitScript.all_frames===true&&submitScript.run_at==='document_start');
+const submit=await readFile(new URL('editor-submit-native.js',dir),'utf8');
+assert(!/fetch\s*\(|localStorage|sessionStorage|chrome\.storage/.test(submit),'Editor shortcut only clicks the current native control');
+assert.equal(m.content_scripts[5].world,'MAIN');assert.deepEqual(m.content_scripts[5].js,['profile-card-native.js']);assert.equal(m.content_scripts[5].all_frames,true);
+const profileNative=await readFile(new URL('profile-card-native.js',dir),'utf8');assert(!/fetch\s*\(|changeFollow\(|showStardustSend\(|localStorage|sessionStorage|chrome\.storage/.test(profileNative),'Profile bridge only renders existing native component');
+let bytes=0;for(const name of await readdir(dir)){const p=new URL(name,dir);bytes+=(await stat(p)).size;if(name.endsWith('.js')){execFileSync(process.execPath,['--check',fileURLToPath(p)]);const text=await readFile(p,'utf8');const checked=name==='nodeimage-site.js'?text.replace("fetch(endpoint,{method:'POST',...options,redirect:'error'" , "fetch(endpoint,{...options,redirect:'error'"):text;assert(!/eval\s*\(|new Function|XMLHttpRequest|sendBeacon|method\s*:\s*['"]POST/.test(checked),name);}}
+console.log(JSON.stringify({manifest:'MV3',permissions:m.permissions,distBytes:bytes,syntax:'passed',forbiddenAPIs:'none'},null,2));

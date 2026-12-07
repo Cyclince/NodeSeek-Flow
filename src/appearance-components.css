@@ -1,0 +1,241 @@
+
+
+
+html[data-flow-style] #nsk-head .search-box input{font-family:inherit;font-size:var(--flow-type-13);line-height:1.5}
+html[data-flow-style] #nsk-head .nav-menu{font-size:var(--flow-type-14);font-weight:500}
+html[data-flow-style] .flow-categories.nsk-panel{padding:14px 0 12px!important;border-bottom:1px solid var(--flow-line)!important}
+html[data-flow-style] .flow-categories li>a{padding:5px 9px!important}
+
+html[data-flow-style] .flow-category-rail{padding:8px}
+html[data-flow-style] .flow-category-rail .flow-categories.nsk-panel{margin:0!important;padding:0!important;border:0!important}
+html[data-flow-style] .flow-category-rail .flow-categories ul{display:grid;gap:2px}
+html[data-flow-style] .flow-category-rail .flow-categories li>a{box-sizing:border-box;min-height:32px;margin:0;padding:6px 8px!important;line-height:1.5;justify-content:center}
+@media(min-width:901px){
+ html[data-flow-style] #nsk-body:has(.flow-category-rail){grid-template-columns:104px minmax(0,1fr) 260px}
+ html[data-flow-style] .flow-category-rail{width:104px}
+}
+@media(pointer:coarse){html[data-flow-style] .flow-category-rail .flow-categories ul{gap:8px}html[data-flow-style] .flow-category-rail .flow-categories li>a{min-height:44px}}
+html[data-flow-style] #nsk-body-left .post-list-controler{padding:12px 0;gap:12px}
+html[data-flow-style] .sorter{display:flex;align-items:center}
+html[data-flow-style] .nsk-pager{gap:3px;font-size:var(--flow-type-12)}
+html[data-flow-style] .nsk-pager :is(a,span){margin:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;line-height:1;padding:0 7px;border:0;border-radius:5px}
+html[data-flow-style] .nsk-pager a:hover{background:var(--flow-soft);color:var(--flow-text)}
+html[data-flow-style] .nsk-pager :is(.triangle-left,.triangle-right){border:0;width:8px;min-width:8px;height:8px;padding:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+html[data-flow-style] .nsk-pager .triangle-left{transform:rotate(225deg)}
+
+
+html[data-flow-style] #nsk-body-left .post-list .post-list-item{position:relative;padding:14px 0;gap:14px;align-items:flex-start}
+html[data-flow-style] #nsk-body-left .post-list .post-list-item>a:has(.avatar-normal){display:block;flex:0 0 36px;margin-top:2px}
+html[data-flow-style] #nsk-body-left .post-list .avatar-normal{width:36px;height:36px;border-radius:7px}
+html[data-flow-style] #nsk-body-left .post-list .post-list-content{min-width:0;margin:0;position:static}
+html[data-flow-style] #nsk-body-left .post-list .post-list-item:has(.info-comments-count) .post-list-content{padding-right:52px}
+html[data-flow-style] #nsk-body-left .post-list .post-title{margin:0;font-size:var(--flow-font-list-title);font-weight:500;line-height:var(--flow-leading-list-title)}
+html[data-flow-style] #nsk-body-left .post-list .post-title>a{color:var(--flow-text)}
+/* Browser-managed visited links: no history permission, JS lookup or extra stored record. */
+html[data-flow-style] #nsk-body-left .post-list .post-title>a[href]:visited{color:var(--flow-visited)!important}
+html[data-flow-style] #nsk-body-left .post-list .post-title>a:hover{text-decoration:underline;text-underline-offset:3px}
+html[data-flow-style] #nsk-body-left .post-list .post-info{margin-top:4px;min-height:24px;gap:4px 8px;font-size:var(--flow-type-11);line-height:20px;align-items:center;color:var(--flow-muted)}
+html[data-flow-style] #nsk-body-left .post-list .post-info .info-item{margin:0;display:inline-flex;align-items:center;gap:4px;white-space:normal;max-width:100%;min-width:0}
+html[data-flow-style] #nsk-body-left .post-list .post-info .info-item a{overflow-wrap:anywhere}
+html[data-flow-style] #nsk-body-left .post-list .info-author{font-weight:500;color:var(--flow-secondary)}
+html[data-flow-style] #nsk-body-left .post-list .info-author>svg{display:none}
+html[data-flow-style] #nsk-body-left .post-list .post-info svg{width:13px;height:13px;flex-shrink:0;color:var(--flow-muted)}
+html[data-flow-style] #nsk-body-left .post-list .post-category{font-size:var(--flow-type-11);padding:1px 6px;border-radius:4px;line-height:20px;color:var(--flow-secondary)}
+html[data-flow-style] #nsk-body-left .post-list .post-info .info-comments-count{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:32px;max-width:54px;min-height:24px;padding:0 8px;box-sizing:border-box;border-radius:5px;background:var(--flow-soft);color:var(--flow-secondary);font-size:var(--flow-type-12);font-weight:400;line-height:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+html[data-flow-style] .post-list .info-comments-count.flow-zero-replies{visibility:hidden}
+html[data-flow-style] .post-list .info-comments-count>svg{display:none!important}
+html[data-flow-style] #nsk-body-left .post-list .post-list-item:has(.pined){padding:14px 0;gap:14px;background:transparent!important}
+html[data-flow-style] #nsk-body-left .post-list .post-list-item:has(.pined) .avatar-normal{width:36px;height:36px}
+html[data-flow-style] #nsk-body-left .post-list .post-list-item:has(.pined) .info-comments-count{right:0}
+html[data-flow-style] .post-list .post-title .pined{background:transparent;color:var(--flow-muted);box-shadow:none;border-radius:0;padding:0}
+html[data-flow-style] .post-list .post-title .award{color:#986425;background:transparent}
+html[data-flow-style] .nsk-badge.read-only{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;flex-shrink:0;vertical-align:baseline;font-size:var(--flow-type-10);line-height:1.6;border-radius:3px;padding:0 4px}
+
+
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache){padding:0;overflow:hidden}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head{display:flex;align-items:center;gap:11px;margin:0;padding:20px 19px 14px}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head>a{display:block;flex:0 0 42px;width:42px;max-width:42px;margin:0;padding:0}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .avatar-normal{display:block;width:42px;height:42px;margin:0;border-radius:7px}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .menu{margin:0;min-width:0;flex:1;line-height:1.5}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) :is(.Username,.flow-account-name){font-size:var(--flow-type-16);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .menu>div{display:grid;grid-template-columns:repeat(6,22px);align-items:center;gap:3px;margin-top:5px}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .menu>div>:is(a,span,button){display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0;padding:3px;border:0;border-radius:4px;box-sizing:border-box;background:transparent;color:var(--flow-muted);cursor:pointer}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .menu>div>:is(a,span,button):hover{background:var(--flow-soft)}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .menu>div svg{width:16px!important;height:16px!important;margin:0!important}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 15px 14px!important;padding:9px 4px!important;border-radius:7px;background:var(--flow-soft)!important;color:var(--flow-secondary)!important}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .stat-block{min-width:0;font-size:var(--flow-type-12);line-height:1.5}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .stat-block>div{margin:0}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .stat-block a{display:block;padding:7px 9px;margin:0;border-radius:4px;font-size:var(--flow-type-12);line-height:1.5;color:var(--flow-secondary)!important}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .stat-block a:hover{background:var(--flow-surface)}
+html[data-flow-style] #nsk-right-panel-container .stat-block .flow-stat-item{font-size:0;line-height:0}
+html[data-flow-style] .flow-stat-item>svg{display:none}
+html[data-flow-style] .flow-stat-source{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important}
+html[data-flow-style] .flow-stat-display{font-size:var(--flow-type-12);line-height:1.5;display:flex;justify-content:space-between;align-items:center;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-flow-style] .flow-stat-value{font-weight:550;color:var(--flow-text)}
+
+
+html[data-flow-style] #nsk-right-panel-container>.nsk-panel{padding:18px;font-size:var(--flow-type-12);line-height:1.8;color:var(--flow-muted)}
+html[data-flow-style] #nsk-right-panel-container .nsk-panel h4{margin:-18px -18px 14px;padding:16px 18px;border-bottom:1px solid var(--flow-line);font-size:var(--flow-type-13);line-height:1.6;font-weight:500;color:var(--flow-secondary)}
+html[data-flow-style] #nsk-right-panel-container .nsk-panel h4:not(:first-child){margin-top:18px}
+html[data-flow-style] #nsk-right-panel-container>.quick-access{padding:0}
+html[data-flow-style] #nsk-right-panel-container>.quick-access h4{margin:0;padding:16px 18px}
+html[data-flow-style] #nsk-right-panel-container .quick-access ul{padding:9px 10px 12px;gap:4px}
+html[data-flow-style] #nsk-right-panel-container .quick-access a{padding:9px 8px;gap:9px;font-size:var(--flow-type-12);border-radius:5px;line-height:1.6}
+html[data-flow-style] #nsk-right-panel-container .quick-access a:hover{background:var(--flow-soft);color:var(--flow-secondary)}
+html[data-flow-style] #nsk-right-panel-container .quick-access a svg{width:16px;height:16px;flex-shrink:0}
+html[data-flow-style] #nsk-right-panel-container .new-discussion{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 18px;height:44px;min-height:44px;line-height:1.5;font-size:var(--flow-type-13);font-weight:500}
+html[data-flow-style] #nsk-right-panel-container .new-discussion svg{width:15px;height:15px}
+html[data-flow-style] #nsk-right-panel-container .new-discussion:hover{background:var(--flow-soft)!important}
+html[data-flow-style] #nsk-right-panel-container .nsk-panel:has(a[href="/signIn.html"]){padding:20px}
+html[data-flow-style] #nsk-right-panel-container .nsk-panel:has(a[href="/signIn.html"]) h4{border:0;margin:0;padding:0;font-size:var(--flow-type-15);font-weight:600;color:var(--flow-text)}
+html[data-flow-style] #nsk-right-panel-container .nsk-panel:has(a[href="/signIn.html"]) .small-margin{margin:10px 0 16px;line-height:1.85}
+html[data-flow-style] #nsk-right-panel-container .nsk-panel:has(a[href="/signIn.html"]) .small-margin:last-child{margin-bottom:0}
+html[data-flow-style] #nsk-right-panel-container :is(a[href="/signIn.html"],a[href="/register.html"]).btn{height:auto;padding:7px 16px;border:1px solid var(--flow-line);border-radius:6px;box-shadow:none;line-height:1.6;font-size:var(--flow-type-12);font-weight:500;background:var(--flow-text);color:var(--flow-surface)!important}
+html[data-flow-style] #nsk-right-panel-container a[href="/register.html"].btn{background:var(--flow-surface);color:var(--flow-text)!important}
+html[data-flow-style] .nsk-panel:has(.nsk-new-member-board)>div:not(.nsk-new-member-board){padding:0!important;font-size:var(--flow-type-12);color:var(--flow-muted)}
+html[data-flow-style] .nsk-new-member-board{padding:0;gap:14px 7px}
+html[data-flow-style] .nsk-new-member-board .avatar-normal{width:34px;height:34px;margin-bottom:5px;border-radius:7px}
+html[data-flow-style] #nsk-right-panel-container>.flow-services{padding:0 10px 8px}
+html[data-flow-style] #nsk-right-panel-container>.flow-services h4{margin:0 -10px 4px;padding:16px 18px}
+html[data-flow-style] .flow-services .flow-service-link{position:relative;gap:11px;padding:13px 7px!important;min-height:68px;border:0!important;border-radius:7px!important}
+html[data-flow-style] .flow-services .flow-service-link+.flow-service-link::before{content:'';position:absolute;top:0;left:7px;right:7px;height:1px;background:var(--flow-line)}
+html[data-flow-style] .flow-services .flow-service-link:last-child{padding:13px 7px!important}
+html[data-flow-style] .flow-service-icon{border-radius:9px}
+html[data-flow-style] .flow-service-icon svg{width:19px;height:19px}
+html[data-flow-style] .flow-service-copy{gap:3px;text-align:left}
+html[data-flow-style] .flow-service-copy strong{font-weight:550}
+html[data-flow-style] .flow-service-icon[data-tone="orange"],html[data-flow-style] .flow-service-icon[data-tone="gold"]{background:#fbf3e7;color:#986126}
+html[data-flow-style] .flow-service-icon[data-tone="green"]{background:#edf5ef;color:#3f775a}
+html[data-flow-style] .flow-service-icon[data-tone="blue"]{background:#edf2fa;color:#5278ad}
+html[data-flow-style] .flow-service-icon[data-tone="violet"]{background:#f2eef8;color:#79619d}
+
+
+html[data-flow-style] footer .contain{width:100%;max-width:1080px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:0 auto;padding:25px 0 0;border-top:1px solid var(--flow-line)}
+html[data-flow-style] footer .col,html[data-flow-style] footer .col.pc{display:block;width:auto;float:none;padding:0}
+html[data-flow-style] footer .col .group-head-link{padding:0;margin-bottom:10px;font-size:var(--flow-type-11);font-weight:550;line-height:1.6;letter-spacing:0}
+html[data-flow-style] footer .col ul li{padding:0;font-size:var(--flow-type-11);line-height:2.3;font-weight:400}
+html[data-flow-style] footer .col.social ul{display:flex;align-items:center;gap:10px}
+html[data-flow-style] footer .col.social img{width:22px!important;height:auto}
+html[data-flow-style] footer .foot{grid-column:1/-1;width:100%;border-top:1px solid var(--flow-line);padding:16px 0 24px;font-size:var(--flow-type-10)}
+
+html[data-flow-style="dark"] .flow-service-icon:is([data-tone="orange"],[data-tone="gold"]){background:#373027;color:#d9b582}
+html[data-flow-style="dark"] .flow-service-icon[data-tone="green"]{background:#283a30;color:#a0c8ae}
+html[data-flow-style="dark"] .flow-service-icon[data-tone="blue"]{background:#2a3547;color:#a1bce5}
+html[data-flow-style="dark"] .flow-service-icon[data-tone="violet"]{background:#352e43;color:#c3acdf}
+html[data-flow-style="dark"] .post-list .post-title .award{color:#d8b47b}
+@media(max-width:900px){html[data-flow-style] footer .contain{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+  html[data-flow-style] .flow-categories li>a{padding:4px 8px!important;font-size:var(--flow-type-13)}
+  html[data-flow-style] #nsk-body-left .post-list .post-list-item{gap:11px;padding:15px 0}
+  html[data-flow-style] #nsk-body-left .post-list .post-list-item>a:has(.avatar-normal){flex-basis:34px}
+  html[data-flow-style] #nsk-body-left .post-list .avatar-normal{width:34px;height:34px}
+  html[data-flow-style] #nsk-body-left .post-list .post-info{font-size:var(--flow-type-10);gap:3px 5px}
+  html[data-flow-style] #nsk-body-left .post-list .post-list-item:has(.info-comments-count) .post-list-content{padding-right:40px}
+  html[data-flow-style] #nsk-body-left .post-list .post-info .info-comments-count{min-width:26px;max-width:42px;padding:0 5px;font-size:var(--flow-type-11);line-height:22px;min-height:22px}
+  html[data-flow-style] footer .contain{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+}
+
+
+html[data-flow-style] #nsk-right-panel-container{gap:16px}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head{padding:16px 16px 8px;gap:12px}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head>a{width:40px;max-width:40px;flex-basis:40px}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .avatar-normal{width:40px;height:40px}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) :is(.Username,.flow-account-name){font-size:var(--flow-type-15)}
+html[data-flow-style] #nsk-right-panel-container .flow-account-tools{display:flex;align-items:center;gap:4px;margin:0 16px 12px}
+html[data-flow-style] #nsk-right-panel-container .flow-account-tools>:is(a,span,button){display:inline-flex;flex:1;align-items:center;justify-content:center;min-width:0;height:32px;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:5px;box-shadow:none;background:transparent;color:var(--flow-secondary)}
+html[data-flow-style] #nsk-right-panel-container .flow-account-tools>:is(a,span,button):hover{background:var(--flow-soft);color:var(--flow-text)}
+html[data-flow-style] #nsk-right-panel-container .flow-account-tools>:empty:not([href]):not([title]):not([aria-label]),html[data-flow-style] #nsk-right-panel-container .flow-account-tools>[hidden]{display:none!important}
+html[data-flow-style] #nsk-right-panel-container .flow-account-tools svg{width:17px!important;height:17px!important;margin:0!important}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-stat{margin:0 16px 16px!important;padding:6px 4px!important}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .stat-block a{padding:6px 8px;line-height:1.6}
+html[data-flow-style] #nsk-right-panel-container .new-discussion{justify-content:center;gap:8px;height:auto;min-height:44px;margin:0 0 16px;border:0;border-radius:6px;background:var(--flow-compose-bg)!important;color:var(--flow-on-action)!important;box-shadow:none;font-weight:600}
+html[data-flow-style] #nsk-right-panel-container .new-discussion:hover{background:var(--flow-compose-hover)!important;color:var(--flow-on-action)!important}
+html[data-flow-style] #nsk-right-panel-container .new-discussion svg{width:17px;height:17px;flex-shrink:0}
+html[data-flow-style] #nsk-right-panel-container>.nsk-panel{padding:16px}
+html[data-flow-style] #nsk-right-panel-container .nsk-panel h4{margin:0 0 8px;padding:0;border:0;font-size:var(--flow-type-13);line-height:1.6;font-weight:600}
+html[data-flow-style] #nsk-right-panel-container>.quick-access{padding:0}
+html[data-flow-style] #nsk-right-panel-container>.quick-access h4{margin:0;padding:16px 16px 6px}
+html[data-flow-style] #nsk-right-panel-container .quick-access ul{padding:4px 8px 12px;gap:2px 4px}
+html[data-flow-style] #nsk-right-panel-container .quick-access a{min-height:36px;padding:8px;gap:8px;box-sizing:border-box;line-height:1.6;color:var(--flow-secondary)}
+html[data-flow-style] #nsk-right-panel-container>.flow-services{padding:0 8px 8px}
+html[data-flow-style] #nsk-right-panel-container>.flow-services h4{margin:0;padding:16px 8px 6px}
+html[data-flow-style] .flow-services .flow-service-link,html[data-flow-style] .flow-services .flow-service-link:last-child{min-height:62px;padding:10px 8px!important;gap:10px;border-radius:6px!important}
+html[data-flow-style] .flow-services .flow-service-link+.flow-service-link::before{left:50px;right:8px;background:var(--flow-line-soft)}
+html[data-flow-style] .flow-service-icon{width:32px;height:32px;border-radius:8px}
+html[data-flow-style] .flow-service-icon svg{width:18px;height:18px}
+html[data-flow-style] .flow-service-copy{gap:2px}
+html[data-flow-style] .flow-service-copy small{line-height:1.6;overflow-wrap:anywhere}
+html[data-flow-style] #nsk-right-panel-container .nsk-panel:has(.nsk-new-member-board)>h4:not(:first-child){margin:16px 0 12px;padding-top:16px;border-top:1px solid var(--flow-line-soft)}
+html[data-flow-style] .nsk-new-member-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+html[data-flow-style] .nsk-new-member-board>div:empty{display:none}
+html[data-flow-style] .nsk-new-member-board .new-member-item{min-width:0;width:auto;min-height:54px;margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+html[data-flow-style] .nsk-new-member-board .avatar-normal{width:32px;height:32px;margin:0;border-radius:7px}
+html[data-flow-style] .nsk-new-member-board .new-member-item>div{max-width:100%;font-size:var(--flow-type-11);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-flow-style] #nsk-right-panel-container :is(button,a):focus-visible{outline:2px solid var(--flow-accent);outline-offset:2px}
+@media(pointer:coarse){html[data-flow-style] #nsk-right-panel-container .flow-account-tools{flex-wrap:wrap;gap:8px}html[data-flow-style] #nsk-right-panel-container .flow-account-tools>:is(a,span,button){min-width:44px;min-height:44px;flex:1 0 25%}html[data-flow-style] #nsk-right-panel-container .quick-access a{min-height:44px}}
+
+/* Use a full-width category row below 1080 + 2 * (104 + 18 + 24) = 1372px. */
+@media(min-width:1372px){
+ html[data-flow-style] #nsk-body:has(.flow-category-rail){position:relative;grid-template-columns:minmax(0,1fr) 260px;gap:20px}
+ html[data-flow-style] .flow-category-rail{position:fixed;top:calc(var(--flow-sticky-header-height,52px) + 24px);left:calc((100% - 1080px)/2 - 122px);width:104px;max-height:calc(100dvh - var(--flow-sticky-header-height,52px) - 40px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:1371px){
+ html[data-flow-style] #nsk-body:has(.flow-category-rail){grid-template-columns:minmax(0,1fr) 260px;gap:20px}
+ html[data-flow-style] .flow-category-rail{position:static;grid-column:1/-1;width:100%;padding:8px}
+ html[data-flow-style] .flow-category-rail .flow-categories ul{display:flex;flex-wrap:wrap;gap:4px}
+ html[data-flow-style] .flow-category-rail .flow-categories li{width:auto}
+}
+@media(max-width:900px){html[data-flow-style] #nsk-body:has(.flow-category-rail){grid-template-columns:minmax(0,1fr);gap:18px}}
+
+
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head{align-items:flex-start;padding-bottom:12px}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .menu{padding:0}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .menu>.flow-account-tools{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .flow-account-tools>:is(a,span,button){flex:0 0 28px;width:28px;height:28px;padding:0;color:var(--flow-secondary)}
+html[data-flow-style]{--flow-notification-ink:#b42332;--flow-notification-bg:#fff1f2}
+html[data-flow-style="dark"]{--flow-notification-ink:#ff9aa5;--flow-notification-bg:#3d2931}
+html[data-flow-style] .flow-stat-display.flow-unread>span:first-child{display:inline-flex;align-items:center;gap:5px}
+html[data-flow-style] .flow-stat-display.flow-unread>span:first-child::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--flow-notification-ink)}
+html[data-flow-style] .flow-unread .flow-stat-value{display:inline-flex;align-items:center;justify-content:center;min-width:22px;min-height:20px;padding:0 5px;box-sizing:border-box;border-radius:6px;background:var(--flow-notification-bg);color:var(--flow-notification-ink);font-size:var(--flow-type-11)}
+html[data-flow-style] #nsk-right-panel-container .new-discussion{height:38px;min-height:38px}
+@media(pointer:coarse){
+ html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .menu>.flow-account-tools{gap:8px}
+ html[data-flow-style] #nsk-right-panel-container>:is(.user-card,.flow-account-cache) .user-head .flow-account-tools>:is(a,span,button){flex-basis:44px;width:44px;height:44px}
+ html[data-flow-style] #nsk-right-panel-container .new-discussion{height:44px;min-height:44px}
+}
+
+/* Hide the empty theme slot to keep native actions on one row. */
+html[data-flow-style] #nsk-right-panel-container .flow-account-tools>a[title="切换主题模式"]:empty{display:none!important}
+html[data-flow-style] #nsk-right-panel-container .new-discussion>.flow-native-compose-icon{display:none!important}
+
+
+html[data-flow-style]{--flow-pin-ink:#b85f67}
+html[data-flow-style=dark]{--flow-pin-ink:#d99298}
+html[data-flow-style] .post-list .post-title .pined{display:inline-block;position:static;flex:none;width:14px;height:14px;margin:0 0 0 4px;padding:0;vertical-align:-2px;color:var(--flow-pin-ink);background:var(--flow-pin-ink);border:0;border-radius:0;box-shadow:none;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20transform%3D%22rotate%2835%2012%2012%29%22%20d%3D%22M8%203h8v2h-1v5l3%203v2h-5v6h-2v-6H6v-2l3-3V5H8Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+html[data-flow-style] .post-list .post-title .pined>*{visibility:hidden}
+@media(forced-colors:active){html[data-flow-style] .post-list .post-title .pined{background:CanvasText;forced-color-adjust:none}}
+/* Move services intact before hiding native promotion slots. */
+html[data-flow-style]:not([data-flow-ads=show]) #nsk-right-panel-container :is(#promotion-container,.promotation-item):not(.flow-service-link){display:none!important}
+html[data-flow-style] #promotion-container:not(:has(> :not(script):not(style))){display:none!important}
+
+/* Only the pager after the list is a footer; the sorting toolbar keeps its padding. */
+html[data-flow-style] .flow-list-card>.post-list-controler>.nsk-pager{padding:0;margin:0}
+html[data-flow-style] .flow-list-card>.post-list~div:not(.post-list-controler):has(>.nsk-pager){margin:0;padding:12px 0 0!important;border:0;border-top:1px solid var(--flow-line);background:transparent;box-shadow:none;border-radius:0}
+html[data-flow-style] .flow-list-card>.post-list~div:not(.post-list-controler)>.nsk-pager{padding:0;margin:0}
+html[data-flow-style] .flow-list-card>.post-list~.nsk-pager{margin:0;padding:12px 0 0;border-top:1px solid var(--flow-line)}
+
+/* Style unfinished list columns without moving parser-owned nodes. */
+html[data-flow-style][data-flow-preview-buttons=show] #nsk-body-left .post-list .post-info{min-height:26px}
+html[data-flow-style][data-flow-list-page] #nsk-body-left:not(:has(>.flow-list-card)):has(>.post-list-controler,>.post-list){box-sizing:border-box;padding:0 14px 14px;border:0;border-radius:10px;background:var(--flow-surface);color:var(--flow-text);box-shadow:var(--flow-shadow)}
+html[data-flow-style][data-flow-list-page] #nsk-body-left:not(:has(>.flow-list-card))>.post-list{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+html[data-flow-style][data-flow-list-page] #nsk-body-left:not(:has(>.flow-list-card))>.post-list-controler>.nsk-pager{padding:0;margin:0}
+html[data-flow-style][data-flow-list-page] #nsk-body-left:not(:has(>.flow-list-card))>.post-list~div:not(.post-list-controler):has(>.nsk-pager),
+html[data-flow-style][data-flow-list-page] #nsk-body-left:not(:has(>.flow-list-card))>.post-list~.nsk-pager{margin:0;padding:12px 0 0!important;border:0;border-top:1px solid var(--flow-line);background:transparent;box-shadow:none;border-radius:0}
+html[data-flow-style][data-flow-list-page] #nsk-body-left:not(:has(>.flow-list-card))>.post-list~div:not(.post-list-controler)>.nsk-pager{padding:0;margin:0}
+
+/* A separate inert preview never supplies native account identity or actions. */
+html[data-flow-style] #nsk-right-panel-container>.flow-account-cache{pointer-events:none}
+html[data-flow-style] #nsk-right-panel-container>.flow-account-cache .user-head>a:empty{height:40px;border-radius:7px;background:var(--flow-soft)}
+html[data-flow-style] #nsk-right-panel-container>.flow-account-cache .flow-account-cache-footer{box-sizing:border-box;display:flex;align-items:center;min-height:52px;margin:0 16px;padding:11px 0 12px;border-top:1px solid var(--flow-line);color:var(--flow-muted);font:var(--flow-type-11)/1.5 var(--flow-font-sans)}
+html[data-flow-style] #nsk-right-panel-container:has(>.flow-account-cache)>.user-card{display:none!important}
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] #nsk-right-panel-container>.flow-account-cache .flow-account-cache-footer{min-height:56px;padding:5px 0 6px}}

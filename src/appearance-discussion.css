@@ -1,0 +1,154 @@
+html[data-flow-style] .flow-discussion-children{--flow-discussion-indent:min(27px,calc(162px / var(--flow-discussion-nested-levels,1)));list-style:none;background:#f1f5f9;border-left:2px solid #cbd5e1;margin:10px 0 0;padding:4px 0}
+html[data-flow-style="dark"] .flow-discussion-children{background:#252e3b;border-left-color:#566171}
+html[data-flow-style][data-flow-page="post"] .flow-discussion-children>.content-item{padding:12px 14px 12px 16px;margin:0;background:transparent;border:0;box-shadow:none;border-radius:0;position:relative;min-width:0}
+html[data-flow-style] .flow-discussion-children .nsk-content-meta-info{padding:0!important;gap:10px!important;min-width:0}
+html[data-flow-style] .flow-discussion-children :is(.avatar-wrapper,.avatar-normal){width:28px!important;height:28px!important;min-width:28px;border-radius:5px}
+html[data-flow-style] .flow-discussion-children .author-name{font-size:var(--flow-type-13)!important}
+html[data-flow-style] .flow-discussion-children .content-info{font-size:var(--flow-type-11)!important}
+html[data-flow-style][data-flow-page="post"] .flow-discussion-children>.content-item>.post-content{margin:8px 0 0 38px;font-size:var(--flow-font-comment);line-height:var(--flow-leading-comment)}
+html[data-flow-style] .flow-discussion-children .post-content p{margin:0 0 10px}
+html[data-flow-style] .flow-discussion-children .post-content>:last-child{margin-bottom:0}
+html[data-flow-style] .flow-discussion-children .flow-content-toggle{margin:8px auto 0}
+html[data-flow-style] .flow-discussion-children .flow-discussion-children{margin:12px 0 0;padding:0;border-left-width:min(1px,var(--flow-discussion-indent));background:transparent}
+html[data-flow-style] .flow-discussion-children .flow-discussion-children>.content-item{padding-left:max(0px,calc(var(--flow-discussion-indent) - 1px));padding-right:0}
+html[data-flow-style] .flow-discussion-children .signature{margin:14px 0 0 38px!important;padding-top:8px!important}
+
+html[data-flow-style][data-flow-page=post] .comment-container.flow-discussion-has-heading{grid-template-columns:62px minmax(0,1fr) auto}
+html[data-flow-style][data-flow-page=post] .comment-container.flow-discussion-has-heading>*{grid-column:1/-1}
+html[data-flow-style][data-flow-page=post] .comment-container.flow-discussion-has-heading>.flow-comments-heading{grid-area:1/1/2/-1;align-self:stretch;display:flex;align-items:center;min-height:60px}
+html[data-flow-style][data-flow-page=post] .comment-container.flow-discussion-has-heading>.flow-replies-pager{grid-area:1/3;max-width:min(40vw,340px);overflow-x:auto;flex-wrap:nowrap;padding-left:0!important}
+html[data-flow-style][data-flow-page=post] .comment-container.flow-discussion-has-heading>.flow-replies-pager .nsk-pager{flex-wrap:nowrap}
+html[data-flow-style][data-flow-page=post] .comment-container>.flow-discussion-heading-tools{grid-area:1/2;align-self:center;display:flex;align-items:center;gap:8px;min-width:0;padding-right:8px;color:var(--flow-muted);font-size:var(--flow-type-12)}
+html[data-flow-style][data-flow-page=post] .comment-container:not(.flow-discussion-has-pager)>.flow-discussion-heading-tools{padding-right:22px}
+html[data-flow-style] .flow-discussion-count{flex-shrink:0;white-space:nowrap}
+html[data-flow-style] .flow-discussion-count[hidden],html[data-flow-style] [data-flow-discussion-redundant]{display:none!important}
+
+html[data-flow-style] .flow-discussion-toolbar,html[data-flow-style] .flow-discussion-more,html[data-flow-style] .flow-pagination-status{padding:10px 22px;display:flex;align-items:center;gap:12px;font-size:var(--flow-type-12);color:var(--flow-muted)}
+html[data-flow-style] :is(.flow-discussion-toolbar,.flow-discussion-more,.flow-pagination-status) button{font:inherit;min-height:32px;border:0;border-radius:4px;background:transparent;color:inherit;padding:4px 6px;cursor:pointer}
+html[data-flow-style] :is(.flow-discussion-toolbar,.flow-discussion-more,.flow-pagination-status) button:hover{background:var(--flow-hover);color:var(--flow-text)}
+html[data-flow-style] :is(.flow-discussion-toolbar,.flow-discussion-more,.flow-pagination-status) button:focus-visible{outline:2px solid var(--flow-muted);outline-offset:2px}
+html[data-flow-style] :is(.flow-discussion-toolbar,.flow-discussion-more,.flow-pagination-status,.flow-discussion-heading-tools,.flow-replies-pager,.nsk-pager)[hidden]{display:none!important}
+html[data-flow-style] .flow-discussion-more:empty{height:1px;padding:0;border:0}
+
+html[data-flow-style] .flow-discussion-featured{--flow-featured-red:#dc3d28;--flow-featured-ink:color-mix(in srgb,var(--flow-featured-red) 82%,var(--flow-text));--flow-featured-bg:color-mix(in srgb,var(--flow-featured-red) 1.8%,var(--flow-surface));list-style:none;margin:12px 12px 16px;background:var(--flow-featured-bg);border:0;border-left:2px solid color-mix(in srgb,var(--flow-featured-red) 48%,var(--flow-surface));border-radius:0;box-shadow:none}
+html[data-flow-style=dark] .flow-discussion-featured{--flow-featured-ink:color-mix(in srgb,var(--flow-featured-red) 48%,#fff);--flow-featured-bg:color-mix(in srgb,var(--flow-featured-red) 3%,var(--flow-surface))}
+html[data-flow-style] .flow-discussion-featured-title{padding:12px 10px 0;color:var(--flow-featured-ink)}
+html[data-flow-style] .flow-discussion-featured-label{display:inline-flex;align-items:center;white-space:nowrap;font:600 var(--flow-type-12)/18px var(--flow-font-sans);border-radius:999px;padding:2px 9px;background:color-mix(in srgb,var(--flow-featured-red) 7%,var(--flow-surface));border:1px solid color-mix(in srgb,var(--flow-featured-red) 13%,var(--flow-surface))}
+html[data-flow-style=dark] .flow-discussion-featured-label{background:color-mix(in srgb,var(--flow-featured-red) 12%,var(--flow-surface));border-color:color-mix(in srgb,var(--flow-featured-red) 28%,var(--flow-line))}
+html[data-flow-style] .flow-discussion-featured-list{list-style:none;margin:0;padding:0}
+html[data-flow-style][data-flow-page=post] .flow-discussion-featured-list>.content-item{background:transparent!important;padding:14px 10px 18px;margin:0;border:0;border-radius:0;box-shadow:none;position:relative;min-width:0}
+html[data-flow-style] .flow-discussion-featured-list>.content-item+.content-item::before{content:'';position:absolute;top:0;left:10px;right:10px;height:1px;background:color-mix(in srgb,var(--flow-line) 44%,var(--flow-surface))}
+html[data-flow-style][data-flow-page=post] .flow-discussion-featured-list>.content-item>.post-content{margin:10px 0 0;font-size:var(--flow-font-comment);line-height:var(--flow-leading-comment)}
+html[data-flow-style] .flow-discussion-context{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;column-gap:8px;margin-top:12px;padding:6px 10px;background:transparent;border-left:2px solid color-mix(in srgb,#cbd5e1 65%,var(--flow-surface));border-radius:0;color:var(--flow-secondary);font-size:var(--flow-type-12)}
+html[data-flow-style=dark] .flow-discussion-context{border-color:color-mix(in srgb,#566171 65%,var(--flow-surface))}
+html[data-flow-style] .flow-discussion-context-title{grid-column:1;white-space:nowrap;margin:0;color:var(--flow-muted);font-size:var(--flow-type-12)}
+html[data-flow-style] .flow-discussion-context-body{grid-column:2;min-width:0;font-size:var(--flow-type-13);line-height:1.65;overflow-wrap:anywhere}
+html[data-flow-style] .flow-discussion-context-body>p{display:inline;margin:0}
+html[data-flow-style] .flow-discussion-context-body>p+p::before{content:' '}
+html[data-flow-style] .flow-discussion-context-body>:last-child{margin-bottom:0}
+html[data-flow-style] .flow-discussion-context-body img{max-width:100%;height:auto}
+html[data-flow-style] .flow-discussion-context-body.flow-content-collapsed{max-height:250px;overflow:hidden;position:relative}
+html[data-flow-style] .flow-discussion-context-body.flow-content-collapsed::after{content:'';position:absolute;inset:auto 0 0;height:72px;background:linear-gradient(transparent,var(--flow-featured-bg,var(--flow-surface)));pointer-events:none}
+html[data-flow-style] .flow-discussion-context>.flow-content-toggle{grid-column:1/-1;justify-self:center;margin:8px auto 0!important;min-height:32px;font-size:var(--flow-type-12)}
+html[data-flow-style] .flow-discussion-heading-tools>.flow-discussion-toolbar{margin-left:2px;padding:0;min-width:0;gap:8px;white-space:nowrap}
+html[data-flow-style] .flow-discussion-toolbar>.flow-discussion-status{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-flow-style] .flow-discussion-toolbar>button{flex-shrink:0}
+html[data-flow-style] .flow-discussion-list .content-item{scroll-margin-top:85px;overflow-wrap:anywhere}
+/* Native terminals must measure glyphs before the grouped comments become visible. */
+html[data-flow-style][data-flow-discussion-loading] .comment-container>.comments{visibility:hidden;max-height:0;min-height:0;overflow:hidden;pointer-events:none}
+html[data-flow-style][data-flow-discussion-loading] .comment-container :is(.flow-replies-pager,.nsk-pager){display:none!important}
+html[data-flow-style] .flow-discussion-loading-state{grid-column:1/-1;min-height:76px;display:flex;align-items:center;justify-content:center;color:var(--flow-muted);font-size:var(--flow-type-12)}
+html[data-flow-style] .flow-discussion-loading-state[hidden]{display:none!important}
+html[data-flow-style] .flow-discussion-more:not(:empty){justify-content:center}
+html[data-flow-style] .flow-discussion-more:has(>.flow-discussion-next-loading){padding:0}
+html[data-flow-style] .flow-discussion-next-loading{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;color:var(--flow-muted);font-size:var(--flow-type-14);font-weight:400;line-height:1.5}
+html[data-flow-style] .flow-discussion-next-loading::before,html[data-flow-style] .flow-discussion-next-loading::after{content:"";width:clamp(18px,4vw,42px);height:1px;opacity:.42;background:linear-gradient(to right,transparent,currentColor)}
+html[data-flow-style] .flow-discussion-next-loading::after{transform:rotate(180deg)}
+html[data-flow-style] .flow-discussion-next-ring{flex:none;box-sizing:border-box;width:18px;height:18px;border:2.5px solid color-mix(in srgb,currentColor 22%,transparent);border-top-color:currentColor;border-right-color:currentColor;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){html[data-flow-style] .flow-discussion-next-ring{animation:flow-discussion-next-spin 900ms linear infinite}}
+@keyframes flow-discussion-next-spin{to{transform:rotate(1turn)}}
+html[data-flow-style][data-flow-discussion-loading] .comment-container:not(.flow-discussion-has-loader)::after{content:'加载中…';grid-column:1/-1;min-height:76px;display:flex;align-items:center;justify-content:center;color:var(--flow-muted);font-size:var(--flow-type-12)}
+@media(max-width:700px){
+ html[data-flow-style] :is(.flow-discussion-toolbar,.flow-discussion-more,.flow-pagination-status){padding-left:16px;padding-right:16px}
+ html[data-flow-style] .flow-discussion-featured{margin:8px 8px 12px}
+ html[data-flow-style] .flow-discussion-featured-title{padding-inline:8px}
+ html[data-flow-style][data-flow-page=post] .flow-discussion-featured-list>.content-item{padding:12px 8px 16px}
+ html[data-flow-style] .flow-discussion-featured-list>.content-item+.content-item::before{left:8px;right:8px}
+ html[data-flow-style] .flow-discussion-context{margin-top:8px;padding:4px 8px}
+ html[data-flow-style][data-flow-page=post] .comment-container.flow-discussion-has-heading{grid-template-columns:56px minmax(0,1fr) auto}
+ html[data-flow-style][data-flow-page=post] .comment-container:not(.flow-discussion-has-pager)>.flow-discussion-heading-tools{padding-right:16px}
+ html[data-flow-style] .flow-discussion-children>.content-item{padding:10px!important}
+ html[data-flow-style][data-flow-page=post] .flow-discussion-children>.content-item>.post-content{margin-left:0}
+ html[data-flow-style] .flow-discussion-children{--flow-discussion-indent:min(15px,calc(72px / var(--flow-discussion-nested-levels,1)))}
+ html[data-flow-style] .flow-discussion-children .flow-discussion-children>.content-item{padding-left:max(0px,calc(var(--flow-discussion-indent) - 1px))!important;padding-right:0!important}
+ html[data-flow-style] .flow-discussion-children .signature{margin-left:0!important}
+}
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] :is(.flow-discussion-toolbar,.flow-discussion-more,.flow-pagination-status) button{min-height:44px;min-width:44px}html[data-flow-style] .flow-discussion-context>.flow-content-toggle{min-height:44px}}
+@media print{html[data-flow-style] .flow-discussion-context-body.flow-content-collapsed{max-height:none}html[data-flow-style] .flow-discussion-context-body::after{display:none}}
+
+html[data-flow-style] .flow-discussion-context-body pre{max-width:100%;overflow:auto}
+html[data-flow-style] .flow-discussion-context-body table{max-width:100%;display:block;overflow:auto}
+
+
+html[data-flow-style]{--flow-organize-bg:#f5f7fa;--flow-organize-text:#5b6b80;--flow-organize-border:#dce4ed;--flow-organize-hover:#edf2f7;--flow-organize-hover-border:#c7d3e1}
+html[data-flow-style=dark]{--flow-organize-bg:#303d4c;--flow-organize-text:#cbd7e5;--flow-organize-border:#536579;--flow-organize-hover:#3a4a5c;--flow-organize-hover-border:#71869f}
+html[data-flow-style] :is(.flow-discussion-toolbar,.flow-author-tools)>:is(.flow-discussion-cta,.flow-author-toggle),html[data-flow-style] .flow-pagination-status>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:4px 10px;border:1px solid var(--flow-organize-border);border-radius:6px;background:var(--flow-organize-bg);color:var(--flow-organize-text);font-weight:500;white-space:nowrap;box-shadow:0 1px 2px rgb(30 41 59 / 4%)}
+html[data-flow-style] :is(.flow-discussion-toolbar,.flow-author-tools)>:is(.flow-discussion-cta,.flow-author-toggle):hover,html[data-flow-style] .flow-pagination-status>button:hover{background:var(--flow-organize-hover);border-color:var(--flow-organize-hover-border)}
+html[data-flow-style] :is(.flow-discussion-cta,.flow-author-toggle) svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;flex-shrink:0}
+html[data-flow-style] .flow-discussion-toolbar>.flow-discussion-error{color:#a34945}
+html[data-flow-style=dark] .flow-discussion-toolbar>.flow-discussion-error{color:#e5aaa4}
+html[data-flow-style] .flow-discussion-progress{display:block;grid-column:1/-1;width:100%;height:2px;border:0;appearance:none;background:var(--flow-soft);color:var(--flow-accent,#318b72)}
+html[data-flow-style] .flow-discussion-progress::-webkit-progress-bar{background:var(--flow-soft)}
+html[data-flow-style] .flow-discussion-progress::-webkit-progress-value{background:var(--flow-accent,#318b72)}
+html[data-flow-style] .flow-discussion-progress[hidden]{display:none!important}
+html[data-flow-style] .flow-discussion-floor{position:relative;display:inline-flex;align-items:center;flex-shrink:0}
+html[data-flow-style] .flow-discussion-origin-tag{position:absolute;top:calc(100% + 3px);right:0;display:inline-flex;align-items:center;min-height:18px;padding:0 5px;border:1px solid #dce4ed;border-radius:3px;background:#f4f7fa;color:#63758a;font:400 var(--flow-type-11)/16px var(--flow-font-sans);white-space:nowrap;box-sizing:border-box}
+html[data-flow-style=dark] .flow-discussion-origin-tag{background:#303c49;border-color:#465668;color:#b4c2d2}
+html[data-flow-style][data-flow-page=post] .comments .content-item>.nsk-content-meta-info:has(.flow-discussion-origin-tag){padding-bottom:14px!important}
+html[data-flow-style] .flow-discussion-children{--flow-fold-surface:#f1f5f9}
+html[data-flow-style=dark] .flow-discussion-children{--flow-fold-surface:#252e3b}
+html[data-flow-style] .flow-discussion-featured{--flow-fold-surface:var(--flow-featured-bg)}
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] :is(.flow-discussion-toolbar,.flow-author-tools)>:is(.flow-discussion-cta,.flow-author-toggle),html[data-flow-style] .flow-pagination-status>button{min-height:44px;padding:7px 9px}}
+/* A toolbar must not make an explicitly empty native replies section visible. */
+html[data-flow-style][data-flow-page=post] .comment-container.flow-empty-comments{display:none}
+
+/* Filter compatibility: blocked authors keep a neutral placeholder, never their own content. */
+html[data-flow-style] .flow-discussion-list .content-item.blocked-comment[data-flow-block-placeholder]{display:block!important}
+html[data-flow-style] .flow-discussion-list .content-item.blocked-comment[data-flow-block-placeholder]>:not(.flow-discussion-block-notice):not(.flow-discussion-children){display:none!important}
+html[data-flow-style] .flow-discussion-block-notice,html[data-flow-style] .flow-discussion-context-blocked{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;box-sizing:border-box;font-size:var(--flow-type-12);line-height:1.6;color:var(--flow-muted)}
+html[data-flow-style] .flow-discussion-context-blocked{min-height:40px}
+html[data-flow-style] .flow-discussion-block-label{display:inline-flex;align-items:center;gap:7px;min-width:0}
+html[data-flow-style] .flow-discussion-block-label svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
+html[data-flow-style] .flow-discussion-block-floor{flex:none;color:var(--flow-muted);font-size:var(--flow-type-12);white-space:nowrap}
+html[data-flow-style] .flow-discussion-block-floor:hover{text-decoration:underline;text-underline-offset:3px}
+
+html[data-flow-style] .flow-author-status[hidden],html[data-flow-style] .flow-author-status button[hidden],
+html[data-flow-style][data-flow-page=post] ul.comments.flow-author-only>:not([data-flow-author-result]),
+html[data-flow-style] .flow-author-only>[data-flow-author-result]>:is(.flow-discussion-children,.flow-discussion-context){display:none!important}
+html[data-flow-style] .flow-author-toggle[aria-pressed=false] svg path{visibility:hidden}
+html[data-flow-style] .flow-author-tools>.flow-author-toggle[aria-pressed=true]{background:#e8faf0;border-color:#43806b;color:#236851}
+html[data-flow-style=dark] .flow-author-tools>.flow-author-toggle[aria-pressed=true]{background:#283c35;border-color:#588e76;color:#a5d7bf}
+html[data-flow-style] .flow-author-status{padding:10px 22px 0;color:var(--flow-muted);font-size:var(--flow-type-12)}
+html[data-flow-style] .flow-author-status button{background:transparent;color:var(--flow-text);border:0;text-decoration:underline;cursor:pointer;font:inherit;margin-left:8px}
+html[data-flow-style] .flow-author-status:has(>button:not([hidden])){display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 22px;text-align:center;font-size:var(--flow-type-14);line-height:1.6}
+html[data-flow-style] .flow-author-status:has(>button:not([hidden])) button{min-height:32px;margin:0;padding:4px 8px;font-size:var(--flow-type-13);line-height:1.6;text-underline-offset:3px}
+html[data-flow-style] .flow-author-status button:focus-visible{outline:2px solid var(--flow-muted);outline-offset:2px;border-radius:4px}
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] .flow-author-status:has(>button:not([hidden])){padding:20px 16px}html[data-flow-style] .flow-author-status:has(>button:not([hidden])) button{min-height:44px}}
+html[data-flow-style] .flow-author-context{margin:10px 0 0;padding:4px 10px;border-left:2px solid var(--flow-line);color:var(--flow-muted);font-size:var(--flow-type-12);display:flex;gap:8px;align-items:baseline}
+html[data-flow-style] .flow-author-context a{white-space:nowrap;color:inherit}
+html[data-flow-style] .flow-author-context span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:700px){
+ html[data-flow-style][data-flow-page=post] .comment-container.flow-discussion-has-author>.flow-discussion-heading-tools{flex-wrap:wrap;gap:3px;padding-block:4px}
+ html[data-flow-style][data-flow-page=post] .comment-container.flow-discussion-has-author>.flow-replies-pager{max-width:min(28vw,190px)}
+}
+
+html[data-flow-style] .flow-author-toggle{font-family:inherit;font-size:var(--flow-type-12);line-height:1.4;cursor:pointer}
+
+html[data-flow-style] .flow-page-error-detail{display:block;font:inherit;color:var(--flow-muted);overflow-wrap:anywhere}
+
+@media(max-width:600px){
+ html[data-flow-style][data-flow-page=post] .comment-container>.flow-discussion-heading-tools:has(>.flow-discussion-toolbar>.flow-discussion-error){display:contents}
+ html[data-flow-style][data-flow-page=post] .flow-discussion-heading-tools:has(>.flow-discussion-toolbar>.flow-discussion-error)>.flow-author-tools{grid-area:1/2;align-self:center}
+ html[data-flow-style][data-flow-page=post] .flow-discussion-heading-tools>.flow-discussion-toolbar:has(>.flow-discussion-error){grid-area:2/1/3/-1;margin:0;padding:0 16px 10px;justify-content:space-between}
+ html[data-flow-style] .flow-discussion-toolbar>.flow-discussion-error{white-space:normal;overflow:visible;text-overflow:clip}
+}

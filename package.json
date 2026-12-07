@@ -1,0 +1,23 @@
+{
+  "name": "nodeseek-flow",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "NodeSeek browser extension",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:firefox": "node scripts/build.mjs --target firefox",
+    "check": "node scripts/check.mjs",
+    "check:firefox": "node scripts/check.mjs --target firefox",
+    "build:userscript": "node scripts/build-userscript.mjs",
+    "check:userscript": "node scripts/check-userscript.mjs"
+  },
+  "dependencies": {
+    "@xterm/xterm": "5.5.0",
+    "re2js": "2.10.0"
+  }
+}

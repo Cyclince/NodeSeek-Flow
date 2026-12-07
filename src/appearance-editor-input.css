@@ -1,0 +1,70 @@
+/* Keep CodeMirror hidden-input geometry unchanged. */
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor{--flow-editor-input-border:color-mix(in srgb,var(--flow-line) 75%,var(--flow-surface))}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror{height:100%;border:1px solid var(--flow-editor-input-border);border-radius:8px;background:var(--flow-surface)!important;color:var(--flow-text);box-sizing:border-box;font:var(--flow-type-14)/1.7 var(--flow-font-sans);outline:0;box-shadow:none}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-focused{border-color:var(--flow-editor-input-border);outline:0!important;box-shadow:none!important}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor :is(textarea,.cm-editor):not(.CodeMirror textarea){border:1px solid var(--flow-editor-input-border);border-radius:8px;background:var(--flow-surface)!important;color:var(--flow-text)!important;font:var(--flow-type-14)/1.7 var(--flow-font-sans);padding:14px 12px;box-sizing:border-box}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor :is(textarea,.cm-editor):focus{outline:0!important;box-shadow:none!important}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-lines{padding:14px 0}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor :is(pre.CodeMirror-line,pre.CodeMirror-line-like){padding:0 12px}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-gutters{background:var(--flow-surface);border-color:color-mix(in srgb,var(--flow-line) 30%,var(--flow-surface))}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-linenumbers{min-width:32px}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-linenumber{padding-right:8px;color:var(--flow-muted)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-placeholder{color:var(--flow-muted)!important;opacity:.75}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-cursor{border-left-color:var(--flow-text)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-selected{background:color-mix(in srgb,var(--flow-selection-ink) 15%,var(--flow-surface))}
+html[data-flow-style][data-flow-page="post"] .md-editor .content-area{padding:6px 20px 8px}
+@media(max-width:700px){
+ html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor :is(.CodeMirror,.cm-editor,textarea:not(.CodeMirror textarea)){font-size:var(--flow-type-16)}
+ html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-linenumbers{min-width:28px}
+ html[data-flow-style][data-flow-page="post"] .md-editor .content-area{padding-inline:16px}
+}
+
+/* Keep the same top inset before and after docking; title and fullscreen own their spacing. */
+html[data-flow-style][data-flow-page="post"] .md-editor:not(:has(.title-input,.fullscreen-editor)){padding-top:12px}
+
+/* Shared native controls: follow NS inline selected state, without rebuilding its editor. */
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .tab-select{padding:0 20px;gap:6px;min-height:36px;height:auto;flex-wrap:wrap;border-bottom:0;background:var(--flow-surface)!important;color:var(--flow-muted)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .tab-select>div:first-child{gap:22px}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .tab-option{box-sizing:border-box;position:relative;display:flex!important;align-items:center;justify-content:center;white-space:nowrap;min-width:36px;height:36px;line-height:1.5;padding:0 2px;color:var(--flow-muted);font-size:var(--flow-type-13);border-bottom:0!important}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .tab-option[style*="solid"]{color:var(--flow-text);font-weight:600}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .tab-option[style*="solid"]::after{content:"";position:absolute;width:2em;height:2px;left:50%;bottom:0;transform:translateX(-50%);border-radius:1px;background:var(--flow-selection-ink)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .tab-select>div:nth-child(2){font-size:var(--flow-type-11);white-space:nowrap}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .editor-top-button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;position:relative;flex-shrink:0;width:28px;height:28px;border-radius:4px;padding:0;color:var(--flow-secondary)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .editor-top-button svg{width:16px;height:16px}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .mde-toolbar{padding:4px 16px;height:auto;min-height:36px;gap:2px;justify-content:flex-start;flex-wrap:wrap;border:0;background:var(--flow-surface)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .mde-toolbar .toolbar-item{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:28px;height:28px;padding:0;margin:0;border-radius:4px;color:var(--flow-secondary)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor{--flow-editor-control-selected:color-mix(in srgb,var(--flow-text) 12%,var(--flow-surface));border-radius:10px}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .editor-top-button{border-radius:6px;background:transparent;color:var(--flow-muted)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .editor-top-button svg{width:18px;height:18px}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .editor-top-button[style*="background-color"]{background:var(--flow-editor-control-selected)!important;color:var(--flow-secondary)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .editor-top-button[style*="background-color"]::after{display:none}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .editor-top-button:hover{background:var(--flow-soft)!important;color:var(--flow-text)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .editor-top-button[style*="background-color"]:hover{background:var(--flow-editor-control-selected)!important}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .expression{border:0}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select{border-radius:0 0 10px 10px}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select .submit{min-height:36px;padding:6px 16px;font:600 var(--flow-type-13)/1.5 var(--flow-font-sans)}
+@media(max-width:700px){
+ html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .CodeMirror-linenumber{padding-right:7px}
+ html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .tab-select{padding-inline:16px}
+}
+@media(max-width:600px),(hover:none),(pointer:coarse){
+ html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor :is(.editor-top-button,.toolbar-item,.tab-option,.topic-select .submit){min-width:44px;min-height:44px}
+ html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .mde-toolbar{gap:8px}
+ html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .tab-select>div:first-child{gap:8px}
+}
+
+
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select>div>span{display:inline-flex;align-items:center;gap:8px;color:var(--flow-secondary);font-size:var(--flow-type-12)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select label{display:inline!important;margin:0}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select .iconpark-icon{width:15px;height:15px;color:var(--flow-muted)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select select{min-height:32px;width:72px;min-width:72px;max-width:100%;box-sizing:border-box;margin:0!important;padding:4px 8px;border:1px solid var(--flow-line);border-radius:5px;background:var(--flow-surface);color:var(--flow-text);font:var(--flow-type-13)/1.5 var(--flow-font-sans)}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select select:focus{border-color:color-mix(in srgb,var(--flow-muted) 45%,var(--flow-surface));outline:0;box-shadow:none}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select select:focus-visible{outline:1px solid color-mix(in srgb,var(--flow-muted) 45%,var(--flow-surface));outline-offset:-1px}
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select select{appearance:none;padding:4px 26px 4px 10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5 8 3.5' fill='none' stroke='%23475569' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:10px 10px}
+html[data-flow-style="dark"]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5 8 3.5' fill='none' stroke='%23adbac7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* The outer editor owns the surface; footer backgrounds must not square its corners. */
+html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor :is(.expression,.topic-select){background:transparent!important}
+@media(max-width:600px),(hover:none),(pointer:coarse){
+ html[data-flow-style]:is([data-flow-page="post"],[data-flow-page="compose"]) .md-editor .topic-select select{min-height:44px}
+}

@@ -1,0 +1,61 @@
+
+html[data-flow-style] .user-card:has(>.flow-attendance) .user-stat{margin-bottom:12px!important}
+html[data-flow-style] .flow-attendance{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;margin:0 16px;padding:11px 0 12px;border-top:1px solid var(--flow-line);font:var(--flow-type-12)/1.5 var(--flow-font-sans)}
+html[data-flow-style] .flow-attendance-state{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#737373;font-size:var(--flow-type-11);font-weight:400}
+html[data-flow-style] .flow-attendance[data-state=unsigned] .flow-attendance-state::before{content:"";width:5px;height:5px;border-radius:50%;background:#b8b8b8;flex:none}
+html[data-flow-style] .flow-attendance-actions{display:flex;gap:10px;align-items:center}
+html[data-flow-style] .flow-attendance button{box-sizing:border-box;min-height:32px;margin:0;padding:4px 8px;border:1px solid transparent;border-radius:6px;white-space:nowrap;font:550 var(--flow-type-12)/1.5 var(--flow-font-sans);cursor:pointer;box-shadow:none;transition:background-color 160ms,color 160ms,transform 100ms}
+html[data-flow-style] .flow-attendance-fixed{background:#e3f3e9;color:#236b46}
+html[data-flow-style] .flow-attendance-fixed:hover:enabled{background:#d4ecdf}
+html[data-flow-style] .flow-attendance-lucky{background:#fff8e1;color:#755a1b}
+html[data-flow-style] .flow-attendance-lucky:hover:enabled{background:color-mix(in srgb,#755a1b 7%,#fff8e1)}
+html[data-flow-style] .flow-attendance button:active:not(:disabled){transform:scale(.97);box-shadow:none}
+html[data-flow-style] .flow-attendance button:disabled{opacity:.6;cursor:wait}
+html[data-flow-style] .flow-attendance button:focus-visible,html[data-flow-style] .flow-attendance a:focus-visible{outline:2px solid var(--flow-muted);outline-offset:2px}
+html[data-flow-style] .flow-attendance-recheck{background:var(--flow-soft);color:var(--flow-secondary)}
+html[data-flow-style] .flow-attendance-native{color:var(--flow-muted);font-size:var(--flow-type-11);text-decoration:underline}
+html[data-flow-style] .flow-attendance[data-state=signed] .flow-attendance-state{color:#23735a;font-size:var(--flow-type-12);font-weight:550}
+html[data-flow-style] .flow-attendance-check{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;border-radius:50%;background:#edf7f2;color:#23735a}
+html[data-flow-style] .flow-attendance-check svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+html[data-flow-style] .flow-attendance-gain{color:#23735a;font-size:var(--flow-type-14);font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-flow-style] .flow-attendance-gain>span{font-size:var(--flow-type-12);font-weight:550}
+html[data-flow-style] .flow-attendance-animating{position:relative}
+html[data-flow-style] .flow-attendance-animating>.flow-stat-value{visibility:hidden}
+html[data-flow-style] .flow-attendance-roll{position:absolute;inset-block:0;right:0;display:grid;overflow:hidden;text-align:right;color:var(--flow-text);font-weight:600;font-variant-numeric:tabular-nums}
+html[data-flow-style] .flow-attendance-roll>span{grid-area:1/1}
+html[data-flow-style] .flow-attendance-bonus{position:absolute;right:0;bottom:calc(100% - 3px);color:#23735a;font-size:var(--flow-type-10);font-weight:600;line-height:1;pointer-events:none}
+html[data-flow-style="dark"] .flow-attendance-state{color:var(--flow-muted)}
+html[data-flow-style="dark"] .flow-attendance-fixed{background:#234334;color:#b4e4c6}
+html[data-flow-style="dark"] .flow-attendance-lucky{background:#413b2a;color:#e9cf8e}
+html[data-flow-style="dark"] .flow-attendance-fixed:hover:enabled{background:#2c5140}
+html[data-flow-style="dark"] .flow-attendance-lucky:hover:enabled{background:color-mix(in srgb,#e9cf8e 7%,#413b2a)}
+html[data-flow-style="dark"] .flow-attendance[data-state=signed] .flow-attendance-state,
+html[data-flow-style="dark"] :is(.flow-attendance-check,.flow-attendance-gain,.flow-attendance-bonus){color:var(--flow-local-ink)}
+html[data-flow-style="dark"] .flow-attendance-check{background:var(--flow-local-fill)}
+@media(prefers-reduced-motion:reduce){html[data-flow-style] .flow-attendance button{transition:none}html[data-flow-style] .flow-attendance button:active:not(:disabled){transform:none}}
+@media(max-width:600px),(pointer:coarse){html[data-flow-style] .flow-attendance{min-height:56px;padding:5px 0 6px}html[data-flow-style] .flow-attendance button{min-height:44px}}
+
+html[data-flow-style] .flow-attendance-number{font:inherit}
+html[data-flow-style] .flow-attendance[data-state=signed]{padding:14px 0;align-items:baseline}
+html[data-flow-style] .flow-attendance[data-state=signed] .flow-attendance-state{position:relative;align-items:baseline;padding-left:24px}
+html[data-flow-style] .flow-attendance[data-state=signed] .flow-attendance-check{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+
+/* Fixed clipped layer keeps the slide outside the viewport from adding scroll width. */
+html[data-flow-style] .flow-attendance-receipt-anchor{position:fixed;inset:0;top:max(var(--flow-attendance-header-bottom,0px),env(safe-area-inset-top,0px));z-index:90;overflow:hidden;pointer-events:none}
+html[data-flow-style] .flow-attendance-receipt{--flow-receipt-edge:max(20px,env(safe-area-inset-right));--flow-receipt-outside:translateX(calc(100% + var(--flow-receipt-edge) + 18px));box-sizing:border-box;position:absolute;top:12px;right:var(--flow-receipt-edge);width:min(188px,calc(100vw - 32px));display:flex;align-items:center;gap:11px;padding:12px 15px;border:1px solid var(--flow-line);border-radius:10px;background:var(--flow-surface);color:var(--flow-text);font-family:var(--flow-font-sans);box-shadow:0 4px 16px rgb(15 23 42 / 9%)}
+html[data-flow-style] .flow-attendance-receipt-mark{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#edf7f2;color:#23735a}
+html[data-flow-style] .flow-attendance-receipt-mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+html[data-flow-style] .flow-attendance-receipt-copy{display:grid;gap:2px;line-height:1.45}
+html[data-flow-style] .flow-attendance-receipt-copy>strong{font-size:var(--flow-type-14);font-weight:600}
+html[data-flow-style] .flow-attendance-receipt-copy>span{color:var(--flow-secondary);font-size:var(--flow-type-12)}
+html[data-flow-style] .flow-attendance-receipt-copy b{color:#23735a;font-weight:650;font-variant-numeric:tabular-nums}
+html[data-flow-style="dark"] .flow-attendance-receipt{box-shadow:none}
+html[data-flow-style="dark"] .flow-attendance-receipt-mark{background:var(--flow-local-fill);color:var(--flow-local-ink)}
+html[data-flow-style="dark"] .flow-attendance-receipt-copy b{color:var(--flow-local-ink)}
+@media(max-width:600px){html[data-flow-style] .flow-attendance-receipt{top:8px;--flow-receipt-edge:max(12px,env(safe-area-inset-right));width:168px}}
+@media(prefers-reduced-motion:no-preference){
+  html[data-flow-style] .flow-attendance-receipt{animation:flow-attendance-receipt-in .30s cubic-bezier(.2,.75,.25,1) both}
+  html[data-flow-style] .flow-attendance-receipt.is-leaving{animation:flow-attendance-receipt-out .20s ease-in both}
+  @keyframes flow-attendance-receipt-in{from{transform:var(--flow-receipt-outside)}to{transform:none}}
+  @keyframes flow-attendance-receipt-out{from{transform:none}to{transform:var(--flow-receipt-outside)}}
+}

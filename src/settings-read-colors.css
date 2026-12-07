@@ -1,0 +1,7 @@
+
+.read-color-example{margin:0 0 10px;padding:0 14px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.read-color-example>div{display:flex;align-items:baseline;gap:14px;padding:12px 0}
+.read-color-example>div+div{border-top:1px solid var(--line)}
+.read-color-state{flex:none;font-size:var(--flow-type-12);color:var(--muted)}
+.read-color-title{font-size:var(--flow-font-list-title);line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+.read-color-visited{color:var(--flow-visited,#7b899d)}

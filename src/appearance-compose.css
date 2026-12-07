@@ -1,0 +1,74 @@
+
+html[data-flow-style][data-flow-page="compose"] #nsk-body{grid-template-columns:minmax(0,1fr)!important}
+html[data-flow-style][data-flow-page="compose"] #editor{min-width:0}
+html[data-flow-style][data-flow-page="compose"] #editor[data-mode="new-discussion"] .md-editor{margin:0!important;border:0;border-radius:10px;background:var(--flow-surface)!important;color:var(--flow-text);box-shadow:var(--flow-shadow);overflow:visible}
+html[data-flow-style][data-flow-page="compose"] .md-editor .title-input{padding:10px 20px;height:auto;background:transparent!important;border:0;border-bottom:1px solid color-mix(in srgb,var(--flow-line) 40%,var(--flow-surface));border-radius:10px 10px 0 0}
+html[data-flow-style][data-flow-page="compose"] .flow-compose-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+html[data-flow-style][data-flow-page="compose"] .md-editor #mde-title{display:block;width:100%;height:36px;box-sizing:border-box;padding:4px 0;border:0;border-radius:0;background:transparent!important;color:var(--flow-text)!important;font:500 var(--flow-type-14)/1.6 var(--flow-font-sans)}
+html[data-flow-style][data-flow-page="compose"] .md-editor #mde-title::placeholder{color:var(--flow-muted)!important;opacity:.8}
+html[data-flow-style][data-flow-page="compose"] .md-editor #mde-title:focus{outline:0!important;box-shadow:none}
+html[data-flow-style][data-flow-page="compose"] .md-editor .title-input:hover{outline:0!important}
+html[data-flow-style][data-flow-page="compose"] .md-editor #editor-body{background:var(--flow-surface)!important}
+html[data-flow-style][data-flow-page="compose"] .md-editor .tab-select{padding:0 20px;gap:6px;min-height:36px;height:auto;flex-wrap:wrap;border-bottom:0;background:var(--flow-surface)!important;color:var(--flow-muted)}
+html[data-flow-style][data-flow-page="compose"] .md-editor .tab-select>div:first-child{gap:22px}
+html[data-flow-style][data-flow-page="compose"] .md-editor .tab-option{box-sizing:border-box;position:relative;display:flex!important;align-items:center;justify-content:center;white-space:nowrap;min-width:36px;height:36px;line-height:1.5;padding:0 2px;color:var(--flow-muted);font-size:var(--flow-type-13);border-bottom:0!important}
+/* NS writes the active border inline. Follow that state without a replacement controller. */
+html[data-flow-style][data-flow-page="compose"] .md-editor .tab-option[style*="solid"]{color:var(--flow-text);font-weight:600}
+html[data-flow-style][data-flow-page="compose"] .md-editor .tab-option[style*="solid"]::after{content:"";position:absolute;width:2em;height:2px;left:50%;bottom:0;transform:translateX(-50%);border-radius:1px;background:var(--flow-selection-ink)}
+html[data-flow-style][data-flow-page="compose"] .md-editor .tab-select>div:nth-child(2){font-size:var(--flow-type-11);white-space:nowrap}
+html[data-flow-style][data-flow-page="compose"] .md-editor .editor-top-button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;position:relative;flex-shrink:0;width:28px;height:28px;border-radius:4px;padding:0;color:var(--flow-secondary)}
+html[data-flow-style][data-flow-page="compose"] .md-editor .editor-top-button[style*="background-color"]{background:transparent!important;color:var(--flow-text)}
+html[data-flow-style][data-flow-page="compose"] .md-editor .editor-top-button[style*="background-color"]::after{content:"";position:absolute;bottom:1px;left:calc(50% - 4px);width:8px;height:2px;border-radius:1px;background:var(--flow-muted)}
+html[data-flow-style][data-flow-page="compose"] .md-editor .editor-top-button svg{width:16px;height:16px}
+html[data-flow-style][data-flow-page="compose"] .md-editor .mde-toolbar{padding:4px 16px;height:auto;min-height:36px;gap:2px;justify-content:flex-start;flex-wrap:wrap;border:0;background:var(--flow-surface)}
+html[data-flow-style][data-flow-page="compose"] .md-editor .mde-toolbar .toolbar-item{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:28px;height:28px;padding:0;margin:0;border-radius:4px;color:var(--flow-secondary)}
+html[data-flow-style][data-flow-page="compose"] .md-editor .mde-toolbar .toolbar-item svg{width:17px;height:17px}
+html[data-flow-style][data-flow-page="compose"] .md-editor .mde-toolbar .sep{width:6px;height:18px;margin:0;border:0}
+html[data-flow-style][data-flow-page="compose"] .md-editor #nodeimage-toolbar-container{margin-left:auto;max-width:100%;flex-wrap:wrap}
+html[data-flow-style][data-flow-page="compose"] .md-editor .content-area{border:0;padding:6px 20px 8px;min-height:0;min-width:0;background:var(--flow-surface);box-sizing:border-box}
+html[data-flow-style][data-flow-page="compose"] .md-editor #editor-body:not(.fullscreen-editor) #cm-editor-wrapper{height:260px}
+html[data-flow-style][data-flow-page="compose"] .md-editor :is(#cm-editor-wrapper,#code-mirror-editor){min-width:0}
+html[data-flow-style][data-flow-page="compose"] .md-editor .markHtml-wrapper{padding:14px 16px!important;border:1px solid color-mix(in srgb,var(--flow-line) 75%,var(--flow-surface));border-radius:6px;min-width:0;font-size:var(--flow-type-14);overflow-wrap:anywhere}
+html[data-flow-style][data-flow-page="compose"] .md-editor .markHtml-wrapper.split-view-item{border-left:1px solid color-mix(in srgb,var(--flow-line) 75%,var(--flow-surface))}
+html[data-flow-style][data-flow-page="compose"] .md-editor .expression{height:auto;min-height:32px;padding:2px 12px;gap:2px;flex-wrap:wrap;box-sizing:border-box;border-top:0;border-bottom:0;background:var(--flow-surface)!important;font-size:var(--flow-type-12);color:var(--flow-secondary)}
+html[data-flow-style][data-flow-page="compose"] .md-editor .exp-item{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 8px;box-sizing:border-box;border-radius:4px}
+html[data-flow-style][data-flow-page="compose"] .md-editor .topic-select{padding:8px 20px 10px;gap:20px;height:auto;min-height:52px;box-sizing:border-box;border-top:0;border-radius:0 0 10px 10px}
+html[data-flow-style][data-flow-page="compose"] .md-editor .topic-select .submit{height:auto;min-height:34px;flex-shrink:0;padding:6px 16px;border:0;border-radius:5px;background:var(--flow-text);color:var(--flow-surface);font:600 var(--flow-type-13)/1.5 var(--flow-font-sans);white-space:nowrap;box-shadow:none}
+html[data-flow-style][data-flow-page="compose"] .md-editor .topic-select .submit:disabled{opacity:.5}
+html[data-flow-style][data-flow-page="compose"] .md-editor :is(.toolbar-item,.exp-item,.editor-top-button):hover{background:var(--flow-soft)!important;color:var(--flow-text)}
+html[data-flow-style][data-flow-page="compose"] .md-editor :is(a,button,[tabindex]):not(input):not(textarea):not(select):focus-visible{outline:2px solid var(--flow-selection-ink);outline-offset:-2px}
+html[data-flow-style][data-flow-page="compose"] #editor + .post-content{padding:16px 20px!important;margin:12px 0 0!important;border:0!important;border-radius:10px!important;background:var(--flow-surface);box-shadow:var(--flow-shadow)!important;color:var(--flow-secondary);font-size:var(--flow-type-13);line-height:1.85}
+html[data-flow-style][data-flow-page="compose"] #editor + .post-content h2{font-size:var(--flow-type-14);line-height:1.5;margin:0 0 8px;padding:0;border:0;color:var(--flow-text)}
+html[data-flow-style][data-flow-page="compose"] #editor + .post-content ul{margin:0;padding-left:17px}
+html[data-flow-style][data-flow-page="compose"] #editor + .post-content li{margin:0}
+html[data-flow-style][data-flow-page="compose"] #editor + .post-content li+li{margin-top:3px}
+html[data-flow-style][data-flow-page="compose"] #editor + .post-content>p{font-size:var(--flow-type-12);line-height:1.7;color:var(--flow-muted);margin:8px 0 0}
+@media(max-width:700px){
+ html[data-flow-style][data-flow-page="compose"] .md-editor .title-input{padding:10px 16px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor #mde-title{height:40px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .tab-select{padding:0 16px;gap:4px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .tab-select>div:first-child{gap:18px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .tab-select>div:nth-child(2){display:none}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .editor-top-button:first-of-type{margin-left:auto}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .mde-toolbar{padding:8px 12px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .content-area{min-height:0;padding:6px 16px 8px;flex-wrap:wrap}
+ html[data-flow-style][data-flow-page="compose"] .md-editor #editor-body:not(.fullscreen-editor) #cm-editor-wrapper{height:240px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor #editor-body #cm-editor-wrapper.split-view-item{width:100%}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .markHtml-wrapper{padding:16px!important}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .markHtml-wrapper.split-view-item{width:100%!important;border-left:0;border-top:1px solid var(--flow-line)}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .expression{padding:4px 8px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .topic-select{padding:10px 16px;flex-wrap:wrap;gap:10px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .topic-select>div{display:grid;grid-template-columns:auto 72px auto 72px;width:100%;gap:6px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .topic-select .iconpark-icon{display:none}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .topic-select select{min-width:72px;width:72px;padding:4px 8px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .topic-select .submit{width:100%}
+ html[data-flow-style][data-flow-page="compose"] #editor + .post-content{padding:14px 16px!important}
+}
+@media(max-width:600px),(pointer:coarse){
+ html[data-flow-style][data-flow-page="compose"] .md-editor :is(.toolbar-item,.exp-item,.editor-top-button,.tab-option){min-width:44px;min-height:44px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .mde-toolbar{gap:8px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .mde-toolbar .sep{display:none}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .tab-select{column-gap:8px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .tab-select>div:first-child{gap:8px}
+ html[data-flow-style][data-flow-page="compose"] .md-editor .topic-select :is(select,.submit){min-height:44px}
+}

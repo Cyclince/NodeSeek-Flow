@@ -1,0 +1,2 @@
+.flow-action-tooltip{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:max-content;max-width:calc(100vw - 16px);padding:4px 7px;border:1px solid var(--flow-line,var(--line,#e2e8f0));border-radius:5px;background:var(--flow-surface,var(--surface,#fff));color:var(--flow-text,var(--text,#1e293b));font:400 var(--flow-type-12)/1.6 var(--flow-font-sans,sans-serif);box-shadow:0 3px 5px 0 rgb(0 0 0 / 4%);overflow-wrap:anywhere;pointer-events:none;z-index:2147483647}
+.flow-action-tooltip::backdrop{background:transparent;pointer-events:none}

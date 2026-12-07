@@ -1,0 +1,18 @@
+
+.popup :is(#field-theme,#field-lightPalette,#field-darkPalette){display:flex;flex-wrap:nowrap;gap:12px}
+.popup :is(#field-theme,#field-lightPalette,#field-darkPalette)>.setting-copy{flex:none;white-space:nowrap}
+.popup :is(#field-theme,#field-lightPalette,#field-darkPalette)>.segment{display:inline-flex;margin:0 0 0 auto}
+.popup :is(#field-theme,#field-lightPalette,#field-darkPalette)>.segment label{flex:none}
+.popup :is(#field-lightPalette,#field-darkPalette){border-bottom:0}
+.popup #field-theme:has(~ #field-lightPalette[hidden]):has(~ #field-darkPalette[hidden]){border-bottom:0}
+:is(#field-lightPalette,#field-darkPalette){flex-wrap:nowrap}
+:is(#field-lightPalette,#field-darkPalette) .setting-name,:is(#field-lightPalette,#field-darkPalette) .segment label{white-space:nowrap}
+/* Scoped rule wins over the flex display above and existing popup layout rules. */
+:is(#field-lightPalette,#field-darkPalette)[hidden]{display:none!important}
+.popup>header,.popup>footer{flex-shrink:0}
+.popup-body{scrollbar-gutter:stable}
+@media(max-width:360px){
+  :is(#field-lightPalette,#field-darkPalette){gap:6px!important}
+  :is(#field-lightPalette,#field-darkPalette) .segment label{padding-inline:6px;min-width:44px}
+  body[data-settings-surface="popup"] .popup-body{padding-inline:16px}
+}

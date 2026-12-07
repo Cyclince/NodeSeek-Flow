@@ -1,0 +1,32 @@
+
+html[data-flow-style][data-flow-page=profile] .head-container[data-flow-page-actions]{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:16px;row-gap:16px;align-items:start}
+html[data-flow-style][data-flow-page=profile] .head-container[data-flow-page-actions]>.avatar{grid-column:1;grid-row:1}
+html[data-flow-style][data-flow-page=profile] .head-container[data-flow-page-actions]>.word{grid-column:2;grid-row:1}
+html[data-flow-style][data-flow-page=profile] .head-container[data-flow-page-actions]>.flow-ut-profile-tools{grid-column:1/3;grid-row:2;width:auto;margin:0;min-width:0}
+html[data-flow-style][data-flow-page=profile] .head-container[data-flow-page-actions]>.flow-page-actions{grid-column:3;grid-row:1/3;align-self:center;display:flex;align-items:center;gap:8px;min-width:0}
+/* Native PM links retain inline margins; the action group owns all outer spacing. */
+html[data-flow-style] .flow-page-actions>:is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-width:68px;min-height:32px;margin:0!important;padding:0 12px;border:1px solid var(--flow-line);border-radius:6px;font:500 var(--flow-type-12)/1.5 var(--flow-font-sans);color:var(--flow-text);background:transparent;box-shadow:none;white-space:nowrap;text-decoration:none;cursor:pointer}
+html[data-flow-style] .flow-page-actions>:is(a,button):hover{border-color:currentColor;background:transparent;text-decoration:none;filter:none}
+html[data-flow-style] .flow-page-actions>.flow-rul-entry{color:var(--flow-rul-blue);border-color:var(--flow-rul-blue-line)}
+html[data-flow-style] .flow-page-actions>.flow-rul-entry:hover{border-color:var(--flow-rul-blue)}
+html[data-flow-style] .flow-page-actions>:is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html[data-flow-style] .flow-page-actions>button:disabled{opacity:.5;cursor:default}
+html[data-flow-style] .flow-page-actions>.flow-page-follow[data-followed=true]{background:var(--flow-soft);color:var(--flow-secondary)}
+html[data-flow-style] .flow-page-follow[data-followed=false]:not([data-phase=error])::before{content:"";width:12px;height:12px;flex:none;background:linear-gradient(currentColor,currentColor) center/10px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 10px no-repeat}
+html[data-flow-style] .flow-page-actions>.flow-page-block{--flow-page-block-ink:#963e4b;color:var(--flow-page-block-ink);border-color:#e2bac2}
+html[data-flow-style=dark] .flow-page-actions>.flow-page-block{--flow-page-block-ink:#efb0bc;border-color:#78505a}
+html[data-flow-style] .flow-page-actions>.flow-page-block[data-blocked=true]{background:color-mix(in srgb,var(--flow-page-block-ink) 6%,var(--flow-surface))}
+html[data-flow-style] .flow-page-actions>.flow-page-block:hover:not(:disabled){border-color:currentColor}
+html[data-flow-style] .flow-page-block[data-blocked=false]:not([data-phase=error])::before{content:"";box-sizing:border-box;width:13px;height:13px;border:1.2px solid currentColor;border-radius:50%;background:linear-gradient(45deg,transparent 46%,currentColor 47%,currentColor 53%,transparent 54%)}
+html[data-flow-style] .flow-page-action-status{grid-column:1/-1;margin:0!important;font-size:var(--flow-type-12);color:var(--flow-muted)}
+html[data-flow-style] .flow-page-action-status:empty{display:none}
+
+html[data-flow-style] .flow-page-actions>:is(.flow-page-message,[data-flow-page-message]){color:var(--flow-text)!important;background:transparent!important;background-image:none!important}
+html[data-flow-style] .flow-page-actions>:is(.flow-page-message,[data-flow-page-message])::before{content:"";width:14px;height:14px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:900px){
+ html[data-flow-style][data-flow-page=profile] .head-container[data-flow-page-actions]{grid-template-columns:48px minmax(0,1fr)}
+ html[data-flow-style][data-flow-page=profile] .head-container[data-flow-page-actions]>.flow-page-actions{grid-column:1/-1;grid-row:3;justify-content:flex-end}
+ html[data-flow-style][data-flow-page=profile] .head-container[data-flow-page-actions]>.avatar{width:48px;height:48px;max-width:48px}
+}
+@media(max-width:700px),(pointer:coarse){html[data-flow-style] .flow-page-actions>:is(a,button){min-height:44px}}
+@media(max-width:420px){html[data-flow-style][data-flow-page=profile] .head-container[data-flow-page-actions]>.flow-page-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}html[data-flow-style] .flow-page-actions>:is(a,button){min-width:0}}

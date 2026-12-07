@@ -1,0 +1,13 @@
+
+html[data-flow-style]{--flow-control-focus-border:color-mix(in srgb,var(--flow-text) 32%,var(--flow-surface))}
+html[data-flow-style] :is(#user-setting-panel .pure-form,#login-panel,#register,.flow-fallback-surface .pure-form,#nsk-body-left>form.flow-fallback-surface,#nsk-head .search-box,.search-overlay .glass-input-group,.md-editor .topic-select,.flow-ut-search,.flow-ut-field,.flow-recent-search,.flow-pm-search-field,.flow-pm-note-form,.flow-lf-panel,.flow-lf-library,.flow-kh-dialog,.flow-qp-form,.flow-kp-hex-field) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]):not([type=submit]):not([type=button]):not([type=range]):not([type=color]),textarea,select):not(:disabled):not([aria-invalid=true]):not(.invalid):is(:focus,:focus-visible){border-color:var(--flow-control-focus-border);outline:0;box-shadow:none}
+html[data-flow-style]:is([data-flow-page=post],[data-flow-page=compose]) .md-editor :is(.CodeMirror-focused,.CodeMirror:focus-within,.cm-editor:focus-within,textarea:not(.CodeMirror textarea):focus,[data-flow-ni-input]:has(+.flow-ni-strip:focus-within)){border-color:var(--flow-control-focus-border);outline:0!important;box-shadow:none!important}
+html[data-flow-style][data-flow-page=compose] .md-editor #mde-title{border-bottom:1px solid transparent}
+html[data-flow-style][data-flow-page=compose] .md-editor #mde-title:focus{border-bottom-color:var(--flow-control-focus-border);outline:0!important;box-shadow:none}
+@media(forced-colors:active){
+ html[data-flow-style]{--flow-control-focus-border:Highlight}
+ html[data-flow-style] :is(#user-setting-panel .pure-form,#login-panel,#register,.flow-fallback-surface .pure-form,#nsk-body-left>form.flow-fallback-surface,#nsk-head .search-box,.search-overlay .glass-input-group,.md-editor .topic-select,.flow-ut-search,.flow-ut-field,.flow-recent-search,.flow-pm-search-field,.flow-pm-note-form,.flow-lf-panel,.flow-lf-library,.flow-kh-dialog,.flow-qp-form,.flow-kp-hex-field) :is(input,textarea,select):focus,
+ html[data-flow-style]:is([data-flow-page=post],[data-flow-page=compose]) .md-editor :is(.CodeMirror-focused,.CodeMirror:focus-within,.cm-editor:focus-within,textarea:not(.CodeMirror textarea):focus,#mde-title:focus){border-color:Highlight;outline:1px solid Highlight!important;outline-offset:1px}
+}
+
+@media(forced-colors:active){html[data-flow-style] :is(.flow-ut-search,.flow-ut-field,.flow-recent-search,.flow-pm-search-field):focus-within{border-color:Highlight}}

@@ -1,0 +1,216 @@
+{
+  "manifest_version": 3,
+  "name": "NodeSeek Flow",
+  "version": "1.0.1",
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "description": "为 NodeSeek 打造清爽舒适的浏览体验。支持多种浅深配色、楼中楼、帖子预览、悬浮回复、丰富表情、私信增强、关键词屏蔽与高亮、用户标签和评论收藏，集成 NQ 报告一键导入、VPS 剩余价值计算器、帖子分享图片及热榜等功能。",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "appearance-boot.js",
+        "nq-xterm.js",
+        "content.js"
+      ],
+      "css": [
+        "appearance.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "attendance-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "discussion-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "search-history-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/notification*",
+        "https://nodeseek.com/notification*"
+      ],
+      "js": [
+        "message-composer-native.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "profile-card-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "nodeimage-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.nodeimage.com/"
+      ],
+      "js": [
+        "nodeimage-site.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "quick-phrases-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "nq-editor-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://nodequality.com/r/*"
+      ],
+      "js": [
+        "nq-site-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://nodequality.com/r/*"
+      ],
+      "js": [
+        "nq-site.js"
+      ],
+      "css": [
+        "nq-site.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "platform-stickers-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.nodeseek.com/*",
+        "https://nodeseek.com/*"
+      ],
+      "js": [
+        "editor-submit-native.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "NodeSeek Flow",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "host_permissions": [
+    "https://api.222556.xyz/*",
+    "https://api.nodeimage.com/*",
+    "https://www.nodeimage.com/*",
+    "https://nodequality.com/*",
+    "https://i.111666.best/*",
+    "https://111666.best/*"
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

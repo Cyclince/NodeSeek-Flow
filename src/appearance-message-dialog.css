@@ -1,0 +1,69 @@
+
+html[data-flow-style][data-flow-page="notification"]{scrollbar-gutter:stable}
+html.flow-message-dialog-open{overflow:hidden}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .nsk-notification .talk-item .avatar{width:40px;height:40px;max-width:40px}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .nsk-notification.flow-message-dialog-host{background:var(--flow-surface);box-shadow:var(--flow-shadow);overflow:hidden}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog{position:fixed;inset:0;box-sizing:border-box;width:min(760px,calc(100vw - 48px));height:min(760px,calc(100dvh - 48px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--flow-line);border-radius:12px;background:var(--flow-surface);color:var(--flow-text);box-shadow:0 16px 56px rgb(15 23 42 / 18%);overflow:hidden;--flow-dialog-input-height:100px}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog::backdrop{background:rgb(30 41 59 / 28%)}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog:focus{outline:none}
+html[data-flow-style="dark"][data-flow-page="notification"] #nsk-frame .flow-message-dialog::backdrop{background:rgb(0 0 0 / 46%)}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog[open]{display:flex;flex-direction:column}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog>.nsk-notification>div:not(.app-switch):not([data-flow-owned]){display:flex;flex-direction:column;flex:1;min-height:0;position:static!important;background:var(--flow-surface)!important}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .flow-notification-read{display:none!important}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog>.nsk-notification>div>.app-switch{display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-height:56px;height:56px;padding:8px 60px;background:var(--flow-surface);border-bottom:1px solid var(--flow-notification-line)}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog>.nsk-notification>div>.app-switch>.app-title{flex:none!important;margin:0;padding:0;min-height:0;height:auto;width:100%;border:0;background:transparent;box-shadow:none;color:var(--flow-text);font-size:var(--flow-type-14);font-weight:400;line-height:1.5;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog>.nsk-notification>div>.app-switch b{font-weight:600;margin-inline:4px}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog>.nsk-notification>div>.app-switch>a{display:none}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog-close{position:absolute;top:10px;right:14px;z-index:5;display:grid;place-items:center;width:36px;height:36px;min-width:0;padding:0;border:0;border-radius:6px;background:transparent;color:var(--flow-muted);cursor:pointer}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog-close:hover{background:var(--flow-soft);color:var(--flow-text)}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog-close svg{width:20px;height:20px}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog-title{display:none}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog-pending>.flow-message-dialog-title{display:flex;align-items:center;justify-content:center;flex:none;height:56px;border-bottom:1px solid var(--flow-notification-line);font-size:var(--flow-type-14)}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .flow-conversation-loading{flex:1}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-wrapper{flex:1;width:100%;height:auto;max-width:none;min-height:96px;margin:0;padding:18px 20px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable both-edges;scrollbar-color:var(--flow-line) transparent;border:0;border-radius:0;box-shadow:none;background:var(--flow-surface)}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-item>.content-column{max-width:80%}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .flow-system-notifications .content-column{max-width:none}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-input{position:relative;flex:none;box-sizing:border-box;width:100%;min-height:0;max-width:none;margin:0;padding:10px 20px 14px;border:0;border-top:1px solid var(--flow-notification-line);border-radius:0;box-shadow:none;background:var(--flow-surface)}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-input :is(textarea.input-area,.cm-wrapper,.CodeMirror,.flow-compose-preview){height:var(--flow-dialog-input-height);min-height:var(--flow-dialog-input-height);max-height:var(--flow-dialog-input-height)}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-input :is(textarea.input-area,.flow-compose-preview){resize:none;overflow-y:auto}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .CodeMirror-scroll{min-height:0;height:100%;overflow:auto!important}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .mde-toolbar{flex-wrap:nowrap;overflow-x:auto;min-height:36px;padding:4px 0}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .mde-toolbar :is(.toolbar-item,.sep){flex-shrink:0}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .flow-compose-tabs{margin-bottom:4px}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .flow-compose-stickers{position:absolute;bottom:calc(100% + 8px);left:0;right:0;z-index:3;max-height:min(300px,40dvh);margin:0;background:var(--flow-surface);box-shadow:0 6px 24px rgb(15 23 42 / 12%)}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog-background{position:relative;z-index:2;pointer-events:none;user-select:none}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog-background>.nsk-notification{width:100%;max-width:none}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog-background img{animation:none!important;transition:none!important}
+@media(max-width:700px){html[data-flow-style][data-flow-page="notification"] #nsk-frame .nsk-notification .talk-item{grid-template-columns:40px minmax(0,1fr)}}
+@media(max-width:600px){
+ html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog{width:calc(100vw - 16px);height:calc(100dvh - 24px);border-radius:10px}
+ html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-wrapper{padding:14px 12px;scrollbar-gutter:auto}
+ html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-item>.content-column{max-width:calc(100% - 52px)}
+ html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-input{padding:8px 12px 10px}
+ html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-input[data-flow-compose-view=split]{--flow-dialog-input-height:72px}
+}
+@media(max-height:640px){html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog .message-input{--flow-dialog-input-height:64px}}
+@media(pointer:coarse){html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog-close{width:44px;height:44px;top:6px;right:8px}}
+
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog>.nsk-notification{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+html[data-flow-style][data-flow-page="notification"] #nsk-frame .flow-message-dialog>.nsk-notification>.app-switch{display:none}
+html[data-flow-style][data-flow-page=notification] #nsk-frame .flow-message-dialog>.nsk-notification>div>.app-switch:has(.flow-ut-inline) {
+  height:auto;
+}
+
+
+html[data-flow-style][data-flow-page=notification] #nsk-frame .nsk-notification>div:not(.app-switch)>.app-switch.flow-pm-heading{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:12px;min-height:56px;height:56px;padding:8px 20px;overflow:hidden;scrollbar-width:thin;scrollbar-gutter:stable both-edges}
+html[data-flow-style][data-flow-page=notification] #nsk-frame .nsk-notification>div:not(.app-switch)>.app-switch>.app-title.flow-pm-peer-title{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-width:0;width:auto;overflow:hidden;text-align:left}
+html[data-flow-style][data-flow-page=notification] #nsk-frame .flow-pm-peer-title>b{margin:0;font-size:var(--flow-type-14);font-weight:600;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-flow-style][data-flow-page=notification] #nsk-frame .flow-pm-peer-title>.flow-user-level{flex:none;margin:0}
+html[data-flow-style] #nsk-frame .flow-pm-peer-title :is(.flow-ut-inline,.flow-pm-title-context){display:none!important}
+html[data-flow-style] #nsk-frame .flow-pm-peer-avatar{display:flex;align-items:center;justify-content:flex-start;flex:none;width:40px;height:40px;margin-right:4px;border-radius:8px;overflow:hidden;text-decoration:none}
+html[data-flow-style][data-flow-page=notification] #nsk-frame .nsk-notification .flow-pm-peer-avatar :is(img,span){display:grid;place-items:center;width:40px;height:40px;max-width:none;object-fit:cover;border-radius:8px;background:var(--flow-soft);color:var(--flow-muted);font-size:var(--flow-type-18)}
+html[data-flow-style] #nsk-frame .flow-pm-peer-avatar>[hidden]{display:none!important}
+@media(max-width:700px),(pointer:coarse){html[data-flow-style] #nsk-frame .flow-pm-peer-avatar{width:44px;height:44px}html[data-flow-style][data-flow-page=notification] #nsk-frame .nsk-notification>div:not(.app-switch)>.app-switch.flow-pm-heading{min-height:60px;height:60px}}
+@media(max-width:600px){
+ html[data-flow-style][data-flow-page=notification] #nsk-frame .nsk-notification>div:not(.app-switch)>.app-switch.flow-pm-heading{grid-template-columns:minmax(0,1fr) 44px 44px;column-gap:4px;padding-inline:12px;scrollbar-gutter:auto}
+ html[data-flow-style] .flow-pm-note-trigger span{display:none}
+}
+
+html[data-flow-style] #nsk-frame .nsk-notification.flow-message-dialog-captured:not(.flow-message-dialog-host){display:none!important}
