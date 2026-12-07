@@ -121,7 +121,8 @@ export function nodeImageEditors(doc,{account,api,externalOnly=()=>false,trusted
        if(a.pending===p&&a.ticket===ticket){
          waiting();
        }
-     }catch{
+     }catch(error){
+       console.warn('NodeSeek Flow: NodeImage connection could not open',error.message);
        if(a.pending===p){a.ticket=null;auth(a,p);}
      }
    }
@@ -279,5 +280,10 @@ export function nodeImageEditors(doc,{account,api,externalOnly=()=>false,trusted
    if(enabled&&!active){active=true;observer.observe(doc,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden','data-flow-compose-view']});doc.addEventListener('click',click,true);w.addEventListener('focus',wake);w.addEventListener('hashchange',invalidate);w.addEventListener('popstate',invalidate);doc.addEventListener('flow-discussion-undock',invalidate);refresh();}
    else if(!enabled&&active){active=false;observer.disconnect();(w.cancelAnimationFrame?.bind(w)||w.clearTimeout.bind(w))(raf);raf=0;for(const a of entries.values())release(a);for(const root of statusRows.keys())releaseStatus(root);doc.removeEventListener('click',click,true);w.removeEventListener('focus',wake);w.removeEventListener('hashchange',invalidate);w.removeEventListener('popstate',invalidate);doc.removeEventListener('flow-discussion-undock',invalidate);}
  }
- return {sync,refresh,prepareGenerated,generatedStatus,connectGenerated,uploadGenerated,releaseGenerated,current:(id,uid)=>[...entries.values()].some(a=>a.pending?.id===id&&a.pending.account===uid&&valid(a,a.pending)||a.generated?.id===id&&a.generated.account===uid&&a.generated.busy&&generatedValid(a.generated)),confirm:(ticket,uid)=>[...entries.values()].some(a=>a.ticket===ticket&&a.pending?.account===uid&&valid(a,a.pending)||a.generated?.ticket===ticket&&a.generated.account===uid&&generatedValid(a.generated))};
+ function confirmation(ticket,uid){
+   if([...entries.values()].some(a=>a.ticket===ticket&&a.pending?.account===uid&&valid(a,a.pending)||a.generated?.ticket===ticket&&a.generated.account===uid&&generatedValid(a.generated)))return {ok:true};
+   const a=[...entries.values()].find(a=>a.ticket===ticket||a.generated?.ticket===ticket);
+   return {ok:false,reason:!active?'inactive':!entries.size?'no-editor':!a?'ticket-changed':a.pending?.account!==uid&&a.generated?.account!==uid?'account-changed':!visible(a.input)?'editor-hidden':'editor-changed'};
+ }
+ return {sync,refresh,prepareGenerated,generatedStatus,connectGenerated,uploadGenerated,releaseGenerated,confirmation,current:(id,uid)=>[...entries.values()].some(a=>a.pending?.id===id&&a.pending.account===uid&&valid(a,a.pending)||a.generated?.id===id&&a.generated.account===uid&&a.generated.busy&&generatedValid(a.generated)),confirm:(ticket,uid)=>confirmation(ticket,uid).ok};
 }

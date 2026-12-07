@@ -38,7 +38,7 @@ const build=`(()=>{const structuredClone=${cloneValue.toString()};return {...${J
  fn('settings',settings+'\nreturn settingsPage(document,chrome,{popupMode,rememberAppearance(settings){try{writeAppearanceHint(window.localStorage,settings);}catch{}}});',',popupMode'),
  fn('connect',connect,',FlowClose'),fn('nodeimage',text('nodeimage-site.js')),fn('nq',text('nq-site.js'))
 ].join(',\n')}\n};})()`;
-const metadata=[['name',stayLocal?'NodeSeek Flow (Stay local)':'NodeSeek Flow'],['namespace','nodeseek-flow.userscript'],['version',stayLocal?manifest.version+'.9':manifest.version],['description',manifest.description],['author','undcc'],['license','MIT'],['icon','data:image/png;base64,'+files['icon-128.png']],
+const metadata=[['name',stayLocal?'NodeSeek Flow (Stay local)':'NodeSeek Flow'],['namespace','nodeseek-flow.userscript'],['version',stayLocal?manifest.version+'-stay.1':manifest.version],['description',manifest.description],['author','undcc'],['license','MIT'],['icon','data:image/png;base64,'+files['icon-128.png']],
  ...['https://www.nodeseek.com/*','https://nodeseek.com/*','https://www.nodeimage.com/','https://nodequality.com/r/*'].map(x=>['match',x]),
  ...['www.nodeseek.com','nodeseek.com','api.222556.xyz','api.nodeimage.com','www.nodeimage.com','nodequality.com','i.111666.best','111666.best'].map(x=>['connect',x]),
  ['run-at','document-start'],['sandbox','DOM'],

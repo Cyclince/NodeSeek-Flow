@@ -1,8 +1,29 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {runInNewContext} from 'node:vm';
 import {stayAdapter} from '../userscript/stay.mjs';
+import {stayNodeImageSession,userscriptStorage} from '../userscript/storage.mjs';
 import {holdInitialForumLayout} from '../userscript/layout-gate.mjs';
 
 export async function checkStayCompatibility() {
+  const runtime = await readFile(new URL('../userscript/runtime.mjs', import.meta.url), 'utf8');
+  const tabSource = runtime.slice(runtime.indexOf(' async function openTab('), runtime.indexOf(' async function target('));
+  const openedTabs = new Map();
+  const openedURLs = [];
+  const openTab = runInNewContext(tabSource + '\nopenTab;', {
+    realURL: value => value,
+    URL, crypto: {randomUUID: () => 'open-ticket'}, numeric: () => 42,
+    prefix: 'nsf-us-v1:', openedTabs,
+    gm: {
+      setValue: async () => {},
+      openInTab: url => {openedURLs.push(url);},
+    },
+  });
+  const opened = await openTab({url: 'https://www.nodeseek.com/?flow-userscript=nodeimage-connect#auth-ticket'}, 'watch-ticket');
+  assert.equal(opened.id, 42);
+  assert.equal(openedURLs.length, 1, 'Stay opened the authorization page even without returning a tab handle');
+  assert.equal(openedTabs.size, 0, 'Tabs without a close handle use the normal peer fallback');
+
   const values = {};
   const changes = new Set();
   const removedMenus = [];
@@ -60,6 +81,59 @@ export async function checkStayCompatibility() {
   assert.deepEqual(removedMenus, ['快捷设置']);
   assert.equal(stayAdapter(gm, null), gm);
 
+  const nodeImageBackground = await readFile(new URL('../src/nodeimage-background.js', import.meta.url), 'utf8');
+  const connectPage = 'chrome-extension://nodeseek-flow-userscript/nodeimage-connect.html';
+  const ticket = 'a'.repeat(36);
+  const editor = {tab: {id: 1}, documentId: 'editor'};
+  const helper = {tab: {id: 2}, documentId: 'helper', url: connectPage + '#' + ticket};
+  const firstStore = userscriptStorage(first);
+  const secondStore = userscriptStorage(second);
+  const firstSession = stayNodeImageSession(firstStore.session, first);
+  const secondSession = stayNodeImageSession(secondStore.session, second);
+  let confirmed = true;
+  let saved = 0;
+  function broker(session) {
+    return runInNewContext(nodeImageBackground + '\nniDispatch;', {
+      indexedDB: {},
+      nodeImageCredentialDB: () => ({}),
+      nodeImageWorker: () => ({auto: async () => {saved++;}}),
+      userTagsScope: async () => 'scope',
+      confirmTagPreview: () => {},
+      chrome: {
+        storage: {session, local: {get: async () => ({})}},
+        runtime: {getURL: () => connectPage},
+        tabs: {
+          create: async ({url}) => assert.equal(url, helper.url),
+          sendMessage: async (tab, message, target) => {
+            assert.equal(tab, editor.tab.id);
+            assert.equal(target.documentId, editor.documentId);
+            assert.equal(message.ticket, ticket);
+            return {ok: confirmed};
+          },
+          update: async () => {
+            assert.equal((await session.get('flowNiTicket')).flowNiTicket, undefined);
+            return editor.tab;
+          },
+        },
+      },
+    });
+  }
+  await broker(firstSession)({type: 'nodeimage:connect', ticket, account: 'account'}, editor);
+  firstStore.dispose();
+  const authorize = broker(secondSession);
+  confirmed = false;
+  await assert.rejects(authorize({type: 'nodeimage:auto', ticket}, helper), /expired/);
+  assert.equal(saved, 0);
+  confirmed = true;
+  assert.equal((await authorize({type: 'nodeimage:auto', ticket}, helper)).connected, true);
+  await assert.rejects(authorize({type: 'nodeimage:return', ticket}, {...helper, documentId: 'other'}), /expired/);
+  await authorize({type: 'nodeimage:return', ticket}, helper);
+  await assert.rejects(authorize({type: 'nodeimage:auto', ticket}, helper), /expired/);
+  assert.equal(saved, 1);
+  await secondSession.set({flowNiTicket: {ticket, expires: Date.now() - 1}});
+  await assert.rejects(authorize({type: 'nodeimage:auto', ticket}, helper), /expired/);
+  secondStore.dispose();
+
   function gateFixture(nativeSheet, readyState = 'loading') {
     const attached = [];
     const marks = [];
@@ -116,5 +190,5 @@ export async function checkStayCompatibility() {
   complete.events.get('pagehide')();
   assert.equal(complete.timers.size, 0);
   assert(complete.marks.includes('NodeSeek Flow: reveal (navigation)'));
-  console.log('Stay storage, menu and startup recovery checks passed.');
+  console.log('Stay storage, NodeImage authorization, menu and startup recovery checks passed.');
 }

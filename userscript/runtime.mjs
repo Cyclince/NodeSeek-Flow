@@ -1,4 +1,4 @@
-import {flowEvent,userscriptStorage,userscriptBodies,userscriptJournal,userscriptCredentials} from './storage.mjs';
+import {flowEvent,userscriptStorage,userscriptBodies,userscriptJournal,userscriptCredentials,stayNodeImageSession} from './storage.mjs';
 import {userscriptTransport} from './transport.mjs';
 import {userscriptFetch} from './network.mjs';
 import {userscriptDocumentLock,userscriptLock} from './lock.mjs';
@@ -97,8 +97,10 @@ export async function startUserscript(gm,build,stayContext,unregisterMenuCommand
   if(['www.nodeseek.com','nodeseek.com','www.nodeimage.com','nodequality.com'].includes(u.hostname)&&u.protocol==='https:'){
    const ticket=crypto.randomUUID();await gm.setValue(prefix+'open:'+ticket,{id:newId,real:url,expires:Date.now()+120000});u.hash='nsf-open='+ticket;destination=u.href;
   }
-  const handle=gm.openInTab(destination,{active:options.active!==false,insert:true,setParent:true});openedTabs.set(newId,handle);
-  if(watch){handle.onclose=()=>{openedTabs.delete(newId);void request({kind:'tab-closed',watch}).catch(()=>{});};if(handle.closed)handle.onclose();}
+  const handle=gm.openInTab(destination,{active:options.active!==false,insert:true,setParent:true});
+  // Stay can open the tab without returning Tampermonkey's tab handle.
+  if(typeof handle?.close==='function')openedTabs.set(newId,handle);
+  if(watch&&handle){handle.onclose=()=>{openedTabs.delete(newId);void request({kind:'tab-closed',watch}).catch(()=>{});};if(handle.closed)handle.onclose();}
   return {id:newId,url:options.url,active:options.active!==false,incognito:false,windowId:1};
  }
  async function target(tab,options={}){
@@ -210,6 +212,7 @@ export async function startUserscript(gm,build,stayContext,unregisterMenuCommand
    if(!mayLead())return;
    ownsLock=owns;
    const done=new Promise(resolve=>{releaseLeader=resolve;}),ownedGM=dataGM(epoch),store=userscriptStorage(ownedGM);
+   if(gm.lockSuffix)store.session=stayNodeImageSession(store.session,ownedGM);
    role='broker';background=makeAPI(true,store);const current=background;
    try{
    const fetcher=userscriptFetch(gm,{rules:()=>[...current.rules.values()]});
@@ -291,7 +294,9 @@ export async function startUserscript(gm,build,stayContext,unregisterMenuCommand
   document.addEventListener('contextmenu',event=>{const link=event.target?.closest?.('.post-content a[href],.signature a[href]');lastLink=event.isTrusted&&link?{url:link.href,at:Date.now()}:null;},false);
   gm.registerMenuCommand('保留最近右键链接的 AFF 打开',()=>{if(lastLink&&Date.now()-lastLink.at<120000)void request({kind:'menu',linkUrl:lastLink.url});});
  }else if(location.origin==='https://www.nodeimage.com'){
-  build.nodeimage(client.api,clientGlobals,userscriptFetch(gm));
+  // Stay's message-based XHR bridge loses FormData. The NodeImage page can
+  // use its own native fetch to preserve multipart files and session cookies.
+  build.nodeimage(client.api,clientGlobals,gm.lockSuffix?nativeFetch:userscriptFetch(gm));
  }else if(location.origin==='https://nodequality.com'&&location.pathname.startsWith('/r/')){
   gm.addStyle(build.nqCSS);gm.addElement('script',{textContent:build.nqNative}).remove();build.nq(client.api,clientGlobals,nativeFetch);
  }

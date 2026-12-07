@@ -35,11 +35,13 @@ async function niDispatch(m,sender){
       if(!record.completed||record.helperTab!==sender.tab?.id||record.helperDocument!==sender.documentId)throw Error('expired');
     }else if(record.completed)throw Error('expired');
     const target={documentId:record.documentId}, confirm=await chrome.tabs.sendMessage(record.tabId,{type:'nodeimage:confirm',account:record.account,ticket},target).catch(()=>null);
-    if(!confirm?.ok)throw Error('expired');
+    if(!confirm?.ok){console.warn('NodeSeek Flow: NodeImage editor confirmation failed',confirm?.reason||'unreachable');throw Error('expired');}
     if(m.type==='nodeimage:return'){
+      // Focusing the editor can immediately hand off the Stay broker.
+      await session.remove(k);
       const tab=await chrome.tabs.update(record.tabId,{active:true});
       try{if(Number.isInteger(tab?.windowId))await chrome.windows?.update?.(tab.windowId,{focused:true});}catch{}
-      await session.remove(k);return {};
+      return {};
     }
     if(m.type==='nodeimage:manual')await niWorker.save(record.scope,m.key);
     else if(m.type==='nodeimage:auto')await niWorker.auto(record.scope);

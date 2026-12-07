@@ -40,7 +40,9 @@
 
 ### Safari / Stay
 
-已在 macOS Safari 27.3、Stay 2.9.24（build 286）的普通窗口验证设置、深色主题、帖子详情和列表翻页。Stay 版本以 `NodeSeek Flow (Stay local)` 显示，当前脚本版本为 `1.0.1.9`。
+已在 macOS Safari 27.3、Stay 2.9.24（build 286）的普通窗口验证设置、深色主题、帖子详情和列表翻页。Stay 版本以 `NodeSeek Flow (Stay local)` 显示，`1.0.1-stay.1` 修复切到 NodeImage 授权标签页时丢失连接记录，以及 Stay 开页未返回标签句柄时误判授权失败的问题。NodeImage 网站上的上传使用原生 fetch，保留图片的 multipart 请求体。更新后从原编辑器重新发起授权。
+
+Stay 适配版使用 `<原版版本>-stay.<修订号>`，例如 `1.0.1-stay.1`。共用扩展版本沿用原版版本号。该 Stay 版本已实际完成 NodeImage 授权、测试图片上传及链接插入。
 
 1. 从 Mac App Store 安装 Stay，在 Safari「设置 → 扩展」中启用 Stay，并允许它在 NodeSeek 上运行。已有 Stay 的用户可直接继续导入。
 2. 按下方「Stay 构建」生成 `NodeSeek-Flow-Stay.user.js` 和 `NodeSeek-Flow-Safari.css`。将 CSS 放入长期保留的本地目录，例如 `~/Documents/NodeSeek-Flow/`。
@@ -52,6 +54,8 @@
 Stay 的 `document-start` 注入在实测中晚于原站首次绘制。Safari 用户样式表会提前隐藏匹配 NodeSeek 元数据与论坛结构的正文，Flow 完成首次排版后立即显示。CSS 自带 0.9 秒恢复显示的上限，即使脚本关闭或加载失败，页面也会恢复可见。加载较慢、超出这个上限时，仍可能先显示原站布局。
 
 停用 Flow 时，在 Stay 中关闭脚本，并将 Safari「样式表」改回原来的选择。该样式表设置仅在 macOS Safari 验证，iPhone / iPad 的启动显示行为还需单独验证。
+
+**选图或授权入口不显示时**，在 Flow 设置的「常用工具 → 图片上传方式」选择「自动识别助手」。选择「仅使用已有助手」会关闭 Flow 上传，需要已有 NodeImage 助手提供上传功能。
 
 ## 功能
 

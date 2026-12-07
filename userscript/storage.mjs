@@ -11,6 +11,25 @@ export function flowEvent(){
   emit:(...args)=>{for(const fn of [...listeners])fn(...args);},listeners:()=>[...listeners]};
 }
 
+// Stay can move the broker from the editor to the authorization tab.
+// Keep only the expiring connection record across those broker instances.
+export function stayNodeImageSession(session,gm){
+ const name='flowNiTicket',key='nsf-us-v1:nodeimage-ticket';
+ return {
+  async get(keys){
+   if(keys!==name)return session.get(keys);
+   const record=await gm.getValue(key);
+   return record?.expires>Date.now()?{[name]:record}:{};
+  },
+  set(patch){
+   return Object.hasOwn(patch,name)?gm.setValue(key,patch[name]):session.set(patch);
+  },
+  remove(keys){
+   return keys===name?gm.deleteValue(key):session.remove(keys);
+  },
+ };
+}
+
 export function userscriptStorage(gm,{prefix='nsf-us-v1:',changed=flowEvent()}={}){
  const root=prefix+'local',clone=value=>value===undefined?undefined:cloneValue(value);
  const check=value=>{if(!value||value.schema!==1||!value.data||typeof value.data!=='object'||Array.isArray(value.data))throw Error('油猴存储格式不受支持，请保留数据');return value.data;};
