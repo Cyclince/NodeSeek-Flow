@@ -15,6 +15,8 @@
     "check:firefox": "node scripts/check.mjs --target firefox",
     "build:userscript": "node scripts/build-userscript.mjs",
     "check:userscript": "node scripts/check-userscript.mjs",
+    "build:stay": "node scripts/build-userscript.mjs --stay",
+    "check:stay": "node scripts/check-userscript.mjs --stay",
     "build:greasyfork": "node scripts/build-greasyfork.mjs"
   },
   "dependencies": {

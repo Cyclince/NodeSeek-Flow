@@ -1,3 +1,13 @@
+// Stay ties its content-world script to the document. Let WebKit release the
+// lock on document teardown, without depending on worker heartbeat delivery.
+export function userscriptDocumentLock(win,name,task,signal){
+ return win.navigator.locks.request(name,{signal},async()=>{
+  let held=true;
+  try{return await task(()=>held);}
+  finally{held=false;}
+ });
+}
+
 // Keep the native lock's promise inside its own worker compartment.
 export function userscriptLock(win,name,task,onLost=()=>{},signal,{heartbeatMs=2000,leaseMs=8000,probe=()=>{}}={}){
  // A manager can discard its sandbox without terminating the page's worker.

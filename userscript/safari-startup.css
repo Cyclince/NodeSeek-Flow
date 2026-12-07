@@ -1,0 +1,24 @@
+/* Safari loads this user style sheet before Stay's userscript.
+   Match NodeSeek's metadata and forum markup, then reveal on readiness or timeout. */
+html:has(> head > meta[property="og:url"][content^="https://www.nodeseek.com/"],
+         > head > meta[property="og:url"][content^="https://nodeseek.com/"]) {
+  --nodeseek-flow-safari-startup: active;
+}
+
+html:not([data-flow-layout-ready]):has(> body.dark-layout):has(
+    > head > meta[property="og:url"][content^="https://www.nodeseek.com/"],
+    > head > meta[property="og:url"][content^="https://nodeseek.com/"]) {
+  background-color: var(--flow-bg, #1c2128) !important;
+}
+
+html:not([data-flow-layout-ready]):has(
+    > head > meta[property="og:url"][content^="https://www.nodeseek.com/"],
+    > head > meta[property="og:url"][content^="https://nodeseek.com/"])
+    > body:has(#nsk-head, #nsk-frame) {
+  animation: nodeseek-flow-safari-reveal 900ms step-end !important;
+}
+
+@keyframes nodeseek-flow-safari-reveal {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}

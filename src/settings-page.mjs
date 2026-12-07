@@ -8,7 +8,7 @@ import {settingsPhrases} from './settings-phrases.mjs';
 import {flowTooltips} from './appearance-tooltips.mjs';
 import {extensionVersion} from './extension-version.mjs';
 // Both extension surfaces use the existing worker stores; opening never writes defaults.
-export function settingsPage(document,api,{popupMode=false}={}){
+export function settingsPage(document,api,{popupMode=false,rememberAppearance=()=>{}}={}){
 const productVersion=extensionVersion(api.runtime);
 const tooltips=flowTooltips(document);
 const window=document.defaultView,location=window.location,$=s=>document.querySelector(s);
@@ -97,6 +97,7 @@ async function refresh(){
    request({type:'appearance:get'}),request({type:'discussion:get'}),request({type:'affiliate:get'}),request({type:'attendance:settings-get'}),api.storage.local.get('flowNiExternalOnly')
   ]);
   if(!alive||epoch!==readEpoch)return;
+  rememberAppearance(appearance.settings);
   const domains=affiliate.settings.excludedHosts.join('\n');
   if(!state||domainsDraft===domainsBase){domainsDraft=domains;domainsBase=domains;}
   state={...appearance.settings,...discussion.settings,nested:discussion.settings.enabled,aff:affiliate.settings.enabled,domains,attendance:attendance.settings.mode,externalImage:image.flowNiExternalOnly===true?'external':'auto'};

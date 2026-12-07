@@ -1,13 +1,41 @@
 import {flowEvent,userscriptStorage,userscriptBodies,userscriptJournal,userscriptCredentials} from './storage.mjs';
 import {userscriptTransport} from './transport.mjs';
 import {userscriptFetch} from './network.mjs';
-import {userscriptLock} from './lock.mjs';
+import {userscriptDocumentLock,userscriptLock} from './lock.mjs';
+import {stayAdapter} from './stay.mjs';
+import {holdInitialForumLayout} from './layout-gate.mjs';
 
-export async function startUserscript(gm,build){
+export async function startUserscript(gm,build,stayContext,unregisterMenuCommand){
+ if(stayContext)gm=stayAdapter(gm,stayContext,unregisterMenuCommand);
  const window=document.defaultView;
  if(gm.info.isIncognito)return;
  const prefix='nsf-us-v1:',id='nodeseek-flow-userscript',base='chrome-extension://'+id+'/',docId=crypto.randomUUID();
  const topLevel=window===window.top,canonical=location.origin==='https://www.nodeseek.com';
+ const forum=/^https:\/\/(www\.)?nodeseek\.com$/.test(location.origin);
+ const changes=flowEvent(),contentMessages=flowEvent();
+ const localStore=userscriptStorage(gm,{prefix,changed:changes});
+ const earlyRoute=canonical&&topLevel?new URL(location.href).searchParams.get('flow-userscript'):null;
+ const settingsRoutes=['options','popup','nodeimage-connect','broker'];
+ const earlyGlobals={};
+ if(forum&&!settingsRoutes.includes(earlyRoute)){
+  if(document.documentElement?.dataset.flowStyle){localStore.dispose();console.warn('NodeSeek Flow extension is already active; userscript skipped.');return;}
+  if(gm.lockSuffix&&topLevel){
+   earlyGlobals.__flowLayoutReady=holdInitialForumLayout(window);
+  }
+  // Attach the canvas and read the paint hint before GM tab discovery or RPC.
+  const css=document.createElement('style');
+  css.textContent=build.appearanceCSS;
+  const attach=()=>{
+   const root=document.head||document.documentElement;
+   if(!root)return false;
+   root.append(css);return true;
+  };
+  if(!attach()){
+   const observer=new window.MutationObserver(()=>{if(attach())observer.disconnect();});
+   observer.observe(document,{childList:true});
+  }
+  build.boot({storage:{local:localStore.local}},earlyGlobals);
+ }
  const numeric=()=>{const values=crypto.getRandomValues(new Uint32Array(2));return values[0]*1048576+(values[1]>>>12);};
  const initial=new URL(location.href),token=initial.hash.match(/^#nsf-open=([a-f0-9-]{36})$/)?.[1];
  let opened=token?await gm.getValue(prefix+'open:'+token):null;
@@ -18,7 +46,7 @@ export async function startUserscript(gm,build){
  tabState.flowTabId??=numeric();await gm.saveTab(tabState);
  const tabId=tabState.flowTabId,frameId=topLevel?0:numeric();
  const route=canonical&&topLevel?new URL(location.href).searchParams.get('flow-userscript'):null;
- const surface=['options','popup','nodeimage-connect','broker'].includes(route)?route:null;
+ const surface=settingsRoutes.includes(route)?route:null;
  const virtualURL=()=>surface&&surface!=='broker'?base+surface+'.html'+location.hash:location.href;
  let role='client',background=null,alive=true,releaseLeader,cancelElection,epoch=0,election=null,needsElection=false;
  const writes=new Set();let ownsLock=()=>false;
@@ -29,8 +57,6 @@ export async function startUserscript(gm,build){
  }
  const metadata=()=>({tabId,frameId,documentId:docId,url:virtualURL(),origin:surface&&surface!=='broker'?base.slice(0,-1):location.origin,role,suspended:!alive,active:document.hasFocus(),incognito:!!gm.info.isIncognito});
  const transport=await userscriptTransport(gm,{id:docId,metadata,prefix});
- const changes=flowEvent(),contentMessages=flowEvent();
- const localStore=userscriptStorage(gm,{prefix,changed:changes});
  const sender=peer=>({id,url:peer.url,origin:peer.origin,frameId:peer.frameId,documentId:peer.documentId,tab:{id:peer.tabId,url:peer.url,active:peer.active,incognito:peer.incognito,windowId:1}});
  const settingsPeer=peer=>[base+'options.html',base+'popup.html'].some(url=>peer.url===url||peer.url.startsWith(url+'#'));
  const rpcTimeout=message=>message?.type==='nodeimage:upload'?75000:message?.type==='ni-site:file'?40000:30000;
@@ -40,14 +66,23 @@ export async function startUserscript(gm,build){
   for(const fn of event.listeners()){try{const result=fn(message,source,reply);if(result===true)waiting=true;else if(result?.then){waiting=true;result.then(reply,reject);}}catch(error){clearTimeout(timer);reject(error);return;}}
   if(!waiting&&!answered)reply(undefined);
  });
- let brokerRead;
+ let brokerRead,brokerFailure;
  const broker=()=>brokerRead??=(findBroker().finally(()=>{brokerRead=null;}));
  async function findBroker(){
   const deadline=Date.now()+10000;
-  while(alive&&Date.now()<deadline){const current=await gm.getValue(prefix+'leader');if(current){const p=(await transport.peers()).find(p=>p.id===current);if(p?.role==='broker'&&!p.suspended){try{const reply=await transport.call(current,{kind:'ping'},{timeoutMs:1500});if(reply?.alive&&reply.role==='broker')return current;}catch{}}}await new Promise(r=>setTimeout(r,100));}
-  throw Error('请保留一个 www.nodeseek.com 标签页，或从油猴菜单打开后台');
+  while(alive&&Date.now()<deadline){
+   if(role==='broker'&&background&&ownsLock())return docId;
+   const current=await gm.getValue(prefix+'leader');
+   if(current){const p=(await transport.peers()).find(p=>p.id===current);if(p?.role==='broker'&&!p.suspended){try{const reply=await transport.call(current,{kind:'ping'},{timeoutMs:1500});if(reply?.alive&&reply.role==='broker')return current;}catch{}}}
+   await new Promise(r=>setTimeout(r,100));
+  }
+  throw brokerFailure||Error('请保留一个 www.nodeseek.com 标签页，或从油猴菜单打开后台');
  }
- const request=async value=>transport.call(await broker(),value,value.kind==='runtime'?{timeoutMs:rpcTimeout(value.message)+5000}:undefined);
+ const request=async value=>{
+  const current=await broker();
+  if(current===docId)return dispatch(value,{id:docId,...metadata()});
+  return transport.call(current,value,value.kind==='runtime'?{timeoutMs:rpcTimeout(value.message)+5000}:undefined);
+ };
  const openedTabs=new Map(),closedTabs=new Set();
  async function clients(){return (await transport.peers()).filter(p=>!closedTabs.has(p.tabId)&&!p.suspended&&(p.role==='client'||p.role==='broker'));}
  async function reachable(peer){try{return (await transport.call(peer.id,{kind:'ping'},{timeoutMs:1000}))?.alive===true;}catch{return false;}}
@@ -137,7 +172,7 @@ export async function startUserscript(gm,build){
  const client=makeAPI(),nativeFetch=window.fetch.bind(window);
  const makeGlobals=(api,fetcher)=>({chrome:api,browser:{runtime:api.runtime},fetch:fetcher});
  const clientGlobals=makeGlobals(client.api,nativeFetch);
- transport.onMessage(async(value,peer)=>{
+ async function dispatch(value,peer){
   if(value?.kind==='ping')return {alive:alive&&(role!=='broker'||ownsLock()),role};
   if(value?.kind==='content'){
    const leader=await gm.getValue(prefix+'leader');
@@ -163,13 +198,16 @@ export async function startUserscript(gm,build){
   }
   if(value.kind==='menu'){background.menuClicks.emit({menuItemId:'flow-affiliate-preserve',frameId:peer.frameId,linkUrl:value.linkUrl},sender(peer).tab);return true;}
   throw Error('未知油猴操作');
- });
+ }
+ transport.onMessage(dispatch);
+ const mayLead=()=>alive&&(!gm.lockSuffix||document.visibilityState==='visible');
  async function startBroker(){
-  if(!canonical||!topLevel||gm.info.isIncognito)return;
+  if(!canonical||!topLevel||gm.info.isIncognito||!mayLead())return;
   if(!navigator.locks)throw Error('当前环境不支持安全的跨标签写入锁');
-  await gm.getTab();
+  if(!gm.lockSuffix)await gm.getTab();
+  if(!mayLead())return;
   const hold=async owns=>{
-   if(!alive)return;
+   if(!mayLead())return;
    ownsLock=owns;
    const done=new Promise(resolve=>{releaseLeader=resolve;}),ownedGM=dataGM(epoch),store=userscriptStorage(ownedGM);
    role='broker';background=makeAPI(true,store);const current=background;
@@ -189,9 +227,11 @@ export async function startUserscript(gm,build){
    }
   };
   const controller=new AbortController();cancelElection=()=>controller.abort();
-  await userscriptLock(window,'NodeSeekFlow.Userscript.Background.v1',hold,()=>{role='client';epoch++;needsElection=alive;releaseLeader?.();void transport.publish().catch(()=>{});},controller.signal,{probe:()=>gm.getTab()});
+  const name='NodeSeekFlow.Userscript.Background.v1';
+  if(gm.lockSuffix)await userscriptDocumentLock(window,name+gm.lockSuffix,hold,controller.signal);
+  else await userscriptLock(window,name,hold,()=>{role='client';epoch++;needsElection=alive;releaseLeader?.();void transport.publish().catch(()=>{});},controller.signal,{probe:()=>gm.getTab()});
  }
- function elect(){if(election||!alive)return;needsElection=false;election=startBroker().catch(error=>console.error('NodeSeek Flow:',error.stack||error.message)).finally(()=>{election=null;if(needsElection)elect();});}
+ function elect(){if(election||!alive)return;needsElection=false;brokerFailure=null;election=startBroker().catch(error=>{if(alive){brokerFailure=error;console.error('NodeSeek Flow:',error.stack||error.message);}}).finally(()=>{election=null;if(needsElection)elect();});}
  elect();
  const openSettings=page=>openTab({url:base+page+'.html',active:true});
  let iconListener;
@@ -204,6 +244,17 @@ export async function startUserscript(gm,build){
  }
  if(!canonical&&topLevel){const leader=await gm.getValue(prefix+'leader');if(!leader||(await clients()).every(p=>p.id!==leader))gm.openInTab('https://www.nodeseek.com/?flow-userscript=broker',{active:false});}
  const update=()=>void transport.publish();window.addEventListener('hashchange',update);window.addEventListener('popstate',update);window.addEventListener('focus',update);window.addEventListener('blur',update);document.addEventListener('visibilitychange',update);
+ if(gm.lockSuffix&&canonical&&topLevel)document.addEventListener('visibilitychange',()=>{
+  // Safari may suspend a hidden tab while retaining its Web Lock.
+  if(!mayLead()){
+   needsElection=false;
+   if(role==='broker'){role='client';epoch++;releaseLeader?.();void transport.publish().catch(()=>{});}
+   cancelElection?.();
+  }else{
+   needsElection=true;
+   elect();
+  }
+ });
  window.addEventListener('pagehide',event=>{alive=false;role='client';epoch++;needsElection=false;releaseLeader?.();cancelElection?.();if(event.persisted)void transport.pause();else{void transport.close();localStore.dispose();if(iconListener!==undefined)gm.removeValueChangeListener(iconListener);}});
  window.addEventListener('pageshow',event=>{if(event.persisted){alive=true;needsElection=true;void transport.resume().then(elect);}else if(alive)void transport.publish();});
  const ready=()=>document.readyState!=='loading'?Promise.resolve():new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
@@ -216,21 +267,26 @@ export async function startUserscript(gm,build){
    document.body.innerHTML=build.connectHTML;gm.addStyle(build.connectCSS);build.connect(client.api,clientGlobals,nativeFetch,gm.close);
   }else{
    document.body.dataset.settingsSurface=surface;document.body.innerHTML='<div id="app">'+build.settingsLoadingHTML+'</div><div id="feedback" role="status" aria-live="polite"></div>';gm.addStyle(build.settingsCSS);
-   build.settings(client.api,clientGlobals,nativeFetch,surface==='popup');
+   try{
+    await build.settings(client.api,clientGlobals,nativeFetch,surface==='popup').ready;
+   }catch(error){
+    const feedback=document.getElementById('feedback');
+    if(feedback){feedback.textContent='无法打开设置：'+error.message;feedback.dataset.error='true';}
+    throw error;
+   }
   }
   return;
  }
- if(/^https:\/\/(www\.)?nodeseek\.com$/.test(location.origin)){
-  if(gm.info.isIncognito)return;
-  // Do not run alongside the extension's content scripts.
-  if(document.documentElement?.dataset.flowStyle){console.warn('NodeSeek Flow extension is already active; userscript skipped.');return;}
-  gm.addStyle(build.appearanceCSS);
-  build.boot(client.api,clientGlobals,nativeFetch);
+ if(forum){
+  // The early appearance bootstrap and the main bundle share their handoff state.
+  clientGlobals.__flowAppearanceBoot=earlyGlobals.__flowAppearanceBoot;
+  clientGlobals.__flowLayoutReady=earlyGlobals.__flowLayoutReady;
   for(const script of build.nativeScripts){if(!script.allFrames&&!topLevel||script.notification&&!location.pathname.startsWith('/notification'))continue;
    const inject=()=>{const node=gm.addElement('script',{textContent:script.code});node?.remove();};
    if(script.idle)void ready().then(inject);else inject();
   }
-  await broker();build.content(client.api,clientGlobals,nativeFetch);
+  // Layout and local preferences can render while the background comes online.
+  build.content(client.api,clientGlobals,nativeFetch);
   let lastLink=null;
   document.addEventListener('contextmenu',event=>{const link=event.target?.closest?.('.post-content a[href],.signature a[href]');lastLink=event.isTrusted&&link?{url:link.href,at:Date.now()}:null;},false);
   gm.registerMenuCommand('保留最近右键链接的 AFF 打开',()=>{if(lastLink&&Date.now()-lastLink.at<120000)void request({kind:'menu',linkUrl:lastLink.url});});

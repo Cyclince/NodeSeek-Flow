@@ -1,4 +1,10 @@
 import {cloneValue} from './clone.mjs';
+
+// Safari may change the enumeration order of object keys on a storage round trip.
+const storageJSON=value=>JSON.stringify(value,(_key,item)=>item&&typeof item==='object'&&!Array.isArray(item)
+ ?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]]))
+ :item);
+const sameStorageValue=(a,b)=>storageJSON(a)===storageJSON(b);
 export function flowEvent(){
  const listeners=new Set();
  return {addListener:fn=>listeners.add(fn),removeListener:fn=>listeners.delete(fn),hasListener:fn=>listeners.has(fn),
@@ -14,14 +20,14 @@ export function userscriptStorage(gm,{prefix='nsf-us-v1:',changed=flowEvent()}={
  const serial=fn=>{const next=tail.then(fn);tail=next.catch(()=>{});return next;};
  const listener=gm.addValueChangeListener(root,(_key,oldValue,newValue)=>{
   try{const before=oldValue===undefined?{}:check(oldValue),after=newValue===undefined?{}:check(newValue),changes={};
-   for(const key of new Set([...Object.keys(before),...Object.keys(after)]))if(JSON.stringify(before[key])!==JSON.stringify(after[key]))changes[key]={oldValue:clone(before[key]),newValue:clone(after[key])};
+   for(const key of new Set([...Object.keys(before),...Object.keys(after)]))if(!sameStorageValue(before[key],after[key]))changes[key]={oldValue:clone(before[key]),newValue:clone(after[key])};
    if(Object.keys(changes).length)changed.emit(changes,'local');
   }catch{changed.emit({flowUserscriptStorageError:{newValue:true}},'local');}
  });
  const local={get:async keys=>select(await read(),keys),set:patch=>serial(async()=>{
   if(!patch||typeof patch!=='object'||Array.isArray(patch))throw Error('存储写入无效');
   const data={...await read(),...clone(patch)};await gm.setValue(root,{schema:1,data});
-  const actual=await read();for(const key of Object.keys(patch))if(JSON.stringify(actual[key])!==JSON.stringify(patch[key]))throw Error('油猴数据写入校验失败');
+  const actual=await read();for(const key of Object.keys(patch))if(!sameStorageValue(actual[key],patch[key]))throw Error('油猴数据写入校验失败');
  }),remove:keys=>serial(async()=>{const data=await read();for(const k of typeof keys==='string'?[keys]:keys)delete data[k];await gm.setValue(root,{schema:1,data});})};
  let memory={};
  const session={get:async keys=>select(memory,keys),set:async patch=>{const changes={};for(const [key,value]of Object.entries(patch)){changes[key]={oldValue:clone(memory[key]),newValue:clone(value)};memory[key]=clone(value);}changed.emit(changes,'session');},remove:async keys=>{for(const k of typeof keys==='string'?[keys]:keys)delete memory[k];}};
@@ -34,11 +40,10 @@ export function userscriptBodies(gm,prefix='nsf-us-v1:'){
  let tail=Promise.resolve();
  const serial=fn=>{const next=tail.then(fn);tail=next.catch(()=>{});return next;};
  const read=async()=>{const raw=await gm.getValue(root);if(raw===undefined)return [];if(raw.schema!==1||!Array.isArray(raw.items))throw Error('收藏正文格式不受支持');return cloneValue(raw.items);};
- const replace=async items=>{await gm.setValue(root,{schema:1,items:cloneValue(items)});if(JSON.stringify(await read())!==JSON.stringify(items))throw Error('收藏正文写入校验失败');};
- const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- return {all:()=>serial(read),replace:items=>serial(()=>replace(items)),get:key=>serial(async()=>(await read()).find(x=>same(x.key,key))?.data),
-  put:(key,data)=>serial(async()=>{const items=(await read()).filter(x=>!same(x.key,key));items.push({key,data});await replace(items);}),
-  remove:key=>serial(async()=>replace((await read()).filter(x=>!same(x.key,key)))),
+ const replace=async items=>{await gm.setValue(root,{schema:1,items:cloneValue(items)});if(!sameStorageValue(await read(),items))throw Error('收藏正文写入校验失败');};
+ return {all:()=>serial(read),replace:items=>serial(()=>replace(items)),get:key=>serial(async()=>(await read()).find(x=>sameStorageValue(x.key,key))?.data),
+  put:(key,data)=>serial(async()=>{const items=(await read()).filter(x=>!sameStorageValue(x.key,key));items.push({key,data});await replace(items);}),
+  remove:key=>serial(async()=>replace((await read()).filter(x=>!sameStorageValue(x.key,key)))),
   prune:(scope,live)=>serial(async()=>replace((await read()).filter(x=>x.key[0]!==scope||live.has(x.key[1]+':'+x.key[2]))))};
 }
 
@@ -46,7 +51,7 @@ export function userscriptCredentials(gm,prefix='nsf-us-v1:'){
  const key=scope=>prefix+'nodeimage-credential:'+scope;
  return {get:scope=>gm.getValue(key(scope)),put:async(scope,value)=>{
   await gm.setValue(key(scope),value);
-  if(JSON.stringify(await gm.getValue(key(scope)))!==JSON.stringify(value))throw Error('NodeImage credential storage unavailable');
+  if(!sameStorageValue(await gm.getValue(key(scope)),value))throw Error('NodeImage credential storage unavailable');
  },remove:scope=>gm.deleteValue(key(scope))};
 }
 

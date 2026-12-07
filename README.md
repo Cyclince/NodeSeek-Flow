@@ -9,12 +9,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square" alt="MIT License"></a>
 </p>
 
-<p align="center">支持 Chrome 扩展、Firefox 扩展，以及 Tampermonkey 用户脚本。</p>
+<p align="center">支持 Chrome 扩展、Firefox 扩展、Tampermonkey 用户脚本和 macOS Safari 的 Stay 用户脚本。</p>
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/nodeseek-flow/naaohdfplaibpihlomjpgnegpabpmheb">Chrome 应用商店</a> ·
   <a href="https://addons.mozilla.org/en-US/firefox/addon/nodeseek-flow/">Firefox 附加组件</a> ·
-  <a href="https://greasyfork.org/zh-CN/scripts/609488-nodeseek-flow">Tampermonkey 安装</a>
+  <a href="https://greasyfork.org/zh-CN/scripts/609488-nodeseek-flow">Tampermonkey 安装</a> ·
+  <a href="#safari--stay">Safari / Stay 安装</a>
 </p>
 
 <p align="center">
@@ -31,10 +32,26 @@
 | Chrome 扩展 | [Chrome 应用商店](https://chromewebstore.google.com/detail/nodeseek-flow/naaohdfplaibpihlomjpgnegpabpmheb)；本地构建安装见下方 | 浏览器工具栏中的 NodeSeek Flow 图标 |
 | Firefox 扩展 | [Firefox 附加组件商店](https://addons.mozilla.org/en-US/firefox/addon/nodeseek-flow/)；本地调试见下方 | 浏览器工具栏中的 NodeSeek Flow 图标 |
 | Tampermonkey 用户脚本 | [Greasy Fork 安装页面](https://greasyfork.org/zh-CN/scripts/609488-nodeseek-flow)；需先安装 Tampermonkey | Tampermonkey 菜单中的「NodeSeek Flow · 设置」或「快捷设置」 |
+| Safari / Stay 用户脚本 | 构建 Stay 版本，在 Stay 中导入 `.user.js`，并按下方步骤选用 Safari 样式表 | Safari 工具栏的 Stay 菜单中的「NodeSeek Flow · 设置」或「快捷设置」 |
 
 安装后打开或刷新 [NodeSeek](https://www.nodeseek.com/)，在设置中调整外观与功能。**同一浏览器资料中只启用一种安装形式**，避免扩展与脚本重复运行。
 
 本地构建结果不代表商店已上架的版本；商店版本以对应页面为准。
+
+### Safari / Stay
+
+已在 macOS Safari 27.3、Stay 2.9.24（build 286）的普通窗口验证设置、深色主题、帖子详情和列表翻页。Stay 版本以 `NodeSeek Flow (Stay local)` 显示，当前脚本版本为 `1.0.1.9`。
+
+1. 从 Mac App Store 安装 Stay，在 Safari「设置 → 扩展」中启用 Stay，并允许它在 NodeSeek 上运行。已有 Stay 的用户可直接继续导入。
+2. 按下方「Stay 构建」生成 `NodeSeek-Flow-Stay.user.js` 和 `NodeSeek-Flow-Safari.css`。将 CSS 放入长期保留的本地目录，例如 `~/Documents/NodeSeek-Flow/`。
+3. 在 Stay 的脚本库中选择导入本地脚本，导入 `NodeSeek-Flow-Stay.user.js`。也可新建脚本，将文件完整内容粘贴到编辑器并保存。启用 `NodeSeek Flow (Stay local)`，关闭当前脚本库中其他 NodeSeek 外观脚本，包括 Nodeseek Pro 和另一份 NodeSeek Flow。
+4. 打开 Safari「设置 → 高级 → 样式表」，选择「其他…」，选中保存的 `NodeSeek-Flow-Safari.css`。Safari 已使用自定义样式表时，先把此文件的 CSS 追加到现有文件，再继续选用合并后的文件。该设置使用一个样式表文件。
+5. 刷新 NodeSeek，打开 Safari 工具栏的 Stay 菜单，选择「NodeSeek Flow · 设置」调整主题，再测试列表翻页和打开帖子。设置页也可通过 `https://www.nodeseek.com/?flow-userscript=options` 打开。
+6. 这个版本通过本地构建更新。在 Stay 中关闭该脚本的自动更新，更新时重新构建并替换原脚本内容，保留同一脚本记录以沿用设置。同步替换 CSS，并保持 Safari 选用的文件路径有效。
+
+Stay 的 `document-start` 注入在实测中晚于原站首次绘制。Safari 用户样式表会提前隐藏匹配 NodeSeek 元数据与论坛结构的正文，Flow 完成首次排版后立即显示。CSS 自带 0.9 秒恢复显示的上限，即使脚本关闭或加载失败，页面也会恢复可见。加载较慢、超出这个上限时，仍可能先显示原站布局。
+
+停用 Flow 时，在 Stay 中关闭脚本，并将 Safari「样式表」改回原来的选择。该样式表设置仅在 macOS Safari 验证，iPhone / iPad 的启动显示行为还需单独验证。
 
 ## 功能
 
@@ -115,6 +132,15 @@ npm run check:userscript
 在 Tampermonkey 中新建脚本，用生成文件的完整内容替换模板，保存并启用。Chrome 若提示脚本执行权限未开启，按 Tampermonkey 的提示在扩展管理页开启对应权限，然后刷新 NodeSeek。
 
 用户脚本本身是可阅读的 JavaScript。仓库中的 `src/`、`userscript/` 和构建脚本共同生成它；`.user.js` 是合并产物，与拆分源码的文件布局不同。
+
+### Stay 构建
+
+```sh
+npm run build:stay
+npm run check:stay
+```
+
+输出 `dist-userscript/NodeSeek-Flow-Stay.user.js` 和 `dist-userscript/NodeSeek-Flow-Safari.css`，安装步骤见上方「Safari / Stay」。构建包含全部共用代码与资源，可直接导入 Stay。适配层沿用 Stay 脚本 UUID 对应的存储空间，处理跨页面存储、设置菜单更新及 Safari 后台标签页挂起后的接续。
 
 ### Greasy Fork 构建
 

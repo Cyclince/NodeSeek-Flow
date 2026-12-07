@@ -123,7 +123,7 @@ if (flowClaimed) {
   function cancelPreviewInitialization(){
     previewCancel?.();previewCancel=null;previewAgain=false;clearTimeout(previewFollowup);previewFollowup=null;
   }
-  function restoreAppearance(error){cancelPreviewInitialization();postLinks.reset();externalLinks.reset();pagination.reset();discussion.reset();attendance.reset();recent.reset();bookmarks.reset();earlyTitle.reset();hot.reset();rulings.reset();filters.reset();postShare.reset();profiles.reset();profileActions.reset();tags.reset();levels.reset();pmContacts.reset();preview.reset();adapter.reset();clearRoot();showStatus('外观适配未完成，已还原原站。'+error.message);}
+  function restoreAppearance(error){globalThis.__flowLayoutReady?.('error');cancelPreviewInitialization();postLinks.reset();externalLinks.reset();pagination.reset();discussion.reset();attendance.reset();recent.reset();bookmarks.reset();earlyTitle.reset();hot.reset();rulings.reset();filters.reset();postShare.reset();profiles.reset();profileActions.reset();tags.reset();levels.reset();pmContacts.reset();preview.reset();adapter.reset();clearRoot();showStatus('外观适配未完成，已还原原站。'+error.message);}
   function syncEditors(){
     ni.sync(!!(niLoaded&&authoritative&&settings));
     valueCalculator.sync(!!(RELEASE_CAPABILITIES.valueCalculator&&niLoaded&&authoritative&&settings&&!chrome.extension?.inIncognitoContext&&(flowTop||flowFrame)));
@@ -160,6 +160,7 @@ if (flowClaimed) {
         return;
       }
       syncEditors();syncPostFeatures();syncReadingFeatures();
+      if(flowTop&&authoritative&&settings)globalThis.__flowLayoutReady?.();
       if(pendingStatus)showStatus(pendingStatus);
       if(flowFrame&&authoritative&&settings)notifyPreviewBodyReady(document);
     }catch(error){restoreAppearance(error);}
